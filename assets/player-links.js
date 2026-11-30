@@ -39,46 +39,18 @@
     }
 
     const extraClass = opts.extraClass ? ` ${opts.extraClass}` : '';
-    const gameAttr = gameId ? escapeHtml(String(gameId)) : '';
+    const href = buildPlayerUrl(id, sport, gameId);
 
-    return (
-      `<button type="button" class="player-profile-link${extraClass}"` +
-      ` data-athlete-id="${escapeHtml(id)}"` +
-      ` data-sport="${escapeHtml(String(sport).toLowerCase())}"` +
-      ` data-game-id="${gameAttr}"` +
-      `>${escapeHtml(displayName)}</button>`
-    );
-  }
-
-  function handlePlayerLinkClick(event) {
-    const trigger = event.target.closest('.player-profile-link[data-athlete-id]');
-    if (!trigger) return;
-
-    const athleteId = trigger.dataset.athleteId;
-    const sport = trigger.dataset.sport;
-    const gameId = trigger.dataset.gameId || '';
-    if (!athleteId || !sport) return;
-
-    event.preventDefault();
-    navigateToPlayer(athleteId, sport, gameId);
+    return `<a class="player-profile-link${extraClass}" href="${escapeHtml(href)}">${escapeHtml(displayName)}</a>`;
   }
 
   function init(container) {
-    const root =
+    return (
       container ||
       document.getElementById('game-content') ||
       document.getElementById('game-app') ||
-      document.body;
-
-    if (!root) return root;
-
-    if (document.documentElement.dataset.playerLinksBound !== 'true') {
-      document.documentElement.dataset.playerLinksBound = 'true';
-      document.addEventListener('click', handlePlayerLinkClick);
-    }
-
-    root.dataset.playerLinksBound = 'true';
-    return root;
+      document.body
+    );
   }
 
   global.PlayerLinks = {

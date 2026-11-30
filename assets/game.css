@@ -415,20 +415,26 @@
   text-overflow: ellipsis;
 }
 
-.player-profile-link {
+a.player-profile-link,
+a.player-profile-link:visited,
+a.player-profile-link:active {
   display: inline;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
+  font-weight: inherit;
   color: inherit;
   cursor: pointer;
   text-align: inherit;
+  text-decoration: none;
   transition: color var(--transition);
 }
 
-.player-profile-link:hover {
+a.player-profile-link:hover,
+a.player-profile-link:focus-visible {
   color: var(--accent);
+  text-decoration: none;
 }
 
 .boxscore-table .player-profile-link {
@@ -887,6 +893,12 @@
 
 .combat-fighter-link {
   font-weight: 700;
+}
+
+.combat-fighter.is-winner a.combat-fighter-link:hover,
+.combat-fighter.is-loser a.combat-fighter-link:hover {
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .combat-fight-result {
