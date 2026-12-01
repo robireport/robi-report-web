@@ -30,7 +30,7 @@ HUBS = {
 
 # Prefer lead story per hub (relative path under articles/)
 LEAD_ORDER = {
-    'nba': 'articles/nba/hornets-wizards-coby-white-115-103.html',
+    'nba': 'articles/nba/luka-doncic-mvp-case-2026-27.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/2023-draft-winners-losers.html',
     'ufc': 'articles/ufc/ufc-business-model.html',
