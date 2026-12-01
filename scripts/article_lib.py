@@ -169,14 +169,19 @@ def build_related_card_html(peer: Path) -> str:
     )
 
 
-def build_related_articles_html(source: Path, limit: int = 6) -> str:
+def build_related_articles_html(source: Path, limit: int = 7) -> str:
     category = source.parent.name
     peers = [
         candidate
         for candidate in iter_source_articles()
         if candidate.parent.name == category and candidate != source
     ]
-    peers.sort(key=lambda path: path.stat().st_mtime, reverse=True)
+    def published_stamp(path: Path) -> str:
+        text = path.read_text(encoding='utf-8')
+        match = re.search(r'<time datetime="([^"]+)"', text)
+        return match.group(1) if match else ''
+
+    peers.sort(key=published_stamp, reverse=True)
     peers = peers[:limit]
     if not peers:
         return ''

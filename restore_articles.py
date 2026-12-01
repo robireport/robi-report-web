@@ -30,7 +30,7 @@ HUBS = {
 
 # Prefer lead story per hub (relative path under articles/)
 LEAD_ORDER = {
-    'nba': 'articles/nba/lakers-blazers-luka-doncic-124-118.html',
+    'nba': 'articles/nba/hornets-wizards-coby-white-115-103.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/2023-draft-winners-losers.html',
     'ufc': 'articles/ufc/ufc-business-model.html',
@@ -40,6 +40,13 @@ LEAD_ORDER = {
 }
 
 INDEX_FEATURED_ORDER = [
+    'articles/nba/hornets-wizards-coby-white-115-103.html',
+    'articles/nba/pistons-nuggets-john-collins-112-99.html',
+    'articles/nba/thunder-nets-sga-109-101.html',
+    'articles/nba/rockets-lakers-sengun-110-105.html',
+    'articles/nba/celtics-mavericks-tatum-scheierman-125-101.html',
+    'articles/nba/bucks-spurs-rollins-132-125.html',
+    'articles/nba/pelicans-kings-zion-williamson-113-105.html',
     'articles/nba/lakers-blazers-luka-doncic-124-118.html',
     'articles/nba/blazers-nuggets-denver-118-110.html',
     'articles/wnba/awa-fam-breakout-mercury.html',
@@ -96,8 +103,8 @@ def parse_article(path: Path) -> dict:
     )
     excerpt_raw = body_m.group(1) if body_m else ''
     excerpt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(excerpt_raw))).strip()
-    if len(excerpt) > 160:
-        excerpt = excerpt[:157].rsplit(' ', 1)[0] + '...'
+    if len(excerpt) > 180:
+        excerpt = excerpt[:177].rsplit(' ', 1)[0] + '...'
 
     sport = path.parent.name
     return {
