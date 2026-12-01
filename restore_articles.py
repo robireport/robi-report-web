@@ -39,6 +39,13 @@ LEAD_ORDER = {
     'mlb': 'articles/mlb/mariners-2022-campaign.html',
 }
 
+# Homepage main column. The right-hand LATEST sidebar stays on INDEX_FEATURED_ORDER.
+HOME_WNBA_ORDER = [
+    'articles/wnba/awa-fam-breakout-mercury.html',
+    'articles/wnba/mystics-storm-physicality.html',
+    'articles/wnba/awa-fam-storm-debut.html',
+]
+
 INDEX_FEATURED_ORDER = [
     'articles/nba/hornets-wizards-coby-white-115-103.html',
     'articles/nba/pistons-nuggets-john-collins-112-99.html',
@@ -102,7 +109,8 @@ def parse_article(path: Path) -> dict:
         html.unescape(re.sub(r'\s+', ' ', cap_m.group(1))).strip() if cap_m else ''
     )
     excerpt_raw = body_m.group(1) if body_m else ''
-    excerpt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(excerpt_raw))).strip()
+    lead_paragraph = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(excerpt_raw))).strip()
+    excerpt = lead_paragraph
     if len(excerpt) > 180:
         excerpt = excerpt[:177].rsplit(' ', 1)[0] + '...'
 
@@ -122,6 +130,7 @@ def parse_article(path: Path) -> dict:
         'alt': alt,
         'photo_credit': photo_credit,
         'excerpt': excerpt,
+        'lead_paragraph': lead_paragraph,
     }
 
 
@@ -395,6 +404,47 @@ def hub_center_html(articles: list[dict], sport: str) -> str:
     </section>'''
 
 
+def editorial_absolute_time_html(a: dict) -> str:
+    """WNBA index date style. No data-published, so the homepage script leaves it."""
+    dt = hub_feed_published_dt(a)
+    if not dt:
+        return ''
+    hour = dt.strftime('%I').lstrip('0') or '12'
+    minute = dt.strftime('%M')
+    ampm = dt.strftime('%p').lower()
+    label = f'{dt.strftime("%B")} {dt.day}, {dt.year} at {hour}:{minute} {ampm} PT'
+    dt_attr = esc(a.get('date_iso') or '')
+    return f'<time class="editorial-time" datetime="{dt_attr}">{esc(label)}</time>'
+
+
+def editorial_wnba_left_item_html(a: dict) -> str:
+    return f'''          <li class="editorial-list-item">
+            <a href="{esc(a["href"])}" class="editorial-list-link">
+              <span class="editorial-badge">SPORTS | WNBA</span>
+              <span class="editorial-list-headline">{esc(a["title"])}</span>
+              {editorial_absolute_time_html(a)}
+            </a>
+          </li>'''
+
+
+def editorial_wnba_spotlight_html(a: dict) -> str:
+    img = resize_wix(a['hero_src'], 1200, 675)
+    dek = a.get('lead_paragraph') or a.get('excerpt') or ''
+    return f'''        <article class="editorial-spotlight">
+          <a href="{esc(a["href"])}" class="editorial-spotlight-link">
+            <figure class="editorial-spotlight-media">
+              <img src="{esc(img)}" alt="{esc(a["alt"])}" loading="lazy" />
+            </figure>
+            <div class="editorial-spotlight-body">
+              <p class="editorial-kicker">SPORTS | WNBA</p>
+              <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
+              <p class="editorial-spotlight-dek">{esc(dek)}</p>
+              {editorial_absolute_time_html(a)}
+            </div>
+          </a>
+        </article>'''
+
+
 def index_featured_html(all_articles: dict[str, dict]) -> str:
     ordered = []
     seen = set()
@@ -421,23 +471,37 @@ def index_featured_html(all_articles: dict[str, dict]) -> str:
   </section>'''
 
     now = datetime.now(PT)
-    lead = ordered[0]
-    left_items = ordered[1:7]
+    wnba = [all_articles[rel] for rel in HOME_WNBA_ORDER if rel in all_articles]
+    lead = wnba[0] if wnba else ordered[0]
+    left_items = wnba[1:] if wnba else ordered[1:7]
+    # Sidebar keeps the previous NBA latest list. It is not the WNBA column.
+    sidebar_lead = ordered[0]
     right_items = sorted(
-        [a for a in ordered if a['rel'] != lead['rel']],
+        [a for a in ordered if a['rel'] != sidebar_lead['rel']],
         key=lambda x: x.get('date_iso') or '',
         reverse=True,
     )[:8]
 
-    left_rows = '\n'.join(editorial_left_item_html(a, now) for a in left_items)
+    if wnba:
+        left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
+        spotlight = editorial_wnba_spotlight_html(lead)
+        section_heading = 'WNBA'
+    else:
+        left_rows = '\n'.join(editorial_left_item_html(a, now) for a in left_items)
+        spotlight = editorial_spotlight_html(lead, now)
+        section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
     right_rows = '\n'.join(editorial_sidebar_item_html(a, now) for a in right_items)
-    spotlight = editorial_spotlight_html(lead, now)
 
+    view_more = (
+        '\n        <a href="wnba.html" class="editorial-view-more">VIEW MORE &gt;</a>'
+        if wnba
+        else ''
+    )
     left_col = (
         f'''      <div class="editorial-board-col editorial-board-col--left">
         <ul class="editorial-headline-list">
 {left_rows}
-        </ul>
+        </ul>{view_more}
       </div>'''
         if left_items
         else ''
@@ -456,7 +520,7 @@ def index_featured_html(all_articles: dict[str, dict]) -> str:
 
     return f'''  <section class="featured articles-feed editorial-board" id="latest-articles">
     <div class="articles-feed-header">
-      <h2>LATEST ANALYSIS &amp; ARTICLES</h2>
+      <h2>{section_heading}</h2>
     </div>
     <div class="editorial-board-grid">
 {left_col}
