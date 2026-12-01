@@ -1,15 +1,19 @@
-/* Homepage — three-column editorial board (Latest Analysis & Articles) */
+/* Homepage editorial board: WNBA lead, then the LATEST list, then the footer. */
 .editorial-board.featured.articles-feed {
-  padding: 48px 24px 88px;
+  padding: 48px 24px 24px;
 }
 
 .editorial-board-grid {
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr) minmax(0, 0.85fr);
-  gap: 0 32px;
+  grid-template-columns: 1fr;
+  gap: 28px;
   align-items: start;
+}
+
+.editorial-board-col--center {
+  order: -1;
 }
 
 .editorial-board-col--left,
@@ -189,7 +193,7 @@
   font-size: 0.75rem;
 }
 
-/* Right sidebar */
+/* LATEST follows the WNBA lead. A side column here was taller than the lead and left an empty field above the footer. */
 .editorial-board-col--right {
   padding: 16px 0 12px;
 }
@@ -225,28 +229,17 @@
 
 @media (max-width: 1024px) {
   .editorial-board-grid {
-    grid-template-columns: 1fr 1fr;
     gap: 24px;
-  }
-
-  .editorial-board-col--center {
-    grid-column: 1 / -1;
-    order: -1;
   }
 }
 
 @media (max-width: 640px) {
   .editorial-board.featured.articles-feed {
     padding-top: 56px;
-    padding-bottom: 64px;
+    padding-bottom: 24px;
   }
 
   .editorial-board-grid {
-    grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  .editorial-board-col--center {
-    order: -1;
   }
 }

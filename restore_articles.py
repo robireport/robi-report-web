@@ -39,11 +39,24 @@ LEAD_ORDER = {
     'mlb': 'articles/mlb/mariners-2022-campaign.html',
 }
 
-# Homepage main column. The right-hand LATEST sidebar stays on INDEX_FEATURED_ORDER.
+# Homepage main column. The right-hand LATEST sidebar is HOME_LATEST_ORDER.
 HOME_WNBA_ORDER = [
     'articles/wnba/awa-fam-breakout-mercury.html',
     'articles/wnba/mystics-storm-physicality.html',
     'articles/wnba/awa-fam-storm-debut.html',
+]
+
+# Homepage LATEST sidebar, newest first. These are the article file stems.
+# Do not shorten them (for example, giannis or zion).
+HOME_LATEST_ORDER = [
+    'articles/nba/pistons-nuggets-john-collins-112-99.html',
+    'articles/nba/thunder-nets-sga-109-101.html',
+    'articles/nba/rockets-lakers-sengun-110-105.html',
+    'articles/nba/celtics-mavericks-tatum-scheierman-125-101.html',
+    'articles/nba/bucks-spurs-rollins-132-125.html',
+    'articles/nba/pelicans-kings-zion-williamson-113-105.html',
+    'articles/nba/lakers-blazers-luka-doncic-124-118.html',
+    'articles/nba/blazers-nuggets-denver-118-110.html',
 ]
 
 INDEX_FEATURED_ORDER = [
@@ -474,13 +487,16 @@ def index_featured_html(all_articles: dict[str, dict]) -> str:
     wnba = [all_articles[rel] for rel in HOME_WNBA_ORDER if rel in all_articles]
     lead = wnba[0] if wnba else ordered[0]
     left_items = wnba[1:] if wnba else ordered[1:7]
-    # Sidebar keeps the previous NBA latest list. It is not the WNBA column.
-    sidebar_lead = ordered[0]
-    right_items = sorted(
-        [a for a in ordered if a['rel'] != sidebar_lead['rel']],
-        key=lambda x: x.get('date_iso') or '',
-        reverse=True,
-    )[:8]
+    # Sidebar is the pinned NBA list. It is not the WNBA column, and a newer
+    # NBA story does not replace one of these links.
+    right_items = [all_articles[rel] for rel in HOME_LATEST_ORDER if rel in all_articles]
+    if not right_items:
+        sidebar_lead = ordered[0]
+        right_items = sorted(
+            [a for a in ordered if a['rel'] != sidebar_lead['rel']],
+            key=lambda x: x.get('date_iso') or '',
+            reverse=True,
+        )[:8]
 
     if wnba:
         left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
