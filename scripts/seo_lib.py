@@ -265,7 +265,7 @@ CITED_REPORTER_RE = re.compile(
     re.I,
 )
 ARTICLE_HERO_RE = re.compile(
-    r'<figure class="article-hero">\s*<img src="([^"]+)" alt="([^"]*)"',
+    r'<figure class="article-hero">.*?<img src="([^"]+)" alt="([^"]*)"',
     re.S,
 )
 ARTICLE_BODY_FIRST_P_RE = re.compile(
