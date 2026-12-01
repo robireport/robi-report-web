@@ -6,7 +6,6 @@ from __future__ import annotations
 import re
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from article_lib import EM_DASH, iter_source_articles
@@ -24,7 +23,7 @@ from seo_lib import (
     is_site_article_author,
     normalize_rel_path,
 )
-from sitemap_lib import NEWS_WINDOW, expected_indexable_article_urls, published_datetime
+from sitemap_lib import expected_indexable_article_urls, news_sitemap_errors
 
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]+)"', re.I)
 ROBOTS_RE = re.compile(r'<meta name="robots" content="([^"]+)"', re.I)
@@ -84,28 +83,7 @@ def verify_sitemaps() -> list[str]:
         errors.append('news-sitemap.xml is missing')
         return errors
 
-    news_urls = load_sitemap_urls(news_path)
-    now = datetime.now(timezone.utc)
-    cutoff = now - NEWS_WINDOW
-
-    for source in iter_source_articles():
-        index_path = source.parent / source.stem / 'index.html'
-        meta = extract_article_metadata(index_path.read_text(encoding='utf-8'))
-        if not meta:
-            continue
-        canonical = canonical_url_for_path(normalize_rel_path(index_path))
-        published = meta.get('date_published') or ''
-        if not published:
-            continue
-        published_dt = published_datetime(published)
-        if published_dt is None:
-            continue
-        is_recent = published_dt >= cutoff
-        if is_recent and canonical not in news_urls:
-            errors.append(f'news-sitemap.xml missing recent news article: {canonical}')
-        if (not is_recent) and canonical in news_urls:
-            errors.append(f'news-sitemap.xml incorrectly includes old/non-news URL: {canonical}')
-
+    errors.extend(news_sitemap_errors(news_path.read_text(encoding='utf-8')))
     return errors
 
 

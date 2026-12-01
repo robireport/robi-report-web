@@ -7,8 +7,9 @@ import argparse
 import html
 import re
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from article_lib import (
     ARTICLES_DIR,
@@ -93,6 +94,10 @@ def default_body(title: str) -> str:
     )
 
 
+def pacific_now() -> datetime:
+    return datetime.now(ZoneInfo('America/Los_Angeles')).replace(microsecond=0)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description='Create articles/{category}/{slug}.html and sync its index.html copy.',
@@ -101,8 +106,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('slug', help='URL slug, e.g. curry-under-armour')
     parser.add_argument('title', help='Article headline')
     parser.add_argument('--author', default='Matthew Robi')
-    parser.add_argument('--date', dest='date_iso', default=date.today().isoformat())
-    parser.add_argument('--date-display', default=date.today().strftime('%B %d, %Y'))
+    parser.add_argument(
+        '--date',
+        dest='date_iso',
+        default='',
+        help='Publish timestamp. Defaults to the current Pacific time, for example 2026-12-01T13:53:00-08:00.',
+    )
+    parser.add_argument('--date-display', default='')
     parser.add_argument('--read-time', default='4 min read')
     parser.add_argument('--tag', default='News', help='Story tag before the league label')
     parser.add_argument('--hero-image', default='https://via.placeholder.com/1200x630?text=Hero+Image')
@@ -113,6 +123,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    now_pt = pacific_now()
+    if not args.date_iso:
+        args.date_iso = now_pt.isoformat(timespec='seconds')
+    if not args.date_display:
+        args.date_display = now_pt.strftime('%B %d, %Y')
     category = args.category.lower()
     slug = slugify(args.slug)
 
@@ -171,7 +186,8 @@ def main() -> int:
     print(f'  1. Edit {source_rel(source)} with your full article content')
     print('  2. Run: npm run build:articles')
     print('  3. Run: python restore_articles.py   (refresh homepage + hub feeds)')
-    print('  4. Run: npm run seo:verify           (sitemaps regenerate automatically)')
+    print('  4. Run: npm run seo:verify')
+    print('news-sitemap.xml was rewritten by this command. build and publish:articles rewrite it too.')
     print('')
     print('Live URLs after deploy:')
     print(f'  https://robireport.com{directory_url(source)}')
