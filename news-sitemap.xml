@@ -1,2 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" />
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://robireport.com/articles/nba/luka-doncic-mvp-case-2026-27/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T12:00:00-08:00</news:publication_date>
+      <news:title>Luka Doncic Is Playing Like the MVP Again: It Is Time to Stop Pretending He Has Not Earned One Yet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/hornets-wizards-coby-white-115-103/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T23:50:00-08:00</news:publication_date>
+      <news:title>Coby White Caught Fire Early and Never Cooled Off: Hornets Snap Seven Game Skid With 115-103 Win Over Wizards</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/pistons-nuggets-john-collins-112-99/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T23:40:00-08:00</news:publication_date>
+      <news:title>John Collins Went Off for 33 and Detroit's Short Handed Roster Had Enough: Pistons Beat Nuggets 112-99</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/thunder-nets-sga-109-101/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T23:30:00-08:00</news:publication_date>
+      <news:title>Shai Gilgeous-Alexander Scored 15 in the Third and the Thunder Erased 20: Oklahoma City Beats Brooklyn 109-101</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/rockets-lakers-sengun-110-105/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T23:20:00-08:00</news:publication_date>
+      <news:title>Alperen Sengun Was Too Efficient to Stop: Rockets Beat Lakers 110-105 Behind a 59-51 Second Half</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/celtics-mavericks-tatum-scheierman-125-101/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T23:10:00-08:00</news:publication_date>
+      <news:title>The Third Quarter Finally Belonged to Boston: Celtics Rout Mavericks 125-101 Behind Jayson Tatum and Baylor Scheierman</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/bucks-spurs-rollins-132-125/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T23:00:00-08:00</news:publication_date>
+      <news:title>Milwaukee Scored 43 in the First Quarter and Held On for Dear Life: Bucks Beat Spurs 132-125</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/pelicans-kings-zion-williamson-113-105/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T22:50:00-08:00</news:publication_date>
+      <news:title>Zion Williamson Was Back and It Showed: Pelicans Hold Off Kings 113-105 to Finish Trip 2-1</news:title>
+    </news:news>
+  </url>
+</urlset>

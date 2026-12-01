@@ -24,7 +24,7 @@ from seo_lib import (
     is_site_article_author,
     normalize_rel_path,
 )
-from sitemap_lib import NEWS_WINDOW, expected_indexable_article_urls
+from sitemap_lib import NEWS_WINDOW, expected_indexable_article_urls, published_datetime
 
 CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]+)"', re.I)
 ROBOTS_RE = re.compile(r'<meta name="robots" content="([^"]+)"', re.I)
@@ -97,11 +97,13 @@ def verify_sitemaps() -> list[str]:
         published = meta.get('date_published') or ''
         if not published:
             continue
-        published_dt = datetime.fromisoformat(f'{published}T00:00:00+00:00')
-        is_recent_news = meta.get('is_news') and published_dt >= cutoff
-        if is_recent_news and canonical not in news_urls:
+        published_dt = published_datetime(published)
+        if published_dt is None:
+            continue
+        is_recent = published_dt >= cutoff
+        if is_recent and canonical not in news_urls:
             errors.append(f'news-sitemap.xml missing recent news article: {canonical}')
-        if (not is_recent_news or not meta.get('is_news')) and canonical in news_urls:
+        if (not is_recent) and canonical in news_urls:
             errors.append(f'news-sitemap.xml incorrectly includes old/non-news URL: {canonical}')
 
     return errors

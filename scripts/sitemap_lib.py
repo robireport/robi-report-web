@@ -19,6 +19,9 @@ from seo_lib import (
 )
 
 NEWS_WINDOW = timedelta(hours=48)
+NEWS_URL_LIMIT = 1000
+SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+NEWS_NS = 'http://www.google.com/schemas/sitemap-news/0.9'
 
 PUBLIC_PAGES: list[tuple[str, str, str]] = [
     ('index.html', 'weekly', '1.0'),
@@ -118,35 +121,54 @@ def build_sitemap_xml(now: datetime | None = None) -> str:
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + xml_body + '\n'
 
 
+def published_datetime(value: str) -> datetime | None:
+    """Return the article page publish timestamp, or None when it is missing."""
+    cleaned = (value or '').strip()
+    if not cleaned:
+        return None
+    try:
+        parsed = datetime.fromisoformat(format_upload_date(cleaned))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
 def build_news_sitemap_xml(now: datetime | None = None) -> str:
     now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
     cutoff = now - NEWS_WINDOW
 
-    urlset = ET.Element('urlset')
-    urlset.set('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9')
-    urlset.set('xmlns:news', 'http://www.google.com/schemas/sitemap-news/0.9')
-    news_ns = 'http://www.google.com/schemas/sitemap-news/0.9'
+    # Prefix registration is process-wide. It only affects elements that use these namespaces.
+    ET.register_namespace('', SITEMAP_NS)
+    ET.register_namespace('news', NEWS_NS)
 
+    urlset = ET.Element(f'{{{SITEMAP_NS}}}urlset')
+    recent: list[tuple[datetime, dict[str, str]]] = []
     for article in collect_article_urls():
-        if not article.get('is_news'):
-            continue
         published_raw = article.get('date_published') or ''
-        if not published_raw:
+        published_dt = published_datetime(published_raw)
+        if published_dt is None or published_dt < cutoff:
             continue
-        published_dt = datetime.fromisoformat(format_upload_date(published_raw))
-        if published_dt < cutoff:
-            continue
+        recent.append((published_dt, article))
 
-        url = ET.SubElement(urlset, 'url')
-        ET.SubElement(url, 'loc').text = article['loc']
-        news = ET.SubElement(url, f'{{{news_ns}}}news')
-        publication = ET.SubElement(news, f'{{{news_ns}}}publication')
-        ET.SubElement(publication, f'{{{news_ns}}}name').text = 'Robi Report'
-        ET.SubElement(publication, f'{{{news_ns}}}language').text = 'en'
-        ET.SubElement(news, f'{{{news_ns}}}publication_date').text = format_upload_date(
-            published_raw
+    recent.sort(key=lambda item: item[1]['loc'])
+    recent.sort(key=lambda item: item[0], reverse=True)
+    recent = recent[:NEWS_URL_LIMIT]
+
+    for _published_dt, article in recent:
+        url = ET.SubElement(urlset, f'{{{SITEMAP_NS}}}url')
+        ET.SubElement(url, f'{{{SITEMAP_NS}}}loc').text = article['loc']
+        news = ET.SubElement(url, f'{{{NEWS_NS}}}news')
+        publication = ET.SubElement(news, f'{{{NEWS_NS}}}publication')
+        ET.SubElement(publication, f'{{{NEWS_NS}}}name').text = 'Robi Report'
+        ET.SubElement(publication, f'{{{NEWS_NS}}}language').text = 'en'
+        ET.SubElement(news, f'{{{NEWS_NS}}}publication_date').text = format_upload_date(
+            article.get('date_published') or ''
         )
-        ET.SubElement(news, f'{{{news_ns}}}title').text = article['title']
+        ET.SubElement(news, f'{{{NEWS_NS}}}title').text = article['title']
 
     ET.indent(urlset, space='  ')
     xml_body = ET.tostring(urlset, encoding='unicode')
