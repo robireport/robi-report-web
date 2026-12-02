@@ -109,17 +109,10 @@
   function updateSlideImages() {
     colorImageKeys.forEach(function (key) {
       var src = colors[activeColor][key];
-      var slideImg = document.querySelector('.product-carousel-slide[data-image="' + key + '"] img');
-      if (slideImg) {
-        slideImg.src = src;
-        if (key === 'seattle' || key === 'worn') slideImg.alt = slideAlt(key);
-      }
-
-      var thumb = document.querySelector('.product-thumb[data-image="' + key + '"]');
-      if (thumb) {
-        var thumbImg = thumb.querySelector('img');
-        if (thumbImg) thumbImg.src = src;
-      }
+      document.querySelectorAll('[data-image="' + key + '"] img').forEach(function (img) {
+        img.src = src;
+        if (key === 'seattle' || key === 'worn') img.alt = slideAlt(key);
+      });
     });
   }
 
