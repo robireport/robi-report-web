@@ -2,63 +2,897 @@
   "2026-12-01": [
     {
       "question": "Who is the NBA's all-time leading scorer?",
-      "options": ["LeBron James", "Kareem Abdul-Jabbar", "Karl Malone", "Kobe Bryant"],
+      "options": [
+        "LeBron James",
+        "Kareem Abdul-Jabbar",
+        "Karl Malone",
+        "Kobe Bryant"
+      ],
       "answer": "LeBron James",
       "explanation": "LeBron James passed Kareem Abdul-Jabbar in February 2023."
     },
     {
       "question": "Which player scored 100 points in a single NBA game?",
-      "options": ["Wilt Chamberlain", "Kobe Bryant", "Michael Jordan", "Elgin Baylor"],
+      "options": [
+        "Wilt Chamberlain",
+        "Kobe Bryant",
+        "Michael Jordan",
+        "Elgin Baylor"
+      ],
       "answer": "Wilt Chamberlain",
       "explanation": "Wilt Chamberlain scored 100 points for Philadelphia against New York on March 2, 1962."
     },
     {
       "question": "Who has won the most NBA MVP awards?",
-      "options": ["Kareem Abdul-Jabbar", "Michael Jordan", "LeBron James", "Bill Russell"],
+      "options": [
+        "Kareem Abdul-Jabbar",
+        "Michael Jordan",
+        "LeBron James",
+        "Bill Russell"
+      ],
       "answer": "Kareem Abdul-Jabbar",
       "explanation": "Kareem Abdul-Jabbar won 6 MVP awards, more than any other player."
     },
     {
       "question": "Which franchise has won the most NBA championships?",
-      "options": ["Boston Celtics", "Los Angeles Lakers", "Chicago Bulls", "Golden State Warriors"],
+      "options": [
+        "Boston Celtics",
+        "Los Angeles Lakers",
+        "Chicago Bulls",
+        "Golden State Warriors"
+      ],
       "answer": "Boston Celtics",
       "explanation": "The Boston Celtics have won 18 championships, one more than the Los Angeles Lakers at 17."
     },
     {
       "question": "Who is the NBA's all-time assists leader?",
-      "options": ["John Stockton", "Magic Johnson", "Chris Paul", "Jason Kidd"],
+      "options": [
+        "John Stockton",
+        "Magic Johnson",
+        "Chris Paul",
+        "Jason Kidd"
+      ],
       "answer": "John Stockton",
       "explanation": "John Stockton finished with 15,806 assists, more than any other player."
     },
     {
       "question": "Who has the most triple-doubles in NBA history?",
-      "options": ["Russell Westbrook", "Oscar Robertson", "Magic Johnson", "LeBron James"],
+      "options": [
+        "Russell Westbrook",
+        "Oscar Robertson",
+        "Magic Johnson",
+        "LeBron James"
+      ],
       "answer": "Russell Westbrook",
       "explanation": "Russell Westbrook passed Oscar Robertson for the career triple-double record in 2021."
     },
     {
       "question": "Who has made the most three-pointers in NBA history?",
-      "options": ["Stephen Curry", "Ray Allen", "James Harden", "Reggie Miller"],
+      "options": [
+        "Stephen Curry",
+        "Ray Allen",
+        "James Harden",
+        "Reggie Miller"
+      ],
       "answer": "Stephen Curry",
       "explanation": "Stephen Curry passed Ray Allen for the career three-point record in December 2021."
     },
     {
       "question": "Which team holds the record for the longest winning streak in NBA history?",
-      "options": ["Los Angeles Lakers", "Golden State Warriors", "Miami Heat", "Boston Celtics"],
+      "options": [
+        "Los Angeles Lakers",
+        "Golden State Warriors",
+        "Miami Heat",
+        "Boston Celtics"
+      ],
       "answer": "Los Angeles Lakers",
       "explanation": "The 1971-72 Los Angeles Lakers won 33 games in a row."
     },
     {
       "question": "In what year was the league that became the NBA founded, as the Basketball Association of America?",
-      "options": ["1946", "1936", "1956", "1966"],
+      "options": [
+        "1946",
+        "1936",
+        "1956",
+        "1966"
+      ],
       "answer": "1946",
       "explanation": "The Basketball Association of America was founded in 1946, and became the NBA in 1949."
     },
     {
       "question": "Who was the first player drafted straight out of high school in 20 years, when he was picked in 1995?",
-      "options": ["Kevin Garnett", "Kobe Bryant", "LeBron James", "Tracy McGrady"],
+      "options": [
+        "Kevin Garnett",
+        "Kobe Bryant",
+        "LeBron James",
+        "Tracy McGrady"
+      ],
       "answer": "Kevin Garnett",
       "explanation": "Kevin Garnett was drafted No. 5 overall in 1995, the first high school player drafted in 20 years."
+    }
+  ],
+  "2026-12-02": [
+    {
+      "question": "Which player holds the NBA record for most points in a playoff game?",
+      "options": [
+        "Michael Jordan",
+        "Elgin Baylor",
+        "Wilt Chamberlain",
+        "Kobe Bryant"
+      ],
+      "answer": "Michael Jordan",
+      "explanation": "Jordan scored 63 points against Boston on April 20, 1986, breaking Elgin Baylor's record of 61."
+    },
+    {
+      "question": "Who won the first NBA MVP award?",
+      "options": [
+        "Bob Pettit",
+        "Bill Russell",
+        "Wilt Chamberlain",
+        "Bob Cousy"
+      ],
+      "answer": "Bob Pettit",
+      "explanation": "Pettit won the first NBA MVP award in 1956, and he won it again in 1959."
+    },
+    {
+      "question": "Who is the NBA's all-time leader in career rebounds?",
+      "options": [
+        "Wilt Chamberlain",
+        "Bill Russell",
+        "Kareem Abdul-Jabbar",
+        "Karl Malone"
+      ],
+      "answer": "Wilt Chamberlain",
+      "explanation": "Wilt finished his career with 23,924 rebounds, ahead of Bill Russell at 21,620."
+    },
+    {
+      "question": "Who is the NBA's all-time leader in career steals?",
+      "options": [
+        "John Stockton",
+        "Michael Jordan",
+        "Gary Payton",
+        "Chris Paul"
+      ],
+      "answer": "John Stockton",
+      "explanation": "Stockton finished his career with 3,265 steals, more than any other player."
+    },
+    {
+      "question": "Who has the most wins as a head coach in NBA history?",
+      "options": [
+        "Gregg Popovich",
+        "Don Nelson",
+        "Phil Jackson",
+        "Lenny Wilkens"
+      ],
+      "answer": "Gregg Popovich",
+      "explanation": "Popovich retired in May 2025 with 1,390 wins, ahead of Don Nelson at 1,335."
+    },
+    {
+      "question": "Which team was the first to win 70 games in a regular season?",
+      "options": [
+        "Chicago Bulls",
+        "Golden State Warriors",
+        "Los Angeles Lakers",
+        "Boston Celtics"
+      ],
+      "answer": "Chicago Bulls",
+      "explanation": "The 1995-96 Bulls went 72-10, then beat Seattle in the Finals."
+    },
+    {
+      "question": "Who has won the most NBA Finals MVP awards?",
+      "options": [
+        "Michael Jordan",
+        "LeBron James",
+        "Magic Johnson",
+        "Kareem Abdul-Jabbar"
+      ],
+      "answer": "Michael Jordan",
+      "explanation": "Jordan won six Finals MVP awards, and LeBron James is second with four."
+    },
+    {
+      "question": "Who was the youngest player to reach 10,000 career points?",
+      "options": [
+        "LeBron James",
+        "Kobe Bryant",
+        "Kevin Durant",
+        "Michael Jordan"
+      ],
+      "answer": "LeBron James",
+      "explanation": "LeBron reached 10,000 points at 23 years and 59 days old, on February 27, 2008, against Boston."
+    },
+    {
+      "question": "Which is the oldest arena currently used in the NBA?",
+      "options": [
+        "Madison Square Garden",
+        "TD Garden",
+        "Crypto.com Arena",
+        "Chase Center"
+      ],
+      "answer": "Madison Square Garden",
+      "explanation": "The current Madison Square Garden opened on February 11, 1968."
+    },
+    {
+      "question": "Who holds the record for most points in an NBA Finals game?",
+      "options": [
+        "Elgin Baylor",
+        "Michael Jordan",
+        "Jerry West",
+        "LeBron James"
+      ],
+      "answer": "Elgin Baylor",
+      "explanation": "Baylor scored 61 points in Game 5 of the 1962 Finals on April 14, 1962, in a 126-121 Lakers win at Boston."
+    }
+  ],
+  "2026-12-03": [
+    {
+      "question": "Who is the NBA's all-time leader in career blocks?",
+      "options": [
+        "Hakeem Olajuwon",
+        "Dikembe Mutombo",
+        "Kareem Abdul-Jabbar",
+        "Mark Eaton"
+      ],
+      "answer": "Hakeem Olajuwon",
+      "explanation": "Olajuwon finished his career with 3,830 blocks, more than any other player."
+    },
+    {
+      "question": "Which team was the first to overcome a 3-1 deficit in the NBA Finals?",
+      "options": [
+        "Cleveland Cavaliers",
+        "Boston Celtics",
+        "Miami Heat",
+        "San Antonio Spurs"
+      ],
+      "answer": "Cleveland Cavaliers",
+      "explanation": "Cleveland came back from 3-1 down against Golden State in 2016, winning Game 7 by 93-89."
+    },
+    {
+      "question": "Which coach has won the most NBA championships?",
+      "options": [
+        "Phil Jackson",
+        "Red Auerbach",
+        "Gregg Popovich",
+        "Pat Riley"
+      ],
+      "answer": "Phil Jackson",
+      "explanation": "Jackson won 11 championships as a coach, six with Chicago and five with Los Angeles."
+    },
+    {
+      "question": "Which team reached the playoffs in 22 straight seasons from 1998 to 2019, tying the NBA record?",
+      "options": [
+        "San Antonio Spurs",
+        "Los Angeles Lakers",
+        "Boston Celtics",
+        "Utah Jazz"
+      ],
+      "answer": "San Antonio Spurs",
+      "explanation": "San Antonio made the playoffs every year from 1998 to 2019, tying the record held by the Syracuse Nationals and Philadelphia 76ers."
+    },
+    {
+      "question": "Who has the most 50-point games in NBA history?",
+      "options": [
+        "Wilt Chamberlain",
+        "Michael Jordan",
+        "Kobe Bryant",
+        "James Harden"
+      ],
+      "answer": "Wilt Chamberlain",
+      "explanation": "Wilt had 118 career 50-point games, and Michael Jordan is second with 31."
+    },
+    {
+      "question": "Who scored the most points in a single NBA season?",
+      "options": [
+        "Wilt Chamberlain",
+        "Michael Jordan",
+        "Kobe Bryant",
+        "James Harden"
+      ],
+      "answer": "Wilt Chamberlain",
+      "explanation": "Wilt scored 4,029 points in the 1961-62 season, averaging 50.4 points per game."
+    },
+    {
+      "question": "Who is the NBA's all-time leader in career playoff points?",
+      "options": [
+        "LeBron James",
+        "Michael Jordan",
+        "Kareem Abdul-Jabbar",
+        "Kobe Bryant"
+      ],
+      "answer": "LeBron James",
+      "explanation": "LeBron passed Michael Jordan on May 25, 2017, to become the NBA's all-time playoff scoring leader."
+    },
+    {
+      "question": "Who was the first African American head coach in the NBA?",
+      "options": [
+        "Bill Russell",
+        "Lenny Wilkens",
+        "Al Attles",
+        "K.C. Jones"
+      ],
+      "answer": "Bill Russell",
+      "explanation": "Russell became the Celtics player-coach in 1966, the first African American head coach in the NBA, and he won the title in 1968."
+    },
+    {
+      "question": "Which franchise has the longest championship drought in the NBA?",
+      "options": [
+        "Sacramento Kings",
+        "Phoenix Suns",
+        "Los Angeles Clippers",
+        "Minnesota Timberwolves"
+      ],
+      "answer": "Sacramento Kings",
+      "explanation": "The Kings last won a title in 1951, when the franchise was the Rochester Royals."
+    },
+    {
+      "question": "Who has made the most free throws in NBA history?",
+      "options": [
+        "Karl Malone",
+        "Moses Malone",
+        "Kobe Bryant",
+        "LeBron James"
+      ],
+      "answer": "Karl Malone",
+      "explanation": "Karl Malone made 9,787 free throws, the most in NBA history."
+    }
+  ],
+  "2026-12-04": [
+    {
+      "question": "Who was the first international player selected No. 1 overall in the NBA draft?",
+      "options": [
+        "Yao Ming",
+        "Dirk Nowitzki",
+        "Hakeem Olajuwon",
+        "Andrea Bargnani"
+      ],
+      "answer": "Yao Ming",
+      "explanation": "Yao was taken first overall by Houston in 2002, the first player from outside the United States to go No. 1 without playing US college basketball."
+    },
+    {
+      "question": "In which season did the NBA adopt the three-point line?",
+      "options": [
+        "1979-80",
+        "1969-70",
+        "1989-90",
+        "1999-2000"
+      ],
+      "answer": "1979-80",
+      "explanation": "The NBA adopted the three-point line for the 1979-80 season, and Chris Ford made the first three-pointer on October 12, 1979."
+    },
+    {
+      "question": "Who scored the most points in a single quarter in NBA history?",
+      "options": [
+        "Klay Thompson",
+        "Stephen Curry",
+        "Kevin Durant",
+        "James Harden"
+      ],
+      "answer": "Klay Thompson",
+      "explanation": "Thompson scored 37 points in the third quarter against Sacramento on January 23, 2015, going 13 for 13 from the field."
+    },
+    {
+      "question": "Which player has won the most NBA championships?",
+      "options": [
+        "Bill Russell",
+        "Sam Jones",
+        "Kareem Abdul-Jabbar",
+        "Michael Jordan"
+      ],
+      "answer": "Bill Russell",
+      "explanation": "Russell won 11 championships in 13 seasons with the Boston Celtics."
+    },
+    {
+      "question": "How many times did Dikembe Mutombo win Defensive Player of the Year?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "2"
+      ],
+      "answer": "4",
+      "explanation": "Mutombo won the award four times, tied with Ben Wallace and Rudy Gobert for the most."
+    },
+    {
+      "question": "Who was the first player to average a triple-double for a full NBA season?",
+      "options": [
+        "Oscar Robertson",
+        "Russell Westbrook",
+        "Magic Johnson",
+        "LeBron James"
+      ],
+      "answer": "Oscar Robertson",
+      "explanation": "Robertson averaged 30.8 points, 12.5 rebounds, and 11.4 assists in 1961-62, the first player to average a triple-double for a full season."
+    },
+    {
+      "question": "Which two teams played the highest scoring game in NBA history?",
+      "options": [
+        "Detroit Pistons and Denver Nuggets",
+        "Los Angeles Lakers and Boston Celtics",
+        "Golden State Warriors and Denver Nuggets",
+        "Phoenix Suns and New Jersey Nets"
+      ],
+      "answer": "Detroit Pistons and Denver Nuggets",
+      "explanation": "Detroit beat Denver 186-184 in triple overtime on December 13, 1983, for 370 combined points."
+    },
+    {
+      "question": "What were the Philadelphia 76ers called before they moved to Philadelphia in 1963?",
+      "options": [
+        "Syracuse Nationals",
+        "Fort Wayne Pistons",
+        "Rochester Royals",
+        "Minneapolis Lakers"
+      ],
+      "answer": "Syracuse Nationals",
+      "explanation": "The franchise was founded as the Syracuse Nationals in 1946, and became the 76ers when it moved to Philadelphia in 1963."
+    },
+    {
+      "question": "Who coached the 1992 Dream Team to Olympic gold?",
+      "options": [
+        "Chuck Daly",
+        "Pat Riley",
+        "Phil Jackson",
+        "Larry Brown"
+      ],
+      "answer": "Chuck Daly",
+      "explanation": "Daly coached the 1992 Dream Team to gold in Barcelona, after winning titles with Detroit in 1989 and 1990."
+    },
+    {
+      "question": "How many championships did Scottie Pippen win with the Chicago Bulls?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "answer": "6",
+      "explanation": "Pippen won six titles with Chicago, in 1991, 1992, 1993, 1996, 1997, and 1998."
+    }
+  ],
+  "2026-12-05": [
+    {
+      "question": "Who has the most All-NBA First Team selections, with 13?",
+      "options": [
+        "LeBron James",
+        "Kobe Bryant",
+        "Karl Malone",
+        "Michael Jordan"
+      ],
+      "answer": "LeBron James",
+      "explanation": "LeBron has 13 First Team selections, and Kobe Bryant and Karl Malone are tied for second with 11."
+    },
+    {
+      "question": "Who has the most 40-point games in NBA playoff history?",
+      "options": [
+        "Michael Jordan",
+        "LeBron James",
+        "Kobe Bryant",
+        "Wilt Chamberlain"
+      ],
+      "answer": "Michael Jordan",
+      "explanation": "Jordan had 38 playoff games with at least 40 points, and LeBron James is second with 29."
+    },
+    {
+      "question": "In what year did the ABA and NBA merge?",
+      "options": [
+        "1976",
+        "1969",
+        "1981",
+        "1986"
+      ],
+      "answer": "1976",
+      "explanation": "The leagues merged in 1976, with Denver, Indiana, New York, and San Antonio joining the NBA."
+    },
+    {
+      "question": "Who won the 2000 NBA Slam Dunk Contest?",
+      "options": [
+        "Vince Carter",
+        "Tracy McGrady",
+        "Kobe Bryant",
+        "Jason Richardson"
+      ],
+      "answer": "Vince Carter",
+      "explanation": "Carter won the 2000 dunk contest on February 12, 2000, while playing for the Toronto Raptors."
+    },
+    {
+      "question": "Who holds the record for most points in an NBA All-Star Game?",
+      "options": [
+        "Jayson Tatum",
+        "Anthony Davis",
+        "Stephen Curry",
+        "Kevin Durant"
+      ],
+      "answer": "Jayson Tatum",
+      "explanation": "Tatum scored 55 points in the 2023 All-Star Game, breaking Anthony Davis's record of 52."
+    },
+    {
+      "question": "Which NBA franchise has retired the most jersey numbers, with 23?",
+      "options": [
+        "Boston Celtics",
+        "Los Angeles Lakers",
+        "Chicago Bulls",
+        "New York Knicks"
+      ],
+      "answer": "Boston Celtics",
+      "explanation": "Boston has retired 23 numbers, more than any other American sports team."
+    },
+    {
+      "question": "Which player did LeBron James pass in December 2024 to become the NBA's all-time leader in regular season minutes played?",
+      "options": [
+        "Kareem Abdul-Jabbar",
+        "Karl Malone",
+        "Dirk Nowitzki",
+        "Kevin Garnett"
+      ],
+      "answer": "Kareem Abdul-Jabbar",
+      "explanation": "LeBron passed Kareem in December 2024, moving past his mark of 57,446 minutes."
+    },
+    {
+      "question": "Who was the first player to win NBA MVP unanimously?",
+      "options": [
+        "Stephen Curry",
+        "Shaquille O'Neal",
+        "LeBron James",
+        "Michael Jordan"
+      ],
+      "answer": "Stephen Curry",
+      "explanation": "Curry won the 2016 MVP award unanimously, taking all 131 first-place votes, and Shaquille O'Neal and LeBron James each fell one vote short in their years."
+    },
+    {
+      "question": "Who holds the NBA record for most consecutive games played, with 1,192?",
+      "options": [
+        "A.C. Green",
+        "Randy Smith",
+        "Mikal Bridges",
+        "John Stockton"
+      ],
+      "answer": "A.C. Green",
+      "explanation": "Green played 1,192 straight regular season games, from November 19, 1986, to April 18, 2001."
+    },
+    {
+      "question": "How many rebounds did Wilt Chamberlain grab in his record single game on November 24, 1960?",
+      "options": [
+        "55",
+        "51",
+        "49",
+        "44"
+      ],
+      "answer": "55",
+      "explanation": "Wilt grabbed 55 rebounds against Boston on November 24, 1960, and Bill Russell is second with 51."
+    }
+  ],
+  "2026-12-06": [
+    {
+      "question": "Who is the only player to win Finals MVP while playing for the losing team?",
+      "options": [
+        "Jerry West",
+        "Elgin Baylor",
+        "LeBron James",
+        "Allen Iverson"
+      ],
+      "answer": "Jerry West",
+      "explanation": "West won the first Finals MVP in 1969 even though his Lakers lost to Boston in seven games, and he averaged 37.9 points in the series."
+    },
+    {
+      "question": "Which player won three straight MVP awards in 1984, 1985, and 1986?",
+      "options": [
+        "Larry Bird",
+        "Magic Johnson",
+        "Michael Jordan",
+        "Moses Malone"
+      ],
+      "answer": "Larry Bird",
+      "explanation": "Bird won MVP in 1984, 1985, and 1986, and he is the last player to win three in a row."
+    },
+    {
+      "question": "Who is the youngest player to win NBA Finals MVP?",
+      "options": [
+        "Magic Johnson",
+        "LeBron James",
+        "Kobe Bryant",
+        "Tim Duncan"
+      ],
+      "answer": "Magic Johnson",
+      "explanation": "Magic won Finals MVP as a 20-year-old rookie in 1980, closing out Philadelphia with 42 points, 15 rebounds, and 7 assists in Game 6."
+    },
+    {
+      "question": "Who holds the NBA record for most assists in a single game?",
+      "options": [
+        "Scott Skiles",
+        "John Stockton",
+        "Magic Johnson",
+        "Rajon Rondo"
+      ],
+      "answer": "Scott Skiles",
+      "explanation": "Skiles dished out 30 assists for Orlando against Denver on December 30, 1990, breaking Kevin Porter's record of 29."
+    },
+    {
+      "question": "Who was the first African American player to play in an NBA game?",
+      "options": [
+        "Earl Lloyd",
+        "Chuck Cooper",
+        "Nat Clifton",
+        "Bill Russell"
+      ],
+      "answer": "Earl Lloyd",
+      "explanation": "Lloyd played his first NBA game for Washington on October 31, 1950, one day before Chuck Cooper and four days before Nat Clifton."
+    },
+    {
+      "question": "Which team won the first BAA championship in 1947?",
+      "options": [
+        "Philadelphia Warriors",
+        "Chicago Stags",
+        "New York Knicks",
+        "Washington Capitols"
+      ],
+      "answer": "Philadelphia Warriors",
+      "explanation": "Philadelphia beat the Chicago Stags 4-1 in the first BAA Finals in 1947, led by Joe Fulks."
+    },
+    {
+      "question": "Who was the first player ever drafted in the NBA?",
+      "options": [
+        "Clifton McNeely",
+        "George Mikan",
+        "Bob Cousy",
+        "Andy Phillip"
+      ],
+      "answer": "Clifton McNeely",
+      "explanation": "McNeely was taken first overall by Pittsburgh in the 1947 draft, and he never played professional basketball, choosing to coach high school in Texas instead."
+    },
+    {
+      "question": "Which team holds the record for the most wins in a regular season, with 73?",
+      "options": [
+        "Golden State Warriors",
+        "Chicago Bulls",
+        "Los Angeles Lakers",
+        "Boston Celtics"
+      ],
+      "answer": "Golden State Warriors",
+      "explanation": "The 2015-16 Warriors went 73-9, breaking the 1995-96 Bulls record of 72-10, but they lost the Finals to Cleveland."
+    },
+    {
+      "question": "Who scored the most points in an NBA debut?",
+      "options": [
+        "Wilt Chamberlain",
+        "Kareem Abdul-Jabbar",
+        "Shaquille O'Neal",
+        "LeBron James"
+      ],
+      "answer": "Wilt Chamberlain",
+      "explanation": "Wilt scored 43 points with 28 rebounds in his NBA debut against New York on October 24, 1959, the most points ever in a debut."
+    },
+    {
+      "question": "Who was the first player to win Rookie of the Year and MVP in the same season?",
+      "options": [
+        "Wilt Chamberlain",
+        "Wes Unseld",
+        "Michael Jordan",
+        "LeBron James"
+      ],
+      "answer": "Wilt Chamberlain",
+      "explanation": "Wilt won both awards in 1960, and Wes Unseld is the only other player to do it, in 1969."
+    }
+  ],
+  "2026-12-07": [
+    {
+      "question": "Who was the first international player to win NBA MVP?",
+      "options": [
+        "Hakeem Olajuwon",
+        "Dirk Nowitzki",
+        "Steve Nash",
+        "Giannis Antetokounmpo"
+      ],
+      "answer": "Hakeem Olajuwon",
+      "explanation": "Olajuwon, born in Lagos, Nigeria, won MVP in 1994, the first non-American to win the award."
+    },
+    {
+      "question": "Which team reached 10 straight NBA Finals from 1957 to 1966?",
+      "options": [
+        "Boston Celtics",
+        "Los Angeles Lakers",
+        "Chicago Bulls",
+        "Minneapolis Lakers"
+      ],
+      "answer": "Boston Celtics",
+      "explanation": "Boston reached 10 straight Finals from 1957 to 1966, winning nine championships in that run."
+    },
+    {
+      "question": "Who was the first player to record an official quadruple-double in the NBA?",
+      "options": [
+        "Nate Thurmond",
+        "Hakeem Olajuwon",
+        "David Robinson",
+        "Alvin Robertson"
+      ],
+      "answer": "Nate Thurmond",
+      "explanation": "Thurmond had 22 points, 14 rebounds, 13 assists, and 12 blocks for Chicago against Atlanta on October 18, 1974, the first official quadruple-double."
+    },
+    {
+      "question": "Which coach has the most playoff wins in NBA history?",
+      "options": [
+        "Phil Jackson",
+        "Pat Riley",
+        "Gregg Popovich",
+        "Red Auerbach"
+      ],
+      "answer": "Phil Jackson",
+      "explanation": "Jackson won 229 playoff games as a coach, the most ever, ahead of Pat Riley at 171."
+    },
+    {
+      "question": "Which team completed the first sweep in NBA Finals history?",
+      "options": [
+        "Boston Celtics",
+        "Los Angeles Lakers",
+        "Chicago Bulls",
+        "Philadelphia 76ers"
+      ],
+      "answer": "Boston Celtics",
+      "explanation": "Boston swept the Minneapolis Lakers 4-0 in 1959, the first Finals sweep and the start of eight straight titles."
+    },
+    {
+      "question": "Who holds the record for most three-pointers in an NBA Finals game?",
+      "options": [
+        "Stephen Curry",
+        "Ray Allen",
+        "Klay Thompson",
+        "Reggie Miller"
+      ],
+      "answer": "Stephen Curry",
+      "explanation": "Curry hit nine three-pointers in Game 2 of the 2018 Finals against Cleveland, breaking Ray Allen's record of eight."
+    },
+    {
+      "question": "Who has the most triple-doubles in NBA playoff history?",
+      "options": [
+        "Magic Johnson",
+        "LeBron James",
+        "Nikola Jokic",
+        "Russell Westbrook"
+      ],
+      "answer": "Magic Johnson",
+      "explanation": "Magic recorded 30 triple-doubles in the playoffs, and LeBron James is second with 28."
+    },
+    {
+      "question": "Who was the youngest player to score 40 points in an NBA game?",
+      "options": [
+        "LeBron James",
+        "Carmelo Anthony",
+        "Kevin Durant",
+        "Kobe Bryant"
+      ],
+      "answer": "LeBron James",
+      "explanation": "LeBron scored 41 points against New Jersey on March 27, 2004, at 19 years and 88 days old, the youngest player ever to score 40 in a game."
+    },
+    {
+      "question": "How many rebounds did Bill Russell grab in his record Finals game in 1960?",
+      "options": [
+        "40",
+        "35",
+        "32",
+        "29"
+      ],
+      "answer": "40",
+      "explanation": "Russell grabbed 40 rebounds in Game 2 of the 1960 Finals against St. Louis, and he matched it in Game 7 of the 1962 Finals."
+    },
+    {
+      "question": "Which player won Finals MVP with Milwaukee in 1971 and with the Los Angeles Lakers in 1985?",
+      "options": [
+        "Kareem Abdul-Jabbar",
+        "Magic Johnson",
+        "Oscar Robertson",
+        "Wilt Chamberlain"
+      ],
+      "answer": "Kareem Abdul-Jabbar",
+      "explanation": "Kareem won Finals MVP with the Bucks in 1971 and with the Lakers in 1985, 14 years apart, the largest gap between Finals MVPs."
+    }
+  ],
+  "2026-12-08": [
+    {
+      "question": "Who was the first NBA coach to reach 1,000 wins?",
+      "options": [
+        "Lenny Wilkens",
+        "Red Auerbach",
+        "Don Nelson",
+        "Gregg Popovich"
+      ],
+      "answer": "Lenny Wilkens",
+      "explanation": "Wilkens was the first coach to 1,000 wins, and he retired with 1,332, a record later passed by Don Nelson and Gregg Popovich."
+    },
+    {
+      "question": "Who is the youngest player to win NBA MVP?",
+      "options": [
+        "Derrick Rose",
+        "Wes Unseld",
+        "LeBron James",
+        "Kevin Durant"
+      ],
+      "answer": "Derrick Rose",
+      "explanation": "Rose won MVP in 2011 at 22 years and 191 days old, the youngest ever, leading Chicago to 62 wins."
+    },
+    {
+      "question": "Who holds the record for most points scored on Christmas Day?",
+      "options": [
+        "Bernard King",
+        "Wilt Chamberlain",
+        "Kobe Bryant",
+        "LeBron James"
+      ],
+      "answer": "Bernard King",
+      "explanation": "King scored 60 points for the Knicks against New Jersey on Christmas Day in 1984, still the Christmas Day record."
+    },
+    {
+      "question": "Who holds the NBA record for most consecutive triple-doubles?",
+      "options": [
+        "Russell Westbrook",
+        "Wilt Chamberlain",
+        "Oscar Robertson",
+        "Magic Johnson"
+      ],
+      "answer": "Russell Westbrook",
+      "explanation": "Westbrook recorded 11 straight triple-doubles from January 22 to February 14, 2019, breaking Wilt Chamberlain's record of nine."
+    },
+    {
+      "question": "Who shares the record for most All-Star Game MVP awards with Bob Pettit, with four each?",
+      "options": [
+        "Kobe Bryant",
+        "Michael Jordan",
+        "LeBron James",
+        "Shaquille O'Neal"
+      ],
+      "answer": "Kobe Bryant",
+      "explanation": "Kobe Bryant won four All-Star Game MVP awards, tied with Bob Pettit, and the award is now named after Bryant."
+    },
+    {
+      "question": "Who has been ejected from the most NBA games in history?",
+      "options": [
+        "Rasheed Wallace",
+        "Draymond Green",
+        "Dennis Rodman",
+        "Charles Barkley"
+      ],
+      "answer": "Rasheed Wallace",
+      "explanation": "Wallace was ejected 29 times in his career, the most in NBA history, and he also holds the single-season technical foul record with 41 in 2000-01."
+    },
+    {
+      "question": "Who won the first NBA Coach of the Year award?",
+      "options": [
+        "Harry Gallatin",
+        "Red Auerbach",
+        "Alex Hannum",
+        "Bill Sharman"
+      ],
+      "answer": "Harry Gallatin",
+      "explanation": "Gallatin won the first Coach of the Year award in 1963, after leading the St. Louis Hawks to a 48-32 record."
+    },
+    {
+      "question": "Which player won seven straight scoring titles from 1987 to 1993?",
+      "options": [
+        "Michael Jordan",
+        "Wilt Chamberlain",
+        "Kevin Durant",
+        "Kobe Bryant"
+      ],
+      "answer": "Michael Jordan",
+      "explanation": "Jordan won seven straight scoring titles from 1987 to 1993, tying Wilt Chamberlain's record, and he finished with 10 total, the most ever."
+    },
+    {
+      "question": "Who is the only player to win MVP, Defensive Player of the Year, and Finals MVP in the same season?",
+      "options": [
+        "Hakeem Olajuwon",
+        "Michael Jordan",
+        "Tim Duncan",
+        "Giannis Antetokounmpo"
+      ],
+      "answer": "Hakeem Olajuwon",
+      "explanation": "Olajuwon swept all three awards in 1994, the only player ever to do it in one season."
+    },
+    {
+      "question": "In January 2025, which player was picked for a record 21st straight All-Star Game?",
+      "options": [
+        "LeBron James",
+        "Kareem Abdul-Jabbar",
+        "Kobe Bryant",
+        "Kevin Durant"
+      ],
+      "answer": "LeBron James",
+      "explanation": "LeBron was picked for his 21st straight All-Star Game in January 2025, two more than Kareem Abdul-Jabbar's 19."
     }
   ]
 }
