@@ -179,8 +179,11 @@ def build_related_card_html(peer: Path) -> str:
     )
 
 
-def build_related_articles_html(source: Path, limit: int = 7) -> str:
+def build_related_articles_html(source: Path, limit: int | None = None) -> str:
     category = source.parent.name
+    # Soccer pages should show the full December 1 set, plus the older Emma Hayes story.
+    if limit is None:
+        limit = 10 if category == 'soccer' else 7
     peers = [
         candidate
         for candidate in iter_source_articles()
@@ -192,6 +195,9 @@ def build_related_articles_html(source: Path, limit: int = 7) -> str:
         return match.group(1) if match else ''
 
     peers.sort(key=published_stamp, reverse=True)
+    # Boxing carousels list the full recent batch. Other sections stay at the default.
+    if category == 'boxing':
+        limit = max(limit, 12)
     peers = peers[:limit]
     if not peers:
         return ''

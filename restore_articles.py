@@ -33,9 +33,9 @@ LEAD_ORDER = {
     'nba': 'articles/nba/luka-doncic-mvp-case-2026-27.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/2023-draft-winners-losers.html',
-    'ufc': 'articles/ufc/ufc-business-model.html',
-    'boxing': 'articles/boxing/how-to-fix-boxing.html',
-    'soccer': 'articles/soccer/emma-hayes-shebelieves-roster.html',
+    'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
+    'boxing': 'articles/boxing/fury-joshua-cardiff-dec-11-preview.html',
+    'soccer': 'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
     'mlb': 'articles/mlb/mariners-2022-campaign.html',
 }
 
@@ -49,12 +49,20 @@ HOME_WNBA_ORDER = [
 # Homepage LATEST sidebar, newest first. These are the article file stems.
 # Do not shorten them (for example, giannis or zion).
 HOME_LATEST_ORDER = [
+    'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
+    'articles/soccer/champions-league-dec-8-9-preview-2026.html',
+    'articles/soccer/psg-barcelona-4-2-kvaratskhelia-acl.html',
     'articles/nba/pistons-nuggets-john-collins-112-99.html',
     'articles/nba/thunder-nets-sga-109-101.html',
     'articles/nba/rockets-lakers-sengun-110-105.html',
     'articles/nba/celtics-mavericks-tatum-scheierman-125-101.html',
     'articles/nba/bucks-spurs-rollins-132-125.html',
     'articles/nba/pelicans-kings-zion-williamson-113-105.html',
+    'articles/soccer/arsenal-manchester-city-2-2-dec-29-2026.html',
+    'articles/soccer/messi-inter-miami-columbus-playoffs-2026.html',
+    'articles/soccer/kansas-city-current-nwsl-championship-2026.html',
+    'articles/soccer/seattle-sounders-real-salt-lake-penalties-2026.html',
+    'articles/soccer/usmnt-haiti-pochettino-final-game-2-0.html',
     'articles/nba/lakers-blazers-luka-doncic-124-118.html',
     'articles/nba/blazers-nuggets-denver-118-110.html',
 ]
@@ -124,8 +132,8 @@ def parse_article(path: Path) -> dict:
     excerpt_raw = body_m.group(1) if body_m else ''
     lead_paragraph = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(excerpt_raw))).strip()
     excerpt = lead_paragraph
-    if len(excerpt) > 180:
-        excerpt = excerpt[:177].rsplit(' ', 1)[0] + '...'
+    if len(excerpt) > 500:
+        excerpt = excerpt[:497].rsplit(' ', 1)[0] + '...'
 
     sport = path.parent.name
     return {
@@ -298,8 +306,8 @@ def hub_feed_category(a: dict) -> str:
 def hub_feed_row_html(a: dict) -> str:
     img = resize_wix(a['hero_src'], 440, 280)
     excerpt = a.get('excerpt') or ''
-    if len(excerpt) > 220:
-        excerpt = excerpt[:217].rsplit(' ', 1)[0] + '...'
+    if len(excerpt) > 500:
+        excerpt = excerpt[:497].rsplit(' ', 1)[0] + '...'
     return f'''        <article class="hub-feed-item">
           <a href="{esc(a["href"])}" class="hub-feed-link">
             <div class="hub-feed-thumb">

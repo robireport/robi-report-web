@@ -1,0 +1,82 @@
+{
+  "arsenal-emirates.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Emirates_Stadium_-_geograph.org.uk_-_4006374.jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Russel Wills",
+    "original_dimensions": "1600x1097",
+    "cropped_dimensions": "1600x900",
+    "aspect_ratio": "16:9"
+  },
+  "spain-world-cup-2010.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:2010_FIFA_World_Cup_Spain_with_cup.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Christophe Badoux",
+    "original_dimensions": "3221x2448",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "harry-kane-england.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:England_striker_Harry_Kane_(22695723477).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Ben Sutherland",
+    "original_dimensions": "4608x1256",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "christian-pulisic-usa.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Christian_Pulisic_Belgium_v_USA_6_July_2026-078.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Bryan Berlin",
+    "original_dimensions": "5000x3333",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "historic-crew-stadium.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Drone_Last_Game_at_Historic_Crew_Stadium.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "InvadingInvader",
+    "original_dimensions": "4000x2250",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "sounders-lumen-field.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seattle_Sounders_FC_vs._Charlotte_FC_from_SE_side_-_Feb_2025.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "SounderBruce",
+    "original_dimensions": "4080x3072",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "barcelona-copa-del-rey-2025.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:2025_04_26_Final_de_la_Copa_del_Rey.jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Junta de Andalucía",
+    "original_dimensions": "5311x3541",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "parc-des-princes.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Parc_des_princes_-_Ligue_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Kilyac",
+    "original_dimensions": "4160x2336",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "cpkc-stadium-2024.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:CPKC_Stadium,_2024.jpg",
+    "license": "CC BY 4.0",
+    "credit": "CNC33",
+    "original_dimensions": "4032x3024",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "champions-league-ball.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Adidas_Finale_19_UEFA_Champions_League_Final_match_ball_at_Adidas,_425_Oxford_Street,_June_2024.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "No Swan So Fine",
+    "original_dimensions": "4032x3024",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  }
+}
