@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://robireport.com/articles/soccer/arsenal-manchester-city-2-2-dec-29-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:05:00-08:00</news:publication_date>
-      <news:title>Arsenal Held Their Nerve, and City Could Not Close the Gap: Arsenal 2, Manchester City 2</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/adesanya-magomedov-riyadh-dec-5/</loc>
     <news:news>
       <news:publication>
@@ -20,17 +9,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T20:00:00-08:00</news:publication_date>
       <news:title>Four Straight Losses Later, Israel Adesanya Still Has to Prove He Can Win Again: Adesanya Faces Shara Magomedov in Riyadh on December 5</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/soccer/spain-argentina-world-cup-final-1-0-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:55:00-08:00</news:publication_date>
-      <news:title>Spain Did Not Just Win the World Cup, They Closed an Era: Spain 1, Argentina 0 After Extra Time</news:title>
     </news:news>
   </url>
   <url>
@@ -45,17 +23,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/soccer/harry-kane-ballon-dor-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:45:00-08:00</news:publication_date>
-      <news:title>Harry Kane Finally Got the Award That Kept Missing Him: Kane Wins the 2026 Ballon d'Or</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/oliveira-lopes-bmf-ufc-335/</loc>
     <news:news>
       <news:publication>
@@ -64,17 +31,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T19:40:00-08:00</news:publication_date>
       <news:title>Charles Oliveira Is Defending the BMF Belt for the First Time: Oliveira vs Lopes Headlines UFC 335 on December 12</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/soccer/usmnt-haiti-pochettino-final-game-2-0/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:35:00-08:00</news:publication_date>
-      <news:title>Pochettino Left on a High, and the USMNT Now Has a Real Question to Answer: USA 2, Haiti 0</news:title>
     </news:news>
   </url>
   <url>
@@ -89,17 +45,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/soccer/messi-inter-miami-columbus-playoffs-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:25:00-08:00</news:publication_date>
-      <news:title>Messi Scored 26, and It Still Was Not Enough: Columbus 1, Inter Miami 0, Crew Sweep the Series 2-0</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/harrison-nunes-ufc-334/</loc>
     <news:news>
       <news:publication>
@@ -108,17 +53,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T19:20:00-08:00</news:publication_date>
       <news:title>Kayla Harrison Submitted Amanda Nunes in the Fourth Round: Harrison Is Still the Champion, and Now She Wants Ronda Rousey</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/soccer/seattle-sounders-real-salt-lake-penalties-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:15:00-08:00</news:publication_date>
-      <news:title>The Sounders Season Ended the Way It Started, in Penalties: Real Salt Lake 1, Seattle Sounders 1, RSL Win 4-2 on Penalties</news:title>
     </news:news>
   </url>
   <url>
@@ -133,17 +67,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:05:00-08:00</news:publication_date>
-      <news:title>Barcelona Are Running Away With La Liga, and Mourinho Is Back in the Middle of It: Barcelona Lead by Six</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/thompson-radtke-retirement-ufc-334/</loc>
     <news:news>
       <news:publication>
@@ -152,17 +75,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T19:00:00-08:00</news:publication_date>
       <news:title>Stephen Thompson Ended His Career the Way Fighters Dream About It: Thompson Knocks Out Charles Radtke With a Wheel Kick at UFC 334</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/soccer/psg-barcelona-4-2-kvaratskhelia-acl/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T18:55:00-08:00</news:publication_date>
-      <news:title>PSG Won the Game and Lost Their Star: PSG 4, Barcelona 2, Kvaratskhelia Out for the Season</news:title>
     </news:news>
   </url>
   <url>
@@ -177,17 +89,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/soccer/kansas-city-current-nwsl-championship-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T18:45:00-08:00</news:publication_date>
-      <news:title>Kansas City Finally Got Its Title, and Seattle Got a Farewell: Kansas City Current 2, Washington Spirit 1</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/ufc-335-card-losses-pyfer-nickal-cleveland/</loc>
     <news:news>
       <news:publication>
@@ -199,14 +100,14 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/soccer/champions-league-dec-8-9-preview-2026/</loc>
+    <loc>https://robireport.com/articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid/</loc>
     <news:news>
       <news:publication>
         <news:name>Robi Report</news:name>
         <news:language>en</news:language>
       </news:publication>
       <news:publication_date>2026-12-01T18:35:00-08:00</news:publication_date>
-      <news:title>The Champions League Week That Could Reshape the Table: Arsenal vs Real Madrid, Barcelona vs Man City</news:title>
+      <news:title>Barcelona Are Running Away With La Liga, and Mourinho Is Back in the Middle of It: Barcelona Lead by Six</news:title>
     </news:news>
   </url>
   <url>
@@ -218,6 +119,28 @@
       </news:publication>
       <news:publication_date>2026-12-01T18:30:00-08:00</news:publication_date>
       <news:title>UFC BJJ 14 Is Thursday in Las Vegas: Tackett Defends His Welterweight Title Against Wojcik</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/soccer/champions-league-dec-8-9-preview-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T16:20:00-08:00</news:publication_date>
+      <news:title>The Champions League Week That Could Reshape the Table: Arsenal vs Real Madrid, Barcelona vs Man City</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/soccer/psg-barcelona-4-2-kvaratskhelia-acl/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T14:45:00-08:00</news:publication_date>
+      <news:title>PSG Won the Game and Lost Their Star: PSG 4, Barcelona 2, Kvaratskhelia Out for the Season</news:title>
     </news:news>
   </url>
   <url>
