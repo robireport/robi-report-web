@@ -34,7 +34,7 @@ LEAD_ORDER = {
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/2023-draft-winners-losers.html',
     'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
-    'boxing': 'articles/boxing/how-to-fix-boxing.html',
+    'boxing': 'articles/boxing/fury-joshua-cardiff-dec-11-preview.html',
     'soccer': 'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
     'mlb': 'articles/mlb/mariners-2022-campaign.html',
 }
