@@ -33,7 +33,7 @@ LEAD_ORDER = {
     'nba': 'articles/nba/luka-doncic-mvp-case-2026-27.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/2023-draft-winners-losers.html',
-    'ufc': 'articles/ufc/ufc-business-model.html',
+    'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
     'boxing': 'articles/boxing/how-to-fix-boxing.html',
     'soccer': 'articles/soccer/arsenal-manchester-city-2-2-dec-29-2026.html',
     'mlb': 'articles/mlb/mariners-2022-campaign.html',
