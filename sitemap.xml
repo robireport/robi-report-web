@@ -301,7 +301,25 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nfl/bears-lions-39-35-thanksgiving-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/bills-chiefs-13-10-thanksgiving-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nfl/bills-titans-blowout/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/chiefs-rams-week-13-preview-dec-3-2026/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -325,6 +343,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nfl/eagles-cowboys-39-38-thanksgiving-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nfl/free-agency-winners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -332,6 +356,42 @@
   </url>
   <url>
     <loc>https://robireport.com/articles/nfl/improving-the-nfl/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/seahawks-49ers-20-17-week-12-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/seahawks-49ers-32-29-week-5-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/seahawks-bears-34-17-week-8-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/seahawks-chiefs-20-3-week-7-2026/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/seahawks-raiders-21-13-week-10-2026/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
