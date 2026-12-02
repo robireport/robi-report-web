@@ -1,10 +1,10 @@
 {
-  "arsenal-emirates.jpg": {
-    "source_url": "https://commons.wikimedia.org/wiki/File:Emirates_Stadium_-_geograph.org.uk_-_4006374.jpg",
-    "license": "CC BY-SA 2.0",
-    "credit": "Russel Wills",
-    "original_dimensions": "1600x1097",
-    "cropped_dimensions": "1600x900",
+  "arsenal-emirates-chelsea-2026.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arsenal-Chelsea_2026-09-06.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Erik Cleves Kristensen",
+    "original_dimensions": "3862x2575",
+    "cropped_dimensions": "1920x1080",
     "aspect_ratio": "16:9"
   },
   "spain-world-cup-2010.jpg": {
@@ -31,16 +31,16 @@
     "cropped_dimensions": "1920x1080",
     "aspect_ratio": "16:9"
   },
-  "historic-crew-stadium.jpg": {
-    "source_url": "https://commons.wikimedia.org/wiki/File:Drone_Last_Game_at_Historic_Crew_Stadium.jpg",
+  "messi-camp-nou.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lionel_Messi_in_a_La_Liga_match_at_Camp_Nou,_Barcelona_(_Ank_Kumar,_Infosys_Limited)_02.jpg",
     "license": "CC BY-SA 4.0",
-    "credit": "InvadingInvader",
-    "original_dimensions": "4000x2250",
+    "credit": "Ank Kumar",
+    "original_dimensions": "4072x2715",
     "cropped_dimensions": "1920x1080",
     "aspect_ratio": "16:9"
   },
-  "sounders-lumen-field.jpg": {
-    "source_url": "https://commons.wikimedia.org/wiki/File:Seattle_Sounders_FC_vs._Charlotte_FC_from_SE_side_-_Feb_2025.jpg",
+  "sounders-lumen-lineup-2023.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Leagues_Cup_-_Seattle_vs._Monterrey_-_combined_starting_lineups.jpg",
     "license": "CC BY-SA 4.0",
     "credit": "SounderBruce",
     "original_dimensions": "4080x3072",
@@ -63,11 +63,11 @@
     "cropped_dimensions": "1920x1080",
     "aspect_ratio": "16:9"
   },
-  "cpkc-stadium-2024.jpg": {
-    "source_url": "https://commons.wikimedia.org/wiki/File:CPKC_Stadium,_2024.jpg",
-    "license": "CC BY 4.0",
-    "credit": "CNC33",
-    "original_dimensions": "4032x3024",
+  "kc-current-championship-2026.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:KC_Current_Championship_Celebration_11_24_2026_(75).jpg",
+    "license": "Public domain",
+    "credit": "edwarddallas",
+    "original_dimensions": "4000x3000",
     "cropped_dimensions": "1920x1080",
     "aspect_ratio": "16:9"
   },
