@@ -181,6 +181,9 @@ def build_related_card_html(peer: Path) -> str:
 
 def build_related_articles_html(source: Path, limit: int = 7) -> str:
     category = source.parent.name
+    if category == 'mlb':
+        # The Dec 1, 2026 MLB package should all appear in More from MLB.
+        limit = max(limit, 11)
     peers = [
         candidate
         for candidate in iter_source_articles()

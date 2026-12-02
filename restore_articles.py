@@ -36,7 +36,7 @@ LEAD_ORDER = {
     'ufc': 'articles/ufc/ufc-business-model.html',
     'boxing': 'articles/boxing/how-to-fix-boxing.html',
     'soccer': 'articles/soccer/emma-hayes-shebelieves-roster.html',
-    'mlb': 'articles/mlb/mariners-2022-campaign.html',
+    'mlb': 'articles/mlb/mlb-lockout-salary-cap-dec-1-2026.html',
 }
 
 # Homepage main column. The right-hand LATEST sidebar is HOME_LATEST_ORDER.
@@ -49,6 +49,16 @@ HOME_WNBA_ORDER = [
 # Homepage LATEST sidebar, newest first. These are the article file stems.
 # Do not shorten them (for example, giannis or zion).
 HOME_LATEST_ORDER = [
+    'articles/mlb/mlb-lockout-salary-cap-dec-1-2026.html',
+    'articles/mlb/brewers-rays-world-series-game-5-2026.html',
+    'articles/mlb/pete-crow-armstrong-nl-mvp-2026.html',
+    'articles/mlb/yordan-alvarez-al-mvp-2026.html',
+    'articles/mlb/tarik-skubal-mets-450-million-2026.html',
+    'articles/mlb/misiorowski-schlittler-cy-young-2026.html',
+    'articles/mlb/padres-offseason-suzuki-king-miller-duran.html',
+    'articles/mlb/cubs-rogers-sato-240-million-2026.html',
+    'articles/mlb/mariners-jose-caballero-yankees-trade-2026.html',
+    'articles/mlb/freddy-peralta-orioles-125-million-2026.html',
     'articles/nba/pistons-nuggets-john-collins-112-99.html',
     'articles/nba/thunder-nets-sga-109-101.html',
     'articles/nba/rockets-lakers-sengun-110-105.html',
