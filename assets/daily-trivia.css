@@ -1,0 +1,204 @@
+.daily-trivia {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(70vh, 520px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-primary, #111827);
+  pointer-events: none;
+}
+
+.daily-trivia * {
+  box-sizing: border-box;
+}
+
+.daily-trivia-panel,
+.daily-trivia-tab {
+  pointer-events: auto;
+}
+
+.daily-trivia-panel[hidden],
+.daily-trivia-tab[hidden] {
+  display: none !important;
+}
+
+.daily-trivia-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 14px 16px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-hover, rgba(15, 23, 42, 0.14));
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgba(15, 23, 42, 0.1));
+  overflow: auto;
+}
+
+.daily-trivia-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.daily-trivia-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #10B981);
+}
+
+.daily-trivia-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.daily-trivia-icon,
+.daily-trivia-tab,
+.daily-trivia-next,
+.daily-trivia-option {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.daily-trivia-icon {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border-hover, rgba(15, 23, 42, 0.14));
+  border-radius: var(--radius-sm, 8px);
+  background: transparent;
+  color: var(--text-secondary, #4B5563);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.daily-trivia-icon:hover,
+.daily-trivia-option:hover:not(:disabled) {
+  border-color: var(--text-muted, #6B7280);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.daily-trivia-progress,
+.daily-trivia-feedback,
+.daily-trivia-note,
+.daily-trivia-message {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-secondary, #4B5563);
+}
+
+.daily-trivia-question,
+.daily-trivia-score {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.daily-trivia-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 769px) {
+  .daily-trivia-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+.daily-trivia-option {
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  border-radius: var(--radius-sm, 8px);
+  background: #ffffff;
+  color: var(--text-primary, #111827);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.daily-trivia-option:disabled {
+  cursor: default;
+}
+
+.daily-trivia-option.is-correct {
+  border-color: var(--accent, #10B981);
+  background: #ECFDF5;
+}
+
+.daily-trivia-option.is-wrong {
+  border-color: #B91C1C;
+  background: #FEF2F2;
+}
+
+.daily-trivia-next {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--accent, #10B981);
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.daily-trivia-next:hover {
+  background: var(--accent-hover, #34D399);
+}
+
+.daily-trivia-tab {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent, #10B981);
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(15, 23, 42, 0.08));
+}
+
+.daily-trivia.is-tab {
+  width: auto;
+  max-height: none;
+}
+
+.daily-trivia-icon:focus-visible,
+.daily-trivia-tab:focus-visible,
+.daily-trivia-next:focus-visible,
+.daily-trivia-option:focus-visible {
+  outline: 2px solid var(--accent, #10B981);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .daily-trivia {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(320px, calc(100vw - 24px));
+    max-height: min(52vh, 420px);
+  }
+
+  .daily-trivia.is-tab {
+    width: auto;
+    max-height: none;
+  }
+}
