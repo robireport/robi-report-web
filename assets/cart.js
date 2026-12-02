@@ -125,28 +125,14 @@
     write(read().filter(function (item) { return item.id !== id; }));
   }
 
-  function checkoutHref(items) {
-    var lines = items.map(function (item) {
+  var CHECKOUT_URL = 'https://formsubmit.co/ajax/matthew.robi@robireport.com';
+  var placedOrder = null;
+
+  function orderLines(items) {
+    return items.map(function (item) {
       var color = item.colorLabel ? ' (' + item.colorLabel + ')' : '';
       return '- ' + item.name + color + ' x ' + item.qty + ' — ' + money(item.price * item.qty);
-    });
-    var body = [
-      'Hi Robi Report,',
-      '',
-      'I would like to order:',
-      '',
-      lines.join('\n'),
-      '',
-      'Subtotal: ' + money(subtotal(items)),
-      '',
-      'Name: ',
-      'Shipping address: ',
-      '',
-      'Thanks!'
-    ].join('\n');
-    return 'mailto:matthew.robi@robireport.com?subject=' +
-      encodeURIComponent('Order: Robi Report Shop') +
-      '&body=' + encodeURIComponent(body);
+    }).join('\n');
   }
 
   function isShopPage() {
@@ -232,9 +218,31 @@
     window.setTimeout(done, 1000);
   }
 
+  function renderConfirmation(order) {
+    var rootEl = document.getElementById('cart-root');
+    var countEl = document.getElementById('cart-count-label');
+    if (countEl) countEl.textContent = 'Order sent';
+    if (!rootEl) return;
+    var lines = order.items.map(function (item) {
+      var color = item.colorLabel ? ' · ' + escapeHtml(item.colorLabel) : '';
+      return '<li>' + escapeHtml(item.name) + color + ' × ' + item.qty + '</li>';
+    }).join('');
+    rootEl.innerHTML =
+      '<div class="cart-sent">' +
+        '<h2>Order sent</h2>' +
+        '<p>The shop has your order. A reply will go to <strong>' + escapeHtml(order.email) + '</strong> to confirm payment and shipping.</p>' +
+        '<ul class="cart-sent-items">' + lines + '</ul>' +
+        '<a class="btn btn-primary btn-lg" href="' + escapeHtml(root + 'shop.html') + '">Continue shopping</a>' +
+      '</div>';
+  }
+
   function renderPage() {
     var rootEl = document.getElementById('cart-root');
     if (!rootEl) return;
+    if (placedOrder) {
+      renderConfirmation(placedOrder);
+      return;
+    }
     var items = read();
     var countEl = document.getElementById('cart-count-label');
     if (countEl) {
@@ -283,8 +291,24 @@
         '<aside class="cart-summary">' +
           '<h2>Order summary</h2>' +
           '<p class="cart-summary-row"><span>Subtotal</span><strong>' + money(subtotal(items)) + '</strong></p>' +
-          '<p class="cart-summary-note">Checkout opens an email with this order. We reply to confirm payment and shipping.</p>' +
-          '<a class="btn btn-primary btn-lg" id="cart-checkout" href="' + escapeHtml(checkoutHref(items)) + '">Checkout by email</a>' +
+          '<p class="cart-summary-note">We email you to confirm payment and shipping. Nothing is charged on this page.</p>' +
+          '<form class="cart-checkout" id="cart-checkout-form">' +
+            '<label class="cart-field">Name' +
+              '<input name="name" type="text" required autocomplete="name" maxlength="120" />' +
+            '</label>' +
+            '<label class="cart-field">Email' +
+              '<input name="email" type="email" required autocomplete="email" maxlength="160" />' +
+            '</label>' +
+            '<label class="cart-field">Shipping address' +
+              '<textarea name="address" required autocomplete="shipping street-address" rows="3" maxlength="500"></textarea>' +
+            '</label>' +
+            '<p class="cart-checkout-error" id="cart-checkout-error" hidden></p>' +
+            '<div class="cart-checkout-fallback" id="cart-checkout-fallback" hidden>' +
+              '<a class="btn btn-outline btn-lg" id="cart-checkout-gmail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/">Open in Gmail</a>' +
+              '<a class="btn btn-outline btn-lg" id="cart-checkout-outlook" target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/">Open in Outlook</a>' +
+            '</div>' +
+            '<button type="submit" class="btn btn-primary btn-lg">Checkout by email</button>' +
+          '</form>' +
           '<a class="btn btn-outline btn-lg" href="' + escapeHtml(root + 'shop.html') + '">Continue shopping</a>' +
         '</aside>' +
       '</div>';
@@ -307,11 +331,116 @@
     else if (action === 'remove') remove(id);
   }
 
+  function showCheckoutError(form, message) {
+    var errorEl = form.querySelector('#cart-checkout-error');
+    if (!errorEl) return;
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+
+  function showMailFallback(form, items, name, email, address) {
+    var fallback = form.querySelector('#cart-checkout-fallback');
+    var gmail = form.querySelector('#cart-checkout-gmail');
+    var outlook = form.querySelector('#cart-checkout-outlook');
+    if (!fallback || !gmail || !outlook) return;
+    var body = [
+      'Hi Robi Report,',
+      '',
+      'I would like to order:',
+      '',
+      orderLines(items),
+      '',
+      'Subtotal: ' + money(subtotal(items)),
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Shipping address: ' + address
+    ].join('\n');
+    var subject = 'Order: Robi Report Shop';
+    var to = 'matthew.robi@robireport.com';
+    gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' +
+      encodeURIComponent(to) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    outlook.href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' +
+      encodeURIComponent(to) + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    fallback.hidden = false;
+  }
+
+  function onCheckout(event) {
+    var form = event.target;
+    if (!form || form.id !== 'cart-checkout-form') return;
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    var items = read();
+    if (!items.length) return;
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var address = form.address.value.trim();
+    var button = form.querySelector('button[type="submit"]');
+    var errorEl = form.querySelector('#cart-checkout-error');
+    if (errorEl) errorEl.hidden = true;
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending…';
+    }
+    var payload = {
+      name: name,
+      email: email,
+      address: address,
+      order: orderLines(items),
+      subtotal: money(subtotal(items)),
+      _subject: 'Order: Robi Report Shop',
+      _template: 'table',
+      _replyto: email,
+      _captcha: 'false'
+    };
+    fetch(CHECKOUT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      return response.text().then(function (text) {
+        var data = {};
+        try { data = JSON.parse(text); } catch (err) { data = {}; }
+        if (!response.ok || data.success === false || data.success === 'false' || !data.success) {
+          throw new Error('Unable to send the order.');
+        }
+        return data;
+      });
+    }).then(function () {
+      placedOrder = {
+        email: email,
+        items: items.map(function (item) { return Object.assign({}, item); })
+      };
+      memory = [];
+      try {
+        localStorage.setItem(STORAGE_KEY, '[]');
+      } catch (err) {
+        persistOk = false;
+      }
+      renderBadge();
+      renderPage();
+    }).catch(function () {
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Checkout by email';
+      }
+      showCheckoutError(form, 'The order did not send from here. Open it in your email instead.');
+      showMailFallback(form, items, name, email, address);
+    });
+  }
+
   function bindPage() {
     var rootEl = document.getElementById('cart-root');
     if (!rootEl || pageBound) return;
     pageBound = true;
     rootEl.addEventListener('click', onPageClick);
+    rootEl.addEventListener('submit', onCheckout);
   }
 
   function boot() {
