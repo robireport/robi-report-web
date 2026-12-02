@@ -3,11 +3,12 @@
   "private": true,
   "description": "Robi Report static site",
   "scripts": {
-    "build:articles": "python scripts/build-articles.py",
-    "build": "python scripts/build-articles.py",
+    "trivia:check": "python scripts/check_trivia.py",
+    "build:articles": "python scripts/check_trivia.py && python scripts/build-articles.py",
+    "build": "python scripts/check_trivia.py && python scripts/build-articles.py",
     "new-article": "python scripts/new-article.py",
     "seo:apply": "python scripts/apply-seo.py",
     "seo:verify": "python scripts/verify-seo.py",
-    "publish:articles": "python restore_articles.py && python scripts/apply-seo.py"
+    "publish:articles": "python scripts/check_trivia.py && python restore_articles.py && python scripts/apply-seo.py"
   }
 }

@@ -612,6 +612,12 @@ def patch_sog(all_articles: dict[str, dict]) -> None:
 
 
 def main() -> None:
+    from check_trivia import main as check_trivia_main
+
+    trivia_status = check_trivia_main()
+    if trivia_status != 0:
+        raise SystemExit(trivia_status)
+
     all_articles: dict[str, dict] = {}
     by_sport: dict[str, list[dict]] = {}
 

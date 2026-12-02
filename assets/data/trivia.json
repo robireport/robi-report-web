@@ -1,0 +1,64 @@
+{
+  "2026-12-01": [
+    {
+      "question": "Who is the NBA's all-time leading scorer?",
+      "options": ["LeBron James", "Kareem Abdul-Jabbar", "Karl Malone", "Kobe Bryant"],
+      "answer": "LeBron James",
+      "explanation": "LeBron James passed Kareem Abdul-Jabbar in February 2023."
+    },
+    {
+      "question": "Which player scored 100 points in a single NBA game?",
+      "options": ["Wilt Chamberlain", "Kobe Bryant", "Michael Jordan", "Elgin Baylor"],
+      "answer": "Wilt Chamberlain",
+      "explanation": "Wilt Chamberlain scored 100 points for Philadelphia against New York on March 2, 1962."
+    },
+    {
+      "question": "Who has won the most NBA MVP awards?",
+      "options": ["Kareem Abdul-Jabbar", "Michael Jordan", "LeBron James", "Bill Russell"],
+      "answer": "Kareem Abdul-Jabbar",
+      "explanation": "Kareem Abdul-Jabbar won 6 MVP awards, more than any other player."
+    },
+    {
+      "question": "Which franchise has won the most NBA championships?",
+      "options": ["Boston Celtics", "Los Angeles Lakers", "Chicago Bulls", "Golden State Warriors"],
+      "answer": "Boston Celtics",
+      "explanation": "The Boston Celtics have won 18 championships, one more than the Los Angeles Lakers at 17."
+    },
+    {
+      "question": "Who is the NBA's all-time assists leader?",
+      "options": ["John Stockton", "Magic Johnson", "Chris Paul", "Jason Kidd"],
+      "answer": "John Stockton",
+      "explanation": "John Stockton finished with 15,806 assists, more than any other player."
+    },
+    {
+      "question": "Who has the most triple-doubles in NBA history?",
+      "options": ["Russell Westbrook", "Oscar Robertson", "Magic Johnson", "LeBron James"],
+      "answer": "Russell Westbrook",
+      "explanation": "Russell Westbrook passed Oscar Robertson for the career triple-double record in 2021."
+    },
+    {
+      "question": "Who has made the most three-pointers in NBA history?",
+      "options": ["Stephen Curry", "Ray Allen", "James Harden", "Reggie Miller"],
+      "answer": "Stephen Curry",
+      "explanation": "Stephen Curry passed Ray Allen for the career three-point record in December 2021."
+    },
+    {
+      "question": "Which team holds the record for the longest winning streak in NBA history?",
+      "options": ["Los Angeles Lakers", "Golden State Warriors", "Miami Heat", "Boston Celtics"],
+      "answer": "Los Angeles Lakers",
+      "explanation": "The 1971-72 Los Angeles Lakers won 33 games in a row."
+    },
+    {
+      "question": "In what year was the league that became the NBA founded, as the Basketball Association of America?",
+      "options": ["1946", "1936", "1956", "1966"],
+      "answer": "1946",
+      "explanation": "The Basketball Association of America was founded in 1946, and became the NBA in 1949."
+    },
+    {
+      "question": "Who was the first player drafted straight out of high school in 20 years, when he was picked in 1995?",
+      "options": ["Kevin Garnett", "Kobe Bryant", "LeBron James", "Tracy McGrady"],
+      "answer": "Kevin Garnett",
+      "explanation": "Kevin Garnett was drafted No. 5 overall in 1995, the first high school player drafted in 20 years."
+    }
+  ]
+}

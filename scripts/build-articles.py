@@ -12,6 +12,7 @@ from article_lib import (
     sync_article,
     write_redirect_map,
 )
+from check_trivia import main as check_trivia_main
 from seo_lib import write_site_redirects
 from sitemap_lib import write_sitemaps
 
@@ -24,6 +25,10 @@ def main() -> int:
         print('articles/{category}/{slug}.html file (one ../ level deeper).')
         print('Run with no arguments to sync all articles.')
         return 0
+
+    trivia_status = check_trivia_main()
+    if trivia_status != 0:
+        return trivia_status
 
     if len(sys.argv) > 1:
         synced = []

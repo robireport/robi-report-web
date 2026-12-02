@@ -124,6 +124,16 @@ def parse_read_time(source_html: str) -> str:
     return match.group(1) if match else '5 min read'
 
 
+def ensure_daily_trivia(content: str, asset_prefix: str) -> str:
+    if 'assets/daily-trivia.js' in content:
+        return content
+    marker = 'assets/nav-mobile.js"></script>'
+    if marker not in content:
+        return content
+    tag = f'  <script src="{asset_prefix}assets/daily-trivia.js" defer></script>'
+    return content.replace(marker, marker + '\n' + tag, 1)
+
+
 def ensure_article_related_assets(content: str, asset_prefix: str) -> str:
     if 'assets/article-related.css' in content:
         return content
@@ -231,6 +241,7 @@ def sync_article(source: Path) -> Path:
     content = sanitize_article_content_html(content)
     content = ensure_article_byline(content)
     content = ensure_article_related_assets(content, '../../')
+    content = ensure_daily_trivia(content, '../../')
     source_rel_path = normalize_rel_path(source)
     source.write_text(
         apply_seo(content, source_rel_path, source_path=source),
@@ -242,6 +253,7 @@ def sync_article(source: Path) -> Path:
         source_path=source,
     )
     index_content = ensure_article_related_assets(index_content, '../../../')
+    index_content = ensure_daily_trivia(index_content, '../../../')
     index_content = inject_related_articles(index_content, source)
     index_path.write_text(index_content, encoding='utf-8')
     return index_path
