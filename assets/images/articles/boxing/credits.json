@@ -1,0 +1,92 @@
+{
+  "anthony-joshua-presser.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anthony_Joshua_Press_Conference.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "JazzyJoeyD",
+    "original_dimensions": "5472x3080",
+    "note": "December 2019 heavyweight press conference, not the Cardiff fight",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "canelo-los-pinos.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Visita_del_boxeador_Sa%C3%BAl_%E2%80%9CCanelo%E2%80%9D_%C3%81lvarez_a_la_Residencia_Oficial_de_Los_Pinos.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Presidencia de la Republica Mexicana",
+    "original_dimensions": "4716x3142",
+    "note": "Official visit to Los Pinos, not the Mbilli fight",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "lauren-price-2021.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lauren_Price_in_2021.png",
+    "license": "CC BY 3.0",
+    "credit": "National Lottery Good Causes",
+    "original_dimensions": "661x882",
+    "note": "Framed portrait because the source is a small portrait. 2021 GB kit, not the Cardiff title fight.",
+    "cropped_dimensions": "1600x900",
+    "aspect_ratio": "16:9"
+  },
+  "david-benavidez-2024.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:David_Benavidez_2024.png",
+    "license": "CC BY-SA 4.0",
+    "credit": "Million Dollaz Worth of Game",
+    "original_dimensions": "546x680",
+    "note": "Framed portrait because the source is a small portrait. 2024, not the Glendale fight.",
+    "cropped_dimensions": "1600x900",
+    "aspect_ratio": "16:9"
+  },
+  "amanda-serrano-2011.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amanda_Serrano_(Aviator_Arena,_2011).jpg",
+    "license": "CC0",
+    "credit": "Wikimedia Commons",
+    "original_dimensions": "3637x2433",
+    "note": "2011 win at Aviator Arena, not the 2027 San Juan farewell",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "agit-kabayel-fame-fighting.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Agit_Kabayel,_Eugen_Lorenz_-_2026290_223602_2026-10-17_Fame_Fighting_4_-_Sven_-_1D_X_MK_II_-_4248_-_AK8I1680.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Sven Mandel",
+    "original_dimensions": "4499x2999",
+    "note": "Fame Fighting 4 faceoff on October 17, 2026, not the November 28 title defense",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "boxing-ring.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Set-up_of_a_boxing_Ring.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Micheal Kaluba",
+    "original_dimensions": "4032x1908",
+    "note": "No freely licensed photo of Gabriela Fundora on Commons",
+    "cropped_dimensions": "1616x909",
+    "aspect_ratio": "16:9"
+  },
+  "college-park-center.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Arlington_March_2021_008_(College_Park_Center).jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Michael Barera",
+    "original_dimensions": "6000x4000",
+    "note": "College Park Center in March 2021, not fight night. No freely licensed photo of Alycia Baumgardner on Commons.",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  },
+  "devin-haney-2024.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Devin_Haney_in_2024.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Million Dollaz Worth of Game",
+    "original_dimensions": "1024x1290",
+    "note": "Framed portrait. 2024, not the San Francisco fight.",
+    "cropped_dimensions": "1600x900",
+    "aspect_ratio": "16:9"
+  },
+  "coca-cola-arena-dubai.jpg": {
+    "source_url": "https://commons.wikimedia.org/wiki/File:Coca-Cola_Arena_-_15_Nov_2019_.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Ninoksha Maria",
+    "original_dimensions": "6720x4480",
+    "note": "Coca-Cola Arena on November 15, 2019, not Christmas Eve 2026",
+    "cropped_dimensions": "1920x1080",
+    "aspect_ratio": "16:9"
+  }
+}

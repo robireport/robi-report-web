@@ -12,116 +12,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/boxing/fury-joshua-cardiff-dec-11-preview/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:10:00-08:00</news:publication_date>
-      <news:title>Ten Years of Talk Is Finally Over: Tyson Fury Meets Anthony Joshua in Cardiff on December 11</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/canelo-mbilli-hutchinson-175-door-open/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:09:00-08:00</news:publication_date>
-      <news:title>Old School Canelo Is Back: Alvarez Reclaims His Belt, and the Door to 175 Is Open Again</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/lauren-price-undisputed-welterweight-kotaskova/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:08:00-08:00</news:publication_date>
-      <news:title>Lauren Price Is Undisputed: Wales Has Its First Four Belt Champion</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/benavidez-cieslak-glendale-dec-5-preview/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:07:00-08:00</news:publication_date>
-      <news:title>Benavidez Goes Home to Unify: Three Cruiserweight Belts on the Line in Glendale</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/amanda-serrano-last-walk-falzon-jan-9/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:06:00-08:00</news:publication_date>
-      <news:title>The Last Walk: Amanda Serrano Says Goodbye in San Juan on January 9</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/kabayel-hysa-wbc-heavyweight-nov-28/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:05:00-08:00</news:publication_date>
-      <news:title>Kabayel Keeps His Belt in Two Rounds: A Strange End in Dusseldorf</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/fundora-zapotoczna-undisputed-flyweight-nov-20/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:04:00-08:00</news:publication_date>
-      <news:title>Fundora Stays Undisputed: Two Knockdowns, One Clear Win in Indio</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/baumgardner-turhan-ibf-lightweight-nov-8/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:03:00-08:00</news:publication_date>
-      <news:title>Baumgardner Is a Two Division Champion: A Shutout in Arlington</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/december-boxing-calendar-bivol-haney-lara/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:02:00-08:00</news:publication_date>
-      <news:title>December Is Stacked: Bivol, Haney, Lara, and Two Title Fights on One Night</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/boxing/paul-doumbe-cameron-mayer-dec-24-dubai/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:01:00-08:00</news:publication_date>
-      <news:title>Christmas Eve in Dubai: Jake Paul Meets Doumbe, and Cameron Meets Mayer Again</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/adesanya-magomedov-riyadh-dec-5/</loc>
     <news:news>
       <news:publication>
@@ -284,6 +174,61 @@
       </news:publication>
       <news:publication_date>2026-12-01T12:00:00-08:00</news:publication_date>
       <news:title>Luka Doncic Is Playing Like the MVP Again: It Is Time to Stop Pretending He Has Not Earned One Yet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/boxing/fury-joshua-cardiff-dec-11-preview/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T11:15:00-08:00</news:publication_date>
+      <news:title>Ten Years of Talk Is Finally Over: Tyson Fury Meets Anthony Joshua in Cardiff on December 11</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/boxing/benavidez-cieslak-glendale-dec-5-preview/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T10:40:00-08:00</news:publication_date>
+      <news:title>Benavidez Goes Home to Unify: Three Cruiserweight Belts on the Line in Glendale</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/boxing/december-boxing-calendar-bivol-haney-lara/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T10:05:00-08:00</news:publication_date>
+      <news:title>December Is Stacked: Bivol, Haney, Lara, and Two Title Fights on One Night</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/boxing/amanda-serrano-last-walk-falzon-jan-9/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T09:30:00-08:00</news:publication_date>
+      <news:title>The Last Walk: Amanda Serrano Says Goodbye in San Juan on January 9</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/boxing/paul-doumbe-cameron-mayer-dec-24-dubai/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T09:00:00-08:00</news:publication_date>
+      <news:title>Christmas Eve in Dubai: Jake Paul Meets Doumbe, and Cameron Meets Mayer Again</news:title>
     </news:news>
   </url>
   <url>
