@@ -36,7 +36,7 @@ LEAD_ORDER = {
     'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
     'boxing': 'articles/boxing/fury-joshua-cardiff-dec-11-preview.html',
     'soccer': 'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
-    'mlb': 'articles/mlb/mariners-2022-campaign.html',
+    'mlb': 'articles/mlb/mlb-lockout-salary-cap-dec-1-2026.html',
 }
 
 # Homepage main column. The right-hand LATEST sidebar is HOME_LATEST_ORDER.
@@ -49,7 +49,9 @@ HOME_WNBA_ORDER = [
 # Homepage LATEST sidebar, newest first. These are the article file stems.
 # Do not shorten them (for example, giannis or zion).
 HOME_LATEST_ORDER = [
+    'articles/mlb/mlb-lockout-salary-cap-dec-1-2026.html',
     'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
+    'articles/mlb/padres-offseason-suzuki-king-miller-duran.html',
     'articles/soccer/champions-league-dec-8-9-preview-2026.html',
     'articles/soccer/psg-barcelona-4-2-kvaratskhelia-acl.html',
     'articles/nba/pistons-nuggets-john-collins-112-99.html',
@@ -58,13 +60,21 @@ HOME_LATEST_ORDER = [
     'articles/nba/celtics-mavericks-tatum-scheierman-125-101.html',
     'articles/nba/bucks-spurs-rollins-132-125.html',
     'articles/nba/pelicans-kings-zion-williamson-113-105.html',
+    'articles/mlb/mariners-jose-caballero-yankees-trade-2026.html',
     'articles/soccer/arsenal-manchester-city-2-2-dec-29-2026.html',
     'articles/soccer/messi-inter-miami-columbus-playoffs-2026.html',
+    'articles/mlb/freddy-peralta-orioles-125-million-2026.html',
+    'articles/mlb/cubs-rogers-sato-240-million-2026.html',
+    'articles/mlb/tarik-skubal-mets-450-million-2026.html',
     'articles/soccer/kansas-city-current-nwsl-championship-2026.html',
     'articles/soccer/seattle-sounders-real-salt-lake-penalties-2026.html',
     'articles/soccer/usmnt-haiti-pochettino-final-game-2-0.html',
+    'articles/mlb/yordan-alvarez-al-mvp-2026.html',
+    'articles/mlb/pete-crow-armstrong-nl-mvp-2026.html',
+    'articles/mlb/misiorowski-schlittler-cy-young-2026.html',
     'articles/nba/lakers-blazers-luka-doncic-124-118.html',
     'articles/nba/blazers-nuggets-denver-118-110.html',
+    'articles/mlb/brewers-rays-world-series-game-5-2026.html',
 ]
 
 INDEX_FEATURED_ORDER = [

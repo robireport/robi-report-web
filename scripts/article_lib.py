@@ -181,9 +181,14 @@ def build_related_card_html(peer: Path) -> str:
 
 def build_related_articles_html(source: Path, limit: int | None = None) -> str:
     category = source.parent.name
-    # Soccer pages should show the full December 1 set, plus the older Emma Hayes story.
+    # Soccer and MLB pages should show the full December 1 sets.
     if limit is None:
-        limit = 10 if category == 'soccer' else 7
+        if category == 'mlb':
+            limit = 11
+        elif category == 'soccer':
+            limit = 10
+        else:
+            limit = 7
     peers = [
         candidate
         for candidate in iter_source_articles()
