@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://robireport.com/articles/nfl/chiefs-rams-week-13-preview-dec-3-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-02T08:00:00-08:00</news:publication_date>
+      <news:title>Thursday Night Is a Test for Both Teams: Chiefs Visit Rams on Dec 3</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/mlb/mlb-lockout-salary-cap-dec-1-2026/</loc>
     <news:news>
       <news:publication>
@@ -210,6 +221,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T10:00:00-08:00</news:publication_date>
+      <news:title>Week 12 in One Place: Bills and 49ers at Ten and One, Bears at Nine and Two</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/boxing/amanda-serrano-last-walk-falzon-jan-9/</loc>
     <news:news>
       <news:publication>
@@ -317,6 +339,17 @@
       </news:publication>
       <news:publication_date>2026-11-30T19:40:00-08:00</news:publication_date>
       <news:title>He Is Back Where It Started: Mariners Bring Jose Caballero Home From the Yankees</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nfl/seahawks-49ers-20-17-week-12-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T09:00:00-08:00</news:publication_date>
+      <news:title>Seventeen Points in the First Half, Then Nothing: 49ers Come Back to Beat Seahawks 20-17</news:title>
     </news:news>
   </url>
 </urlset>

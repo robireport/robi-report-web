@@ -32,7 +32,7 @@ HUBS = {
 LEAD_ORDER = {
     'nba': 'articles/nba/luka-doncic-mvp-case-2026-27.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
-    'nfl': 'articles/nfl/2023-draft-winners-losers.html',
+    'nfl': 'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
     'boxing': 'articles/boxing/fury-joshua-cardiff-dec-11-preview.html',
     'soccer': 'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
@@ -49,6 +49,16 @@ HOME_WNBA_ORDER = [
 # Homepage LATEST sidebar, newest first. These are the article file stems.
 # Do not shorten them (for example, giannis or zion).
 HOME_LATEST_ORDER = [
+    'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
+    'articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026.html',
+    'articles/nfl/seahawks-49ers-20-17-week-12-2026.html',
+    'articles/nfl/bills-chiefs-13-10-thanksgiving-2026.html',
+    'articles/nfl/eagles-cowboys-39-38-thanksgiving-2026.html',
+    'articles/nfl/bears-lions-39-35-thanksgiving-2026.html',
+    'articles/nfl/seahawks-raiders-21-13-week-10-2026.html',
+    'articles/nfl/seahawks-bears-34-17-week-8-2026.html',
+    'articles/nfl/seahawks-chiefs-20-3-week-7-2026.html',
+    'articles/nfl/seahawks-49ers-32-29-week-5-2026.html',
     'articles/mlb/mlb-lockout-salary-cap-dec-1-2026.html',
     'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
     'articles/mlb/padres-offseason-suzuki-king-miller-duran.html',
