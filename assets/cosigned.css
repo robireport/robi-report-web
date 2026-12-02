@@ -5,8 +5,22 @@
 }
 
 .sog-cosigned--in-hero {
-  padding: 48px 0 0;
+  padding: 0;
   background: transparent;
+}
+
+.sog-cosigned--in-hero .sog-cosigned-inner {
+  max-width: none;
+}
+
+.sog-cosigned--in-hero .sog-cosigned-header {
+  margin-bottom: 14px;
+}
+
+.sog-cosigned--in-hero .sog-cosigned-card {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px;
 }
 
 .sog-cosigned-inner {
