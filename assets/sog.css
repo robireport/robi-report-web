@@ -23,6 +23,10 @@
   margin: 0 auto;
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 40px 48px;
+  align-items: center;
 }
 
 .sog-badge {
@@ -45,7 +49,6 @@
   letter-spacing: -0.03em;
   line-height: 1.08;
   margin-bottom: 20px;
-  max-width: 780px;
 }
 
 .sog-hero h1 em {
@@ -60,7 +63,6 @@
   font-size: 1.1rem;
   color: var(--text-secondary);
   line-height: 1.7;
-  max-width: 640px;
   margin-bottom: 32px;
 }
 
@@ -262,6 +264,11 @@
 }
 
 @media (max-width: 900px) {
+  .sog-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .sog-blocks {
     grid-template-columns: 1fr;
   }
