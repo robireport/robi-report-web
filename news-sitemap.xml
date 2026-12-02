@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://robireport.com/articles/mlb/mlb-lockout-salary-cap-dec-1-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T20:30:00-08:00</news:publication_date>
+      <news:title>The Game Stops Tonight, and the Fight Is About a Cap: Baseball Heads Into a Lockout With No Deal in Sight</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/boxing/fury-joshua-cardiff-dec-11-preview/</loc>
     <news:news>
       <news:publication>
@@ -67,17 +78,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/mlb/mlb-lockout-salary-cap-dec-1-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:05:00-08:00</news:publication_date>
-      <news:title>The Game Stops Tonight, and the Fight Is About a Cap: Baseball Heads Into a Lockout With No Deal in Sight</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/boxing/fundora-zapotoczna-undisputed-flyweight-nov-20/</loc>
     <news:news>
       <news:publication>
@@ -122,17 +122,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/mlb/brewers-rays-world-series-game-5-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T20:00:00-08:00</news:publication_date>
-      <news:title>The Smallest Market Just Won It All: Brewers Beat Rays 4-1 to Win Their First World Series</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/adesanya-magomedov-riyadh-dec-5/</loc>
     <news:news>
       <news:publication>
@@ -141,28 +130,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T20:00:00-08:00</news:publication_date>
       <news:title>Four Straight Losses Later, Israel Adesanya Still Has to Prove He Can Win Again: Adesanya Faces Shara Magomedov in Riyadh on December 5</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/pete-crow-armstrong-nl-mvp-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:55:00-08:00</news:publication_date>
-      <news:title>Pete Crow-Armstrong Did Everything, and the Voters Noticed: Cubs Star Wins NL MVP Unanimously</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/yordan-alvarez-al-mvp-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:50:00-08:00</news:publication_date>
-      <news:title>Yordan Alvarez Was the Best Hitter in Baseball, Full Stop: Astros Slugger Wins AL MVP Unanimously</news:title>
     </news:news>
   </url>
   <url>
@@ -177,28 +144,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/mlb/tarik-skubal-mets-450-million-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:45:00-08:00</news:publication_date>
-      <news:title>$450 Million for a Pitcher, and the Mets Did Not Blink: Tarik Skubal Signs the Richest Pitching Deal Ever</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/misiorowski-schlittler-cy-young-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:40:00-08:00</news:publication_date>
-      <news:title>Two Aces, Two Unanimous Votes, and ERAs Under 2.00: Misiorowski and Schlittler Win the Cy Youngs</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/oliveira-lopes-bmf-ufc-335/</loc>
     <news:news>
       <news:publication>
@@ -210,28 +155,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://robireport.com/articles/mlb/padres-offseason-suzuki-king-miller-duran/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:35:00-08:00</news:publication_date>
-      <news:title>The Padres Did an Entire Offseason in Two Days: Suzuki, King, Miller, and Duran Before the Freeze</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/cubs-rogers-sato-240-million-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:30:00-08:00</news:publication_date>
-      <news:title>The Cubs Spent $240 Million in 12 Hours: Rogers and Sato Arrive as Suzuki Leaves</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://robireport.com/articles/ufc/pereira-pavlovich-ufc-335/</loc>
     <news:news>
       <news:publication>
@@ -240,28 +163,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T19:30:00-08:00</news:publication_date>
       <news:title>Alex Pereira Has One More Chance at Heavyweight, and Sergei Pavlovich Is Not the Man to Waste It On: Pereira Faces Pavlovich at UFC 335</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/mariners-jose-caballero-yankees-trade-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:25:00-08:00</news:publication_date>
-      <news:title>He Is Back Where It Started: Mariners Bring Jose Caballero Home From the Yankees</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/freddy-peralta-orioles-125-million-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:20:00-08:00</news:publication_date>
-      <news:title>The Orioles Found Their Ace, and They Paid Like It: Freddy Peralta Signs for $125 Million</news:title>
     </news:news>
   </url>
   <url>
@@ -339,6 +240,17 @@
       </news:publication>
       <news:publication_date>2026-12-01T18:30:00-08:00</news:publication_date>
       <news:title>UFC BJJ 14 Is Thursday in Las Vegas: Tackett Defends His Welterweight Title Against Wojcik</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/mlb/padres-offseason-suzuki-king-miller-duran/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T16:45:00-08:00</news:publication_date>
+      <news:title>The Padres Did an Entire Offseason in Two Days: Suzuki, King, Miller, and Duran Before the Freeze</news:title>
     </news:news>
   </url>
   <url>
@@ -449,6 +361,17 @@
       </news:publication>
       <news:publication_date>2026-11-30T22:50:00-08:00</news:publication_date>
       <news:title>Zion Williamson Was Back and It Showed: Pelicans Hold Off Kings 113-105 to Finish Trip 2-1</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/mlb/mariners-jose-caballero-yankees-trade-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Robi Report</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T19:40:00-08:00</news:publication_date>
+      <news:title>He Is Back Where It Started: Mariners Bring Jose Caballero Home From the Yankees</news:title>
     </news:news>
   </url>
 </urlset>
