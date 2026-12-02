@@ -192,6 +192,9 @@ def build_related_articles_html(source: Path, limit: int = 7) -> str:
         return match.group(1) if match else ''
 
     peers.sort(key=published_stamp, reverse=True)
+    # Boxing carousels list the full recent batch. Other sections stay at the default.
+    if category == 'boxing':
+        limit = max(limit, 12)
     peers = peers[:limit]
     if not peers:
         return ''
