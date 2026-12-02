@@ -1,3 +1,74 @@
+/* Header cart control — present on every page that loads this sheet */
+
+.nav-cart {
+  position: relative;
+  z-index: 1002;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-primary, #111827);
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.nav-cart:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.nav-cart.is-active {
+  color: var(--accent, #10B981);
+}
+
+.nav-cart-icon {
+  position: relative;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+}
+
+.nav-cart-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-cart-count {
+  position: absolute;
+  top: -7px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent, #10B981);
+  color: #000000;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.nav-cart-count[hidden] {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .nav-cart-label {
+    display: none;
+  }
+
+  .nav-cart {
+    width: 44px;
+    padding: 0;
+  }
+}
+
 /* Mobile navigation — scoped strictly to viewports 768px and below */
 
 @media (min-width: 769px) {

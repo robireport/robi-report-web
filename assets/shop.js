@@ -343,16 +343,57 @@
     }
   });
 
+  function showCartToast(colorLabel) {
+    if (!toast) return;
+    toast.replaceChildren();
+    toast.appendChild(document.createTextNode(
+      'Added Seattle Loves Ball Hat (' + colorLabel + ') to cart. '
+    ));
+    var link = document.createElement('a');
+    link.href = 'cart.html';
+    link.textContent = 'View cart';
+    toast.appendChild(link);
+    toast.classList.add('is-visible');
+    window.clearTimeout(showCartToast._timer);
+    showCartToast._timer = window.setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 3200);
+  }
+
+  function addCurrentHat() {
+    var color = colors[activeColor];
+    var item = {
+      id: 'seattle-hat-' + activeColor,
+      name: 'Seattle Loves Ball Robi Report Hat',
+      color: activeColor,
+      colorLabel: color.label,
+      price: 35,
+      image: color.face,
+      href: 'product-seattle-hat.html',
+      qty: 1
+    };
+    if (window.RobiCart && typeof window.RobiCart.add === 'function') {
+      window.RobiCart.add(item);
+      return;
+    }
+    try {
+      var key = 'robi-report-cart';
+      var stored = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!Array.isArray(stored)) stored = [];
+      var existing = null;
+      stored.forEach(function (row) {
+        if (row && row.id === item.id) existing = row;
+      });
+      if (existing) existing.qty = Math.min(10, (parseInt(existing.qty, 10) || 1) + 1);
+      else stored.push(item);
+      localStorage.setItem(key, JSON.stringify(stored));
+    } catch (err) {}
+  }
+
   if (cartBtn) {
     cartBtn.addEventListener('click', function () {
-      if (toast) {
-        toast.textContent =
-          'Added Seattle Loves Ball Hat (' + colors[activeColor].label + ') to cart';
-        toast.classList.add('is-visible');
-        window.setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 2800);
-      }
+      addCurrentHat();
+      showCartToast(colors[activeColor].label);
     });
   }
 
