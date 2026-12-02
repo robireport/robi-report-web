@@ -21,16 +21,21 @@
   var carouselNext = document.getElementById('carousel-next');
   var dots = document.querySelectorAll('.carousel-dot');
 
-  var imageKeys = ['face', 'side', 'back', 'composite', 'kd', 'jsn'];
+  var imageKeys = ['seattle', 'worn', 'face', 'side', 'back', 'composite', 'kd', 'jsn'];
+  var colorImageKeys = ['seattle', 'worn', 'face', 'side', 'back'];
 
   var colors = {
     green: {
+      seattle: 'assets/shop/green-hat-seattle.jpg',
+      worn: 'assets/shop/green-hat-worn.jpg',
       face: 'assets/shop/green-hat-face.png',
       side: 'assets/shop/green-hat-side.png',
       back: 'assets/shop/green-hat-back.png',
       label: 'Green'
     },
     blue: {
+      seattle: 'assets/shop/blue-hat-seattle.jpg',
+      worn: 'assets/shop/blue-hat-worn.jpg',
       face: 'assets/shop/blue-hat-face.png',
       side: 'assets/shop/blue-hat-side.png',
       back: 'assets/shop/blue-hat-back.png',
@@ -45,6 +50,8 @@
   };
 
   var altMap = {
+    seattle: 'Seattle Loves Ball hat held up in Seattle',
+    worn: 'Seattle Loves Ball hat worn',
     face: 'Front view — Seattle Loves Ball hat',
     side: 'Side view — Seattle Loves Ball hat',
     back: 'Back view — Seattle Loves Ball hat',
@@ -54,15 +61,23 @@
   };
 
   var activeColor = 'green';
-  var activeThumbKey = 'face';
+  var activeThumbKey = 'seattle';
   var scrollSyncLock = false;
   var dragStartX = 0;
   var didDrag = false;
   var lightboxDragStartX = 0;
   var lightboxDidDrag = false;
 
+  function slideAlt(key) {
+    var alt = altMap[key] || 'Seattle Loves Ball Robi Report Hat';
+    if (key === 'seattle' || key === 'worn') {
+      return colors[activeColor].label + ' ' + alt.charAt(0).toLowerCase() + alt.slice(1);
+    }
+    return alt;
+  }
+
   function getImageSrc(key) {
-    if (key === 'face' || key === 'side' || key === 'back') {
+    if (colors[activeColor][key]) {
       return colors[activeColor][key];
     }
     return staticImages[key];
@@ -76,7 +91,7 @@
     if (!lightboxImg) return;
     var slideKey = key || activeThumbKey;
     lightboxImg.src = getImageSrc(slideKey);
-    lightboxImg.alt = altMap[slideKey] || 'Seattle Loves Ball Robi Report Hat';
+    lightboxImg.alt = slideAlt(slideKey);
   }
 
   function updateLightboxCounter() {
@@ -92,15 +107,12 @@
   }
 
   function updateSlideImages() {
-    ['face', 'side', 'back'].forEach(function (key) {
-      var slideImg = document.querySelector('.product-carousel-slide[data-image="' + key + '"] img');
-      if (slideImg) slideImg.src = colors[activeColor][key];
-
-      var thumb = document.querySelector('.product-thumb[data-image="' + key + '"]');
-      if (thumb) {
-        var thumbImg = thumb.querySelector('img');
-        if (thumbImg) thumbImg.src = colors[activeColor][key];
-      }
+    colorImageKeys.forEach(function (key) {
+      var src = colors[activeColor][key];
+      document.querySelectorAll('[data-image="' + key + '"] img').forEach(function (img) {
+        img.src = src;
+        if (key === 'seattle' || key === 'worn') img.alt = slideAlt(key);
+      });
     });
   }
 
@@ -345,6 +357,6 @@
   }
 
   setColor('green');
-  setActiveSlide('face', false);
-  scrollToSlide('face', false);
+  setActiveSlide('seattle', false);
+  scrollToSlide('seattle', false);
 })();

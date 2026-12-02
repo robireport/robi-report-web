@@ -831,7 +831,13 @@
     <div class="product-page-inner">
       <div class="product-media">
         <div class="product-thumbs" role="tablist" aria-label="Product images">
-          <button type="button" class="product-thumb is-active" data-image="face" role="tab" aria-selected="true" aria-label="Front view">
+          <button type="button" class="product-thumb is-active" data-image="seattle" role="tab" aria-selected="true" aria-label="Photo in Seattle">
+            <img src="assets/shop/green-hat-seattle.jpg" alt="" width="72" height="72" />
+          </button>
+          <button type="button" class="product-thumb" data-image="worn" role="tab" aria-selected="false" aria-label="Worn photo">
+            <img src="assets/shop/green-hat-worn.jpg" alt="" width="72" height="72" />
+          </button>
+          <button type="button" class="product-thumb" data-image="face" role="tab" aria-selected="false" aria-label="Front view">
             <img src="assets/shop/green-hat-face.png" alt="" width="72" height="72" />
           </button>
           <button type="button" class="product-thumb" data-image="side" role="tab" aria-selected="false" aria-label="Side view">
@@ -855,6 +861,12 @@
             <button type="button" class="image-nav-btn image-nav-prev" id="carousel-prev" aria-label="Previous image">&#8249;</button>
             <div class="product-carousel" id="product-carousel" role="region" aria-label="Product images, swipe to browse">
             <div class="product-carousel-track" id="product-carousel-track">
+              <button type="button" class="product-carousel-slide" data-image="seattle" aria-label="Photo in Seattle, click to zoom">
+                <img src="assets/shop/green-hat-seattle.jpg" alt="Green Seattle Loves Ball hat held up in Seattle" width="1350" height="1800" />
+              </button>
+              <button type="button" class="product-carousel-slide" data-image="worn" aria-label="Worn photo, click to zoom">
+                <img src="assets/shop/green-hat-worn.jpg" alt="Green Seattle Loves Ball hat worn" width="1350" height="1800" />
+              </button>
               <button type="button" class="product-carousel-slide" data-image="face" aria-label="Front view, click to zoom">
                 <img src="assets/shop/green-hat-face.png" alt="Front view, Seattle Loves Ball hat" width="800" height="800" />
               </button>
@@ -879,6 +891,8 @@
           </div>
           <div class="carousel-indicators" id="carousel-indicators" aria-hidden="true">
             <span class="carousel-dot is-active"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
             <span class="carousel-dot"></span>
             <span class="carousel-dot"></span>
             <span class="carousel-dot"></span>
@@ -1031,7 +1045,7 @@
     </div>
   </footer>
 
-  <script src="assets/shop.js"></script>
+  <script src="assets/shop.js?v=20261201-colors"></script>
   <script src="assets/nav-mobile.js"></script>
   <script src="assets/daily-trivia.js" defer></script>
   <script src="assets/score-ticker.js"></script>
