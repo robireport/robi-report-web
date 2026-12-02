@@ -149,6 +149,10 @@
       '&body=' + encodeURIComponent(body);
   }
 
+  function isShopPage() {
+    return /(?:^|\/)(?:shop|cart|product-[^/]+)\.html$/.test(location.pathname);
+  }
+
   function renderBadge() {
     var link = document.querySelector('.nav-cart');
     if (!link) return;
@@ -163,7 +167,12 @@
 
   function mountButton() {
     var actions = document.querySelector('.nav .nav-actions');
-    if (!actions || actions.querySelector('.nav-cart')) {
+    var existing = document.querySelector('.nav-cart');
+    if (!isShopPage()) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (!actions || existing) {
       renderBadge();
       return;
     }
@@ -176,15 +185,51 @@
     }
     link.innerHTML =
       '<span class="nav-cart-icon" aria-hidden="true">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          '<path d="M6 7h12l-1 13H7L6 7z"></path>' +
-          '<path d="M9 7V6a3 3 0 0 1 6 0v1"></path>' +
-        '</svg>' +
-        '<span class="nav-cart-count" hidden>0</span>' +
+        '<img src="' + root + 'assets/shop/nav-hoop.png" alt="" width="44" height="38" />' +
       '</span>' +
-      '<span class="nav-cart-label">Cart</span>';
+      '<span class="nav-cart-count" hidden>0</span>';
     actions.insertBefore(link, actions.firstChild);
     renderBadge();
+  }
+
+  function swish(fromEl) {
+    var hoop = document.querySelector('.nav-cart-icon');
+    if (!hoop) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ball = document.createElement('img');
+    ball.className = 'nav-cart-ball';
+    ball.src = root + 'assets/shop/nav-basketball.png';
+    ball.alt = '';
+    document.body.appendChild(ball);
+    var start = fromEl && fromEl.getBoundingClientRect ? fromEl.getBoundingClientRect() : null;
+    var sx = start ? start.left + start.width / 2 : window.innerWidth * 0.7;
+    var sy = start ? start.top + 8 : window.innerHeight * 0.62;
+    var hoopRect = hoop.getBoundingClientRect();
+    var ex = hoopRect.left + hoopRect.width / 2;
+    var ey = hoopRect.top + hoopRect.height * 0.22;
+    var throughY = hoopRect.bottom + 14;
+    var peakY = Math.max(18, Math.min(sy, ey) - 160);
+    var midX = sx + (ex - sx) * 0.55;
+    function frame(x, y, scale, opacity) {
+      return {
+        transform: 'translate(' + (x - 18) + 'px,' + (y - 18) + 'px) scale(' + scale + ')',
+        opacity: opacity
+      };
+    }
+    var anim = ball.animate([
+      Object.assign(frame(sx, sy, 1, 1), { offset: 0 }),
+      Object.assign(frame(midX, peakY, 0.9, 1), { offset: 0.62 }),
+      Object.assign(frame(ex, ey, 0.46, 1), { offset: 0.84 }),
+      Object.assign(frame(ex, throughY, 0.2, 0), { offset: 1 })
+    ], { duration: 1100, easing: 'linear', fill: 'forwards' });
+    window.setTimeout(function () {
+      hoop.classList.remove('is-swish');
+      void hoop.offsetWidth;
+      hoop.classList.add('is-swish');
+    }, 900);
+    function done() { if (ball.parentNode) ball.remove(); }
+    anim.onfinish = done;
+    window.setTimeout(done, 1000);
   }
 
   function renderPage() {
@@ -280,6 +325,7 @@
     setQty: setQty,
     remove: remove,
     read: read,
+    swish: swish,
     count: function () { return countItems(read()); }
   };
 

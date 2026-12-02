@@ -393,6 +393,9 @@
   if (cartBtn) {
     cartBtn.addEventListener('click', function () {
       addCurrentHat();
+      if (window.RobiCart && typeof window.RobiCart.swish === 'function') {
+        window.RobiCart.swish(cartBtn);
+      }
       showCartToast(colors[activeColor].label);
     });
   }

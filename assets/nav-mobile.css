@@ -1,4 +1,4 @@
-/* Header cart control — present on every page that loads this sheet */
+/* Shop cart — hoop icon, only mounted on shop pages */
 
 .nav-cart {
   position: relative;
@@ -6,51 +6,58 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 10px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
   border-radius: 8px;
-  color: var(--text-primary, #111827);
-  font-size: 0.875rem;
-  font-weight: 600;
   flex-shrink: 0;
-  line-height: 1;
+  line-height: 0;
 }
 
 .nav-cart:hover {
-  background: rgba(15, 23, 42, 0.05);
-}
-
-.nav-cart.is-active {
-  color: var(--accent, #10B981);
+  background: rgba(16, 185, 129, 0.08);
 }
 
 .nav-cart-icon {
   position: relative;
-  display: inline-flex;
+  display: block;
   width: 22px;
-  height: 22px;
+  height: 19px;
 }
 
-.nav-cart-icon svg {
+.nav-cart-icon img {
+  display: block;
   width: 22px;
-  height: 22px;
+  height: 19px;
+  object-fit: contain;
+}
+
+.nav-cart-icon.is-swish img {
+  animation: nav-hoop-swish 0.42s ease;
+}
+
+@keyframes nav-hoop-swish {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.12, 0.9); }
+  70% { transform: scale(0.96, 1.06); }
+  100% { transform: scale(1); }
 }
 
 .nav-cart-count {
   position: absolute;
-  top: -7px;
-  right: -10px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
+  top: -1px;
+  right: -2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
   border-radius: 999px;
   background: var(--accent, #10B981);
   color: #000000;
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 14px;
   text-align: center;
 }
 
@@ -58,14 +65,19 @@
   display: none;
 }
 
-@media (max-width: 1200px) {
-  .nav-cart-label {
-    display: none;
-  }
+.nav-cart-ball {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  z-index: 4000;
+  pointer-events: none;
+}
 
-  .nav-cart {
-    width: 44px;
-    padding: 0;
+@media (prefers-reduced-motion: reduce) {
+  .nav-cart-icon.is-swish img {
+    animation: none;
   }
 }
 
