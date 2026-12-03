@@ -783,9 +783,9 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
         for a in sorted(all_articles.values(), key=lambda x: x.get('date_iso') or '', reverse=True)
         if a['rel'] not in exclude and a['rel'] not in left_rels
     ]
-    _, right_items = pick_mixed_side_lists(right_pool, left_n=0, right_n=10)
+    _, right_items = pick_mixed_side_lists(right_pool, left_n=0, right_n=9)
     if not right_items:
-        right_items = right_pool[:10]
+        right_items = right_pool[:9]
 
     left_rows = '\n'.join(editorial_plaintext_headline_html(a) for a in left_items)
     right_rows = '\n'.join(editorial_latest_headline_html(a, now) for a in right_items)
