@@ -217,6 +217,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nba/76ers-nuggets-maxey-edgecombe-119-103/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nba/basketball-sucks-fix/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -229,7 +235,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nba/bucks-knicks-kuzma-114-103/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nba/bucks-spurs-rollins-132-125/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/celtics-hornets-george-105-99/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -259,13 +277,43 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nba/lakers-pelicans-doncic-129-123/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nba/luka-doncic-mvp-case-2026-27/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nba/magic-mavericks-da-silva-104-96/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/nets-thunder-porter-119-111/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/pacers-hawks-siakam-127-119/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nba/pelicans-kings-zion-williamson-113-105/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/pistons-grizzlies-jenkins-97-89/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -289,7 +337,25 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://robireport.com/articles/nba/spurs-raptors-wembanyama-120-109/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/suns-kings-booker-116-101/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://robireport.com/articles/nba/thunder-nets-sga-109-101/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/timberwolves-clippers-hyland-124-122/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

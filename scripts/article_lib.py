@@ -19,7 +19,7 @@ from seo_lib import (
 )
 
 RELATED_SECTION_RE = re.compile(
-    r'\n?\s*<section class="article-related"[^>]*>.*?</section>\s*',
+    r'\n?\s*<section class="article-related"[^>]*>.*?</section>\n?',
     re.S | re.I,
 )
 READ_TIME_RE = re.compile(r'(\d+\s*min\s*read)', re.I)
@@ -293,6 +293,9 @@ def build_related_articles_html(source: Path, limit: int | None = None) -> str:
         limit = max(limit, 12)
     elif category == 'nfl':
         limit = max(limit, 17)
+    elif category == 'nba':
+        # December 2, 2026 slate is 11 games. Keep that full set in More from NBA.
+        limit = max(limit, 18)
     peers = peers[:limit]
     if not peers:
         return ''

@@ -705,7 +705,11 @@ def sport_rails_html(by_sport: dict[str, list[dict]]) -> str:
     for sport in HOME_SPORT_RAIL_ORDER:
         items = list(by_sport.get(sport) or [])
         items.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
-        items = items[:HOME_SPORT_RAIL_LIMIT]
+        rail_limit = HOME_SPORT_RAIL_LIMIT
+        if sport == 'nba':
+            # Homepage NBA rail lists the full December 2, 2026 slate.
+            rail_limit = max(rail_limit, 11)
+        items = items[:rail_limit]
         if not items:
             continue
         label = HOME_SPORT_RAIL_LABELS.get(sport, sport.upper())
