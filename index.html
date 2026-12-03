@@ -392,9 +392,9 @@
       }
     }
 
-    /* ── Hero ── */
+    /* ── Standard of Greatness promo (below LATEST board) ── */
     .hero {
-      padding: calc(var(--nav-height) + var(--ticker-height) + 80px) 24px 48px;
+      padding: 48px 24px;
       background: var(--gradient-hero);
       position: relative;
       overflow: hidden;
@@ -431,8 +431,8 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
+      gap: 40px;
+      align-items: center;
     }
 
     .hero-content h1 {
@@ -458,7 +458,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent-hover);
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
     .hero-badge::before {
@@ -476,12 +476,12 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.75rem, 6vw, 4.5rem);
+      font-size: 48px;
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       max-width: 800px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .hero h1 em {
@@ -493,18 +493,23 @@
     }
 
     .hero-desc {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: var(--text-secondary);
       max-width: 540px;
-      margin-bottom: 40px;
-      line-height: 1.7;
+      margin-bottom: 24px;
+      line-height: 1.65;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 64px;
+      margin-bottom: 0;
+    }
+
+    .hero-video {
+      min-width: 0;
+      width: 100%;
     }
 
     /* ── Featured Section ── */
@@ -648,7 +653,11 @@
     @media (max-width: 900px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 28px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 7vw, 2.75rem);
       }
 
       .footer-top {
@@ -663,8 +672,7 @@
       }
 
       .hero {
-        padding-top: calc(var(--nav-height) + var(--ticker-height) + 48px);
-        padding-bottom: 72px;
+        padding: 40px 20px;
       }
 
       .section-header {
@@ -734,88 +742,6 @@
     </div>
   </nav>
   <div class="nav-mobile-backdrop" aria-hidden="true"></div>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge">Original YouTube Series</div>
-          <h1>Six athletes. <em>Six philosophies.</em></h1>
-          <p class="hero-desc">
-            An original six-episode series profiling NBA stars through a philosophical lens, Giannis, LaMelo, Kevin Love, Cade Cunningham, Stephen Curry, and Jaylen Brown.
-          </p>
-          <div class="hero-actions">
-            <a href="standard-of-greatness.html" class="btn btn-primary btn-lg">Watch the Series</a>
-            <a href="#latest-articles" class="btn btn-outline btn-lg">Explore Latest</a>
-          </div>
-        </div>
-        <div class="hero-video">
-          <div class="hero-video-carousel" id="hero-video-carousel">
-            <div class="hero-video-carousel-shell">
-              <button type="button" class="hero-video-nav hero-video-nav--prev" id="hero-video-prev" aria-label="Previous featured video">&#8249;</button>
-              <div
-                class="hero-video-carousel-viewport"
-                id="hero-video-viewport"
-                tabindex="0"
-                role="region"
-                aria-roledescription="carousel"
-                aria-label="Featured Robi Report videos"
-              >
-                <div class="hero-video-carousel-track" id="hero-video-track">
-                  <div class="hero-video-slide" id="hero-video-slide-0">
-                    <div class="hero-video-wrapper">
-                      <iframe
-                        src="https://www.youtube.com/embed/TdXr8Ka2weo"
-                        title="Jaylen Brown: The Price of Thinking For Yourself (EP 6, Series Finale)"
-                        data-description="Jaylen Brown: The Price of Thinking For Yourself, the series finale of Robi Report's Standard of Greatness philosophy series."
-                        data-upload-date="2025-06-10T00:00:00+00:00"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
-                  </div>
-                  <div class="hero-video-slide" id="hero-video-slide-1">
-                    <div class="hero-video-wrapper">
-                      <iframe
-                        data-src="https://www.youtube.com/embed/FmJ0Pm0SXXw"
-                        title="Joel Cohen &amp; Matthew Robi - The Occasionally Accurate Annals of Football"
-                        data-description="Joel Cohen and Matthew Robi discuss football history and culture in The Occasionally Accurate Annals of Football, an original Robi Report video."
-                        data-upload-date="2024-08-15T00:00:00+00:00"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
-                  </div>
-                  <div class="hero-video-slide" id="hero-video-slide-2">
-                    <div class="hero-video-wrapper">
-                      <iframe
-                        data-src="https://www.youtube.com/embed/h53wQkd35Uc"
-                        title="Deni Avdija Is REALLY Good., Robi Report"
-                        data-description="Featured NBA analysis: Deni Avdija Is REALLY Good. From Robi Report on YouTube."
-                        data-upload-date="2026-11-01T00:00:00+00:00"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen
-                      ></iframe>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <button type="button" class="hero-video-nav hero-video-nav--next" id="hero-video-next" aria-label="Next featured video">&#8250;</button>
-            </div>
-            <div class="hero-video-dots" id="hero-video-dots" role="tablist" aria-label="Choose featured video">
-              <button type="button" class="hero-video-dot is-active" role="tab" aria-selected="true" aria-controls="hero-video-slide-0" aria-label="Jaylen Brown: The Price of Thinking For Yourself"></button>
-              <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-1" aria-label="Joel Cohen and Matthew Robi on football history"></button>
-              <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-2" aria-label="Deni Avdija Is REALLY Good"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Featured Content -->
   <section class="featured articles-feed editorial-board" id="latest-articles">
@@ -950,6 +876,90 @@
       </aside>
     </div>
   </section>
+
+
+  <!-- Standard of Greatness series promo -->
+  <section class="hero hero--below-latest">
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Original YouTube Series</div>
+          <h1>Six athletes. <em>Six philosophies.</em></h1>
+          <p class="hero-desc">
+            An original six-episode series profiling NBA stars through a philosophical lens, Giannis, LaMelo, Kevin Love, Cade Cunningham, Stephen Curry, and Jaylen Brown.
+          </p>
+          <div class="hero-actions">
+            <a href="standard-of-greatness.html" class="btn btn-primary btn-lg">Watch the Series</a>
+            <a href="#latest-articles" class="btn btn-outline btn-lg">Explore Latest</a>
+          </div>
+        </div>
+        <div class="hero-video">
+          <div class="hero-video-carousel" id="hero-video-carousel">
+            <div class="hero-video-carousel-shell">
+              <button type="button" class="hero-video-nav hero-video-nav--prev" id="hero-video-prev" aria-label="Previous featured video">&#8249;</button>
+              <div
+                class="hero-video-carousel-viewport"
+                id="hero-video-viewport"
+                tabindex="0"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Featured Robi Report videos"
+              >
+                <div class="hero-video-carousel-track" id="hero-video-track">
+                  <div class="hero-video-slide" id="hero-video-slide-0">
+                    <div class="hero-video-wrapper">
+                      <iframe
+                        src="https://www.youtube.com/embed/TdXr8Ka2weo"
+                        title="Jaylen Brown: The Price of Thinking For Yourself (EP 6, Series Finale)"
+                        data-description="Jaylen Brown: The Price of Thinking For Yourself, the series finale of Robi Report's Standard of Greatness philosophy series."
+                        data-upload-date="2025-06-10T00:00:00+00:00"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <div class="hero-video-slide" id="hero-video-slide-1">
+                    <div class="hero-video-wrapper">
+                      <iframe
+                        data-src="https://www.youtube.com/embed/FmJ0Pm0SXXw"
+                        title="Joel Cohen &amp; Matthew Robi - The Occasionally Accurate Annals of Football"
+                        data-description="Joel Cohen and Matthew Robi discuss football history and culture in The Occasionally Accurate Annals of Football, an original Robi Report video."
+                        data-upload-date="2024-08-15T00:00:00+00:00"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <div class="hero-video-slide" id="hero-video-slide-2">
+                    <div class="hero-video-wrapper">
+                      <iframe
+                        data-src="https://www.youtube.com/embed/h53wQkd35Uc"
+                        title="Deni Avdija Is REALLY Good., Robi Report"
+                        data-description="Featured NBA analysis: Deni Avdija Is REALLY Good. From Robi Report on YouTube."
+                        data-upload-date="2026-11-01T00:00:00+00:00"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="hero-video-nav hero-video-nav--next" id="hero-video-next" aria-label="Next featured video">&#8250;</button>
+            </div>
+            <div class="hero-video-dots" id="hero-video-dots" role="tablist" aria-label="Choose featured video">
+              <button type="button" class="hero-video-dot is-active" role="tab" aria-selected="true" aria-controls="hero-video-slide-0" aria-label="Jaylen Brown: The Price of Thinking For Yourself"></button>
+              <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-1" aria-label="Joel Cohen and Matthew Robi on football history"></button>
+              <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-2" aria-label="Deni Avdija Is REALLY Good"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
 
 
