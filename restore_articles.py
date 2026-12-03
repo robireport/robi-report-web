@@ -662,12 +662,6 @@ def editorial_home_spotlight_html(a: dict, kicker: str | None = None) -> str:
     dek = a.get('lead_paragraph') or a.get('excerpt') or ''
     author = esc(a.get('author') or 'Matthew Robi')
     read_time = esc(a.get('read_time') or '')
-    credit = (a.get('photo_credit') or '').strip()
-    credit_html = (
-        f'\n            <figcaption class="editorial-spotlight-credit">{esc(credit)}</figcaption>'
-        if credit
-        else ''
-    )
     meta_bits = [f'<span class="listing-author">{author}</span>']
     date_html = editorial_absolute_time_html(a)
     if date_html:
@@ -680,7 +674,7 @@ def editorial_home_spotlight_html(a: dict, kicker: str | None = None) -> str:
     return f'''        <article class="editorial-spotlight">
           <a href="{esc(a["href"])}" class="editorial-spotlight-link">
             <figure class="editorial-spotlight-media">
-              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1600" height="900" loading="lazy" decoding="async" />{credit_html}
+              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1600" height="900" loading="lazy" decoding="async" />
             </figure>
             <div class="editorial-spotlight-body">
               <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
