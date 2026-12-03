@@ -13,4 +13,8 @@ HUBS_WITH_FEATURED = {
     "nba.html",
     "wnba.html",
     "nfl.html",
+    "ufc.html",
+    "boxing.html",
+    "soccer.html",
+    "mlb.html",
 }
