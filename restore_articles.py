@@ -29,9 +29,9 @@ HUBS = {
 }
 HUBS_BY_SPORT = {sport: hub for hub, sport in HUBS.items()}
 
-# Prefer lead story per hub (relative path under articles/)
+# Prefer a pinned lead story per hub (relative path under articles/).
+# NBA is newest-first, so it is not pinned.
 LEAD_ORDER = {
-    'nba': 'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
@@ -481,10 +481,17 @@ def hub_center_html(articles: list[dict], sport: str) -> str:
 
     by_rel = {a['rel']: a for a in articles}
     lead_rel = LEAD_ORDER.get(sport)
-    lead = by_rel.get(lead_rel) if lead_rel in by_rel else articles[0]
-    rest = [a for a in articles if a['rel'] != lead['rel']]
-    rest.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
-    ordered = [lead, *rest]
+    if lead_rel in by_rel:
+        lead = by_rel[lead_rel]
+        rest = [a for a in articles if a['rel'] != lead['rel']]
+        rest.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
+        ordered = [lead, *rest]
+    else:
+        ordered = sorted(
+            articles,
+            key=lambda a: hub_feed_published_dt(a) or datetime.min.replace(tzinfo=PT),
+            reverse=True,
+        )
 
     rows = '\n'.join(hub_feed_row_html(a) for a in ordered)
     stack = f'\n      <div class="hub-feed-list">\n{rows}\n      </div>'
