@@ -261,6 +261,8 @@ SITE_ARTICLE_AUTHORS: dict[str, str] = {
     'robi report': 'Robi Report',
     'joel h. cohen': 'Joel H. Cohen',
     'joel cohen': 'Joel H. Cohen',
+    'robert jokinen': 'Robert Jokinen',
+    'beau gleason': 'Beau Gleason',
 }
 
 CITED_REPORTER_RE = re.compile(
