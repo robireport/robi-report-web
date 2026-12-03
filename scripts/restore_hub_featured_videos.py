@@ -62,14 +62,15 @@ HUBS = {
             "upload_date": "2024-12-03T00:00:00+00:00",
         },
     },
-    # Official-channel uploads playlists (UU…) auto-update to the latest embeddable upload.
+    # Official channels: prefer uploads playlists (UU…) for auto-updating latest embeds.
+    # UFC/Soccer use the newest single video that is actually embeddable when the
+    # channel's absolute latest upload (or uploads playlist head) is blocked.
     "ufc.html": {
         "label": "UFC",
-        "video_id": "dfvxq0Czdpk",
-        "uploads_playlist": "UUvgfXK4nTYKudb0rFR6noLA",
-        "title": "상대 끝장낸 K-거북이의 ’만취 댄스’ 🤗 #UFCSaudi, UFC",
-        "description": "Latest upload from the official UFC YouTube channel.",
-        "upload_date": "2026-12-03T03:00:28+00:00",
+        "video_id": "mE6p7KFirPU",
+        "title": "Garry vs Prates was a BANGER #ufcshorts, UFC",
+        "description": "Featured UFC video from the official UFC YouTube channel.",
+        "upload_date": "2026-12-02T17:00:09+00:00",
         "schema": True,
     },
     "boxing.html": {
@@ -83,11 +84,10 @@ HUBS = {
     },
     "soccer.html": {
         "label": "Soccer",
-        "video_id": "_4IVqoAyO-A",
-        "uploads_playlist": "UUTv-XvfzLX3i4IGWAm4sbmA",
-        "title": "FC BARCELONA vs ATLÉTICO DE MADRID | RUEDA DE PRENSA, LaLiga",
-        "description": "Latest upload from the official LaLiga YouTube channel.",
-        "upload_date": "2026-12-02T23:32:37+00:00",
+        "video_id": "gXKuwoX_DNM",
+        "title": "Imposible de atrapar. 💙❤️, LaLiga",
+        "description": "Featured LaLiga video from the official LaLiga YouTube channel.",
+        "upload_date": "2026-12-02T22:21:21+00:00",
         "schema": True,
     },
     "mlb.html": {
