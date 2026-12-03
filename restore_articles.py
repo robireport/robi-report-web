@@ -862,14 +862,16 @@ def patch_index(all_articles: dict[str, dict], by_sport: dict[str, list[dict]] |
     path = ROOT / 'index.html'
     text = path.read_text(encoding='utf-8')
     replacement = index_featured_html(all_articles, by_sport=by_sport)
-    # Replace the WNBA/editorial board and any previously injected sport rails.
-    text = re.sub(
-        r'  <!-- Featured Content -->\s*<section class="featured articles-feed(?: editorial-board)?" id="(?:featured|latest-articles)">.*?</section>(?:\s*<section class="sport-rails"[\s\S]*?</section>)?',
-        '  <!-- Featured Content -->\n' + replacement,
-        text,
-        count=1,
-        flags=re.DOTALL,
-    )
+    # Replace the editorial board and the full sport-rails block through Footer.
+    # Nested </section> tags inside sport-rails break a non-greedy regex, which
+    # previously left orphaned league rails and duplicated them on each restore.
+    start_marker = '  <!-- Featured Content -->'
+    footer_marker = '  <!-- Footer -->'
+    start = text.find(start_marker)
+    footer = text.find(footer_marker)
+    if start == -1 or footer == -1 or footer < start:
+        raise RuntimeError('index.html: could not locate Featured Content / Footer markers')
+    text = text[:start] + start_marker + '\n' + replacement + '\n\n\n' + text[footer:]
     path.write_text(text, encoding='utf-8')
 
 
