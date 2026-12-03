@@ -110,7 +110,7 @@ HOME_SPORT_RAIL_LABELS = {
     'mlb': 'MLB',
     'soccer': 'Soccer',
 }
-HOME_SPORT_RAIL_LIMIT = 3
+HOME_SPORT_RAIL_LIMIT = 9
 
 INDEX_FEATURED_ORDER = [
     'articles/nba/seattle-sonics-return-closer-than-ever.html',
@@ -723,8 +723,14 @@ def sport_rails_html(by_sport: dict[str, list[dict]]) -> str:
         <h2 id="sport-rail-{sport}">{esc(label)}</h2>
         <a href="{esc(hub)}" class="sport-rail-more">View all {esc(label)} &gt;</a>
       </div>
-      <div class="sport-rail-grid">
+      <div class="sport-rail-shell">
+        <button type="button" class="sport-rail-nav sport-rail-nav--prev" aria-controls="sport-rail-viewport-{sport}" aria-label="Previous {esc(label)} articles">&#8249;</button>
+        <div class="sport-rail-viewport" id="sport-rail-viewport-{sport}" tabindex="0" aria-label="{esc(label)} articles">
+          <div class="sport-rail-grid">
 {cards}
+          </div>
+        </div>
+        <button type="button" class="sport-rail-nav sport-rail-nav--next" aria-controls="sport-rail-viewport-{sport}" aria-label="Next {esc(label)} articles">&#8250;</button>
       </div>
     </section>'''
         )
