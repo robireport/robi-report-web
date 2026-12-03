@@ -765,7 +765,6 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
   </section>'''
 
     now = datetime.now(PT)
-    section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
     spotlight_rel = HOME_SPOTLIGHT if HOME_SPOTLIGHT in all_articles else ''
     lead = all_articles[spotlight_rel] if spotlight_rel else ordered[0]
     exclude = {lead['rel']}
@@ -813,10 +812,7 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
         else ''
     )
 
-    board = f'''  <section class="featured articles-feed editorial-board" id="latest-articles">
-    <div class="articles-feed-header">
-      <h2>{section_heading}</h2>
-    </div>
+    board = f'''  <section class="featured articles-feed editorial-board" id="latest-articles" aria-label="Latest analysis and articles">
     <div class="editorial-board-grid">
 {left_col}
       <div class="editorial-board-col editorial-board-col--center">
