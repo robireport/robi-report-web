@@ -15,6 +15,24 @@
   display: none;
 }
 
+/* Articles are the wide main column; Featured + shortcuts sit in a narrow right rail */
+.hub {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  gap: 28px;
+  align-items: start;
+}
+
+.hub-center.hub-feed,
+.hub-feed {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hub-right,
+.hub-left {
+  min-width: 0;
+}
+
 .hub-feed .articles-feed-header {
   margin-bottom: 20px;
 }
@@ -116,6 +134,11 @@
   margin: 0;
 }
 
+/* Compact featured video + shortcuts in the right rail */
+.hub-right .widget,
+.hub-left .widget {
+  margin-bottom: 16px;
+}
 .hub-feed-byline {
   margin: 8px 0 0;
   font-family: 'Inter', sans-serif;
@@ -161,9 +184,18 @@
 }
 
 .widget.widget-videos {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
+.widget.widget-videos .widget-header {
+  padding: 12px 14px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.widget.widget-videos .widget-videos-body {
+  padding: 12px 14px 14px;
+}
 .hub:not(.hub--articles-main) .widget.widget-videos .widget-header {
   padding: 22px 28px;
   font-size: 0.82rem;
@@ -177,33 +209,54 @@
 .widget.widget-videos .video-embed-wrap {
   aspect-ratio: 16 / 9;
   width: 100%;
-  margin-bottom: 24px;
-  border-radius: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
 }
 
 .widget.widget-videos .video-embed-wrap iframe {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .hub:not(.hub--articles-main) .widget.widget-videos .btn-youtube-more {
   width: 100%;
-  padding: 16px 24px;
-  font-size: 1rem;
+  padding: 10px 12px;
+  font-size: 0.82rem;
   font-weight: 700;
-  min-height: 52px;
+  min-height: 0;
   border-radius: var(--radius-md, 12px);
 }
 
+.hub-right .league-shortcuts,
 .hub-left .league-shortcuts {
-  padding: 16px 20px 20px;
-  gap: 10px;
+  padding: 12px 14px 14px;
+  gap: 8px;
 }
 
+.hub-right .league-pill,
 .hub-left .league-pill {
-  padding: 8px 14px;
-  font-size: 0.8rem;
+  padding: 6px 12px;
+  font-size: 0.75rem;
 }
 
+@media (max-width: 960px) {
+  /* Sidebar does not fit beside the feed — stack Featured / Shortcuts under articles */
+  .hub {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hub-right,
+  .hub-left {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hub-right .widget,
+  .hub-left .widget {
+    margin-bottom: 0;
+  }
+}
 /* NFL / articles-first hubs: wide feed, narrow right rail */
 .hub.hub--articles-main {
   grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
@@ -245,9 +298,23 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .hub {
     grid-template-columns: 1fr;
+    overflow-x: hidden;
+  }
+
+  .hub-feed-link {
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .hub-feed-thumb {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
   }
 
   .hub.hub--articles-main .hub-rail {
