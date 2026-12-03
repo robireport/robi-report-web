@@ -819,6 +819,7 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
 {spotlight}
       </div>
 {right_col}
+{{{{SOG_PROMO}}}}
     </div>
   </section>'''
     rails = sport_rails_html(by_sport or {})
@@ -860,10 +861,53 @@ def patch_hub(path: Path, sport: str, articles: list[dict]) -> None:
     path.write_text(text, encoding='utf-8')
 
 
+def extract_homepage_sog_promo(text: str) -> str:
+    """Preserve the homepage SOG promo when regenerating the editorial board."""
+    match = re.search(
+        r'      <!-- Standard of Greatness series promo -->\n'
+        r'      <section class="hero[^"]*">.*?</section>\n',
+        text,
+        flags=re.DOTALL,
+    )
+    if not match:
+        match = re.search(
+            r'  <!-- Standard of Greatness series promo -->\n'
+            r'  <section class="hero[^"]*">.*?</section>\n',
+            text,
+            flags=re.DOTALL,
+        )
+    if not match:
+        return ''
+    block = match.group(0)
+    if 'hero--in-board' not in block:
+        block = block.replace(
+            '<section class="hero hero--below-latest">',
+            '<section class="hero hero--below-latest hero--in-board">',
+            1,
+        )
+        block = block.replace(
+            '<section class="hero">',
+            '<section class="hero hero--below-latest hero--in-board">',
+            1,
+        )
+        # Promote top-level indent to a board-grid child (2 spaces -> 6).
+        if block.startswith('  <!--'):
+            block = re.sub(r'^  ', '      ', block, flags=re.M)
+    if not block.endswith('\n'):
+        block += '\n'
+    return block
+
+
 def patch_index(all_articles: dict[str, dict], by_sport: dict[str, list[dict]] | None = None) -> None:
     path = ROOT / 'index.html'
     text = path.read_text(encoding='utf-8')
+    sog_promo = extract_homepage_sog_promo(text)
     replacement = index_featured_html(all_articles, by_sport=by_sport)
+    if '{{SOG_PROMO}}' in replacement:
+        replacement = replacement.replace(
+            '{{SOG_PROMO}}',
+            sog_promo.rstrip('\n') + '\n' if sog_promo else '',
+        )
     # Replace the editorial board and the full sport-rails block through Footer.
     # Nested </section> tags inside sport-rails break a non-greedy regex, which
     # previously left orphaned league rails and duplicated them on each restore.

@@ -22,9 +22,59 @@
   box-shadow: none;
 }
 
+.editorial-board-col--left {
+  grid-column: 1;
+  grid-row: 1;
+}
+
 .editorial-board-col--center {
   min-width: 0;
   order: 0;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.editorial-board-col--right {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+/* SOG promo fills the gap under left + center; right LATEST continues beside it. */
+.editorial-board-grid > .hero--in-board {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  align-self: start;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.editorial-board-grid > .hero--in-board .hero-inner {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+.editorial-board-grid > .hero--in-board .hero-grid {
+  gap: 28px;
+  align-items: center;
+}
+
+.editorial-board-grid > .hero--in-board h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.editorial-board-grid > .hero--in-board .hero-desc {
+  font-size: 16px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.editorial-board-grid > .hero--in-board .hero-badge {
+  margin-bottom: 12px;
 }
 
 .editorial-headline-list,
@@ -247,15 +297,32 @@
   }
 
   .editorial-board-col--center {
+    grid-column: 1;
+    grid-row: auto;
     order: -1;
   }
 
   .editorial-board-col--left {
+    grid-column: 1;
+    grid-row: auto;
     order: 0;
   }
 
   .editorial-board-col--right {
+    grid-column: 1;
+    grid-row: auto;
     order: 1;
+  }
+
+  .editorial-board-grid > .hero--in-board {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+    padding: 28px 20px;
+  }
+
+  .editorial-board-grid > .hero--in-board h1 {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
   }
 }
 
@@ -275,6 +342,10 @@
 
   .editorial-spotlight-dek {
     font-size: 18px;
+  }
+
+  .editorial-board-grid > .hero--in-board {
+    padding: 24px 16px;
   }
 }
 
