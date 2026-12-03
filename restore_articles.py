@@ -786,7 +786,8 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
     spotlight = editorial_home_spotlight_html(lead)
 
     left_col = (
-        f'''      <div class="editorial-board-col editorial-board-col--left">
+        f'''      <div class="editorial-board-col editorial-board-col--left" aria-labelledby="editorial-nba-heading">
+        <h3 class="editorial-sidebar-label" id="editorial-nba-heading">NBA</h3>
         <ul class="editorial-headline-list">
 {left_rows}
         </ul>
