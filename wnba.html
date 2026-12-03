@@ -353,7 +353,7 @@
       padding: 32px 24px 80px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
-      gap: 32px;
+      gap: 28px;
       align-items: start;
     }
 
@@ -866,34 +866,29 @@
 
     /* ── Responsive ── */
     @media (max-width: 1100px) {
-      .hub {
-        grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
-      }
-    }
-
-    @media (max-width: 960px) {
-      .hub {
+      .hub.hub--articles-main {
         grid-template-columns: 1fr;
       }
 
-      .hub-right {
+      .hub--articles-main .hub-rail {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
+        align-items: start;
       }
 
-      .hub-right .widget { margin-bottom: 0; }
+      .hub--articles-main .hub-rail .widget { margin-bottom: 0; }
     }
 
     @media (max-width: 768px) {
-      .hub {
+      .hub.hub--articles-main {
         grid-template-columns: 1fr;
         padding-top: 24px;
         overflow-x: hidden;
       }
 
-      .hub-right {
+      .hub--articles-main .hub-rail {
         grid-template-columns: 1fr;
       }
 
@@ -929,7 +924,7 @@
   <link rel="stylesheet" href="assets/score-ticker.css" />
   <link rel="stylesheet" href="assets/nav-mobile.css?v=20261201-hoop" />
   <link rel="stylesheet" href="assets/articles-empty.css" />
-  <link rel="stylesheet" href="assets/hub-feed.css?v=20261203-articles-main" />
+  <link rel="stylesheet" href="assets/hub-feed.css?v=20261203-articles-main-all" />
 </head>
 <body class="has-live-ticker">
 
@@ -990,7 +985,7 @@
   </header>
 
   <!-- 3-Column Hub -->
-  <main class="hub">
+  <main class="hub hub--articles-main">
 
     <!-- Articles main column + right sidebar -->
     <section class="hub-center hub-feed">
@@ -1045,7 +1040,7 @@
     
     </section>
 
-    <aside class="hub-right">
+    <aside class="hub-right hub-rail">
       <div class="widget widget-videos">
         <div class="widget-header">WNBA FEATURED CONTENT</div>
         <div class="widget-body widget-videos-body">
