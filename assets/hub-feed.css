@@ -139,6 +139,49 @@
 .hub-left .widget {
   margin-bottom: 16px;
 }
+.hub-feed-byline {
+  margin: 8px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-feed-byline .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .hub-feed-link {
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .hub-feed-thumb {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ── Featured video sidebar (2× width + scaled chrome) ── */
+.hub:not(.hub--articles-main) {
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 36px;
+}
+
+.hub-left {
+  min-width: 0;
+}
 
 .widget.widget-videos {
   margin-bottom: 16px;
@@ -153,6 +196,15 @@
 .widget.widget-videos .widget-videos-body {
   padding: 12px 14px 14px;
 }
+.hub:not(.hub--articles-main) .widget.widget-videos .widget-header {
+  padding: 22px 28px;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+}
+
+.hub:not(.hub--articles-main) .widget.widget-videos .widget-videos-body {
+  padding: 24px 28px 28px;
+}
 
 .widget.widget-videos .video-embed-wrap {
   aspect-ratio: 16 / 9;
@@ -165,7 +217,7 @@
   border-radius: 8px;
 }
 
-.widget.widget-videos .btn-youtube-more {
+.hub:not(.hub--articles-main) .widget.widget-videos .btn-youtube-more {
   width: 100%;
   padding: 10px 12px;
   font-size: 0.82rem;
@@ -205,6 +257,46 @@
     margin-bottom: 0;
   }
 }
+/* NFL / articles-first hubs: wide feed, narrow right rail */
+.hub.hub--articles-main {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  gap: 28px;
+}
+
+.hub.hub--articles-main .hub-rail {
+  min-width: 0;
+}
+
+.hub.hub--articles-main .widget.widget-videos .btn-youtube-more {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-height: 42px;
+  border-radius: var(--radius-md, 12px);
+}
+
+@media (max-width: 1100px) {
+  .hub:not(.hub--articles-main) {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  }
+
+  .hub.hub--articles-main {
+    grid-template-columns: 1fr;
+  }
+
+  .hub.hub--articles-main .hub-rail {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .hub.hub--articles-main .hub-rail .widget {
+    margin-bottom: 0;
+  }
+}
 
 @media (max-width: 640px) {
   .hub {
@@ -223,5 +315,9 @@
     width: 100%;
     max-width: none;
     aspect-ratio: 16 / 10;
+  }
+
+  .hub.hub--articles-main .hub-rail {
+    grid-template-columns: 1fr;
   }
 }

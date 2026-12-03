@@ -33,7 +33,6 @@
       "description": "Making the obvious case that Baker Mayfield is the MVP, NFL analysis from Robi Report.",
       "uploadDate": "2025-01-12T00:00:00+00:00",
       "thumbnailUrl": "https://i.ytimg.com/vi/Ztguwlw6bNk/hqdefault.jpg",
-      "embedUrl": "https://www.youtube.com/embed/Ztguwlw6bNk",
       "contentUrl": "https://www.youtube.com/watch?v=Ztguwlw6bNk",
       "publisher": {
         "@type": "Organization",
@@ -372,15 +371,58 @@
       margin-top: 4px;
     }
 
-    /* ── 3-Column Editorial Layout ── */
+    /* ── Articles-first hub: wide feed + narrow right rail ── */
     .hub {
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 32px 24px 80px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
-      gap: 32px;
+      gap: 28px;
       align-items: start;
+    }
+
+    .hub--articles-main .hub-center {
+      min-width: 0;
+    }
+
+    .hub--articles-main .hub-rail {
+      min-width: 0;
+    }
+
+    .hub--articles-main .widget.widget-videos .widget-header {
+      padding: 12px 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hub--articles-main .widget-videos-body {
+      padding: 12px 12px 14px;
+    }
+
+    .hub--articles-main .video-youtube-card {
+      padding: 10px;
+      gap: 10px;
+    }
+
+    .hub--articles-main .video-youtube-card-title {
+      font-size: 0.82rem;
+    }
+
+    .hub--articles-main .btn-youtube-more {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      min-height: 42px;
+    }
+
+    .hub--articles-main .hub-rail .league-shortcuts {
+      padding: 12px 12px 14px;
+      gap: 8px;
+    }
+
+    .hub--articles-main .hub-rail .league-pill {
+      padding: 6px 10px;
+      font-size: 0.75rem;
     }
 
     /* ── Sidebar Widgets ── */
@@ -422,26 +464,54 @@
       padding: 12px 16px 16px;
     }
 
-    .video-embed-wrap {
+    .video-youtube-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card);
+      margin-bottom: 4px;
+    }
+
+    .video-youtube-card-thumb {
       position: relative;
+      display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 8px;
       overflow: hidden;
-      background: #FFFFFF;
-      margin-bottom: 14px;
+      background: #111827;
     }
 
-    .video-embed-wrap iframe {
-      position: absolute;
-      inset: 0;
+    .video-youtube-card-thumb img {
       width: 100%;
       height: 100%;
-      border: none;
-      border-radius: 8px;
+      object-fit: cover;
+      display: block;
     }
 
-    
+    .video-youtube-card-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
+      color: #ffffff;
+      font-size: 2rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .video-youtube-card-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
     .video-feature + .video-feature {
       margin-top: 18px;
       padding-top: 18px;
@@ -899,34 +969,29 @@
 
     /* ── Responsive ── */
     @media (max-width: 1100px) {
-      .hub {
-        grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
-      }
-    }
-
-    @media (max-width: 960px) {
-      .hub {
+      .hub.hub--articles-main {
         grid-template-columns: 1fr;
       }
 
-      .hub-right {
+      .hub--articles-main .hub-rail {
         grid-column: 1 / -1;
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
       }
 
-      .hub-right .widget { margin-bottom: 0; }
+      .hub--articles-main .hub-rail .widget { margin-bottom: 0; }
     }
 
     @media (max-width: 768px) {
-      .hub {
+      .hub.hub--articles-main {
         grid-template-columns: 1fr;
         padding-top: 24px;
         overflow-x: hidden;
       }
 
-      .hub-right {
+      .hub--articles-main .hub-rail {
         grid-template-columns: 1fr;
       }
 
@@ -1023,9 +1088,8 @@
   </header>
 
   <!-- 3-Column Hub -->
-  <main class="hub">
+  <main class="hub hub--articles-main">
 
-    <!-- Articles main column + right sidebar -->
     <section class="hub-center hub-feed">
       <div class="articles-feed-header">
         <h2>LATEST ANALYSIS &amp; ARTICLES</h2>
@@ -1035,234 +1099,252 @@
         <article class="hub-feed-item">
           <a href="articles/nfl/chiefs-rams-week-13-preview-dec-3-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/sofi-stadium-inglewood.jpg" alt="SoFi Stadium seen from across the lake in Inglewood" loading="lazy" />
+              <img src="/assets/images/articles/nfl/sofi-stadium-inglewood.jpg" alt="SoFi Stadium seen from across the lake in Inglewood" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-12-02T08:00:00-08:00">December 2, 2026 at 8:00 am PT</time>
               <h3 class="hub-feed-title">Thursday Night Is a Test for Both Teams: Chiefs Visit Rams on Dec 3</h3>
               <p class="hub-feed-excerpt">Kansas City, 8-3, visits Los Angeles, 7-4, on Thursday Night Football at SoFi Stadium, with both defenses holding their last four opponents under 14 points.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>5 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/sofi-stadium-field.jpg" alt="The football field inside SoFi Stadium" loading="lazy" />
+              <img src="/assets/images/articles/nfl/sofi-stadium-field.jpg" alt="The football field inside SoFi Stadium" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-12-01T10:00:00-08:00">December 1, 2026 at 10:00 am PT</time>
               <h3 class="hub-feed-title">Week 12 in One Place: Bills and 49ers at Ten and One, Bears at Nine and Two</h3>
               <p class="hub-feed-excerpt">Week 12 closed with Carolina beating Tampa Bay 38-20 on Monday night, behind Chuba Hubbard&#x27;s career high 198 yards, and with the playoff picture tightening in both conferences.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/seahawks-49ers-20-17-week-12-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/nick-bosa-49ers-pressure.jpg" alt="Nick Bosa of the San Francisco 49ers pressures a quarterback" loading="lazy" />
+              <img src="/assets/images/articles/nfl/nick-bosa-49ers-pressure.jpg" alt="Nick Bosa of the San Francisco 49ers pressures a quarterback" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-11-30T09:00:00-08:00">November 30, 2026 at 9:00 am PT</time>
               <h3 class="hub-feed-title">Seventeen Points in the First Half, Then Nothing: 49ers Come Back to Beat Seahawks 20-17</h3>
               <p class="hub-feed-excerpt">Seattle led 17-3 at halftime at Levi&#x27;s Stadium on Nov 29, then San Francisco scored 17 unanswered points, sacked Sam Darnold nine times, and completed a season sweep.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>7 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/bills-chiefs-13-10-thanksgiving-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/bills-offense-allen-cook.jpg" alt="Josh Allen and James Cook line up for the Buffalo Bills" loading="lazy" />
+              <img src="/assets/images/articles/nfl/bills-offense-allen-cook.jpg" alt="Josh Allen and James Cook line up for the Buffalo Bills" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-11-27T21:00:00-08:00">November 27, 2026 at 9:00 pm PT</time>
               <h3 class="hub-feed-title">A Kicker Won Thanksgiving Night: Bills Beat Chiefs 13-10</h3>
               <p class="hub-feed-excerpt">Tyler Bass hit a 54 yard field goal to tie it, then a 57 yarder as time expired, as Buffalo beat Kansas City 13-10 in the rain on Nov 26.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/eagles-cowboys-39-38-thanksgiving-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/devonta-smith-eagles.jpg" alt="DeVonta Smith in a Philadelphia Eagles uniform" loading="lazy" />
+              <img src="/assets/images/articles/nfl/devonta-smith-eagles.jpg" alt="DeVonta Smith in a Philadelphia Eagles uniform" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-11-27T16:30:00-08:00">November 27, 2026 at 4:30 pm PT</time>
               <h3 class="hub-feed-title">The Largest Thanksgiving Comeback Ever: Eagles Beat Cowboys 39-38</h3>
               <p class="hub-feed-excerpt">Joe Milton threw for 331 yards and three touchdowns, DeVonta Smith caught 11 passes for a career high 200 yards, and Jake Elliott hit a 59 yard field goal late as Philadelphia came back from 31-10 down on Nov 26.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/bears-lions-39-35-thanksgiving-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/caleb-williams-bears-throw.jpg" alt="Caleb Williams of the Chicago Bears throws a pass" loading="lazy" />
+              <img src="/assets/images/articles/nfl/caleb-williams-bears-throw.jpg" alt="Caleb Williams of the Chicago Bears throws a pass" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-11-27T12:30:00-08:00">November 27, 2026 at 12:30 pm PT</time>
               <h3 class="hub-feed-title">Chicago Never Led Until Three Seconds Were Left: Bears Beat Lions 39-35</h3>
               <p class="hub-feed-excerpt">Caleb Williams threw a 6 yard touchdown to Rome Odunze with three seconds left on Nov 26 at Ford Field, completing a comeback from 35-24 down and giving Chicago first place in the NFC North.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>4 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/seahawks-raiders-21-13-week-10-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/allegiant-stadium-night.jpg" alt="Allegiant Stadium lit up at night in Las Vegas" loading="lazy" />
+              <img src="/assets/images/articles/nfl/allegiant-stadium-night.jpg" alt="Allegiant Stadium lit up at night in Las Vegas" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-11-16T09:00:00-08:00">November 16, 2026 at 9:00 am PT</time>
               <h3 class="hub-feed-title">Drew Lock, Six Sacks, and a Kickoff Swat: Seahawks Beat Raiders 21-13</h3>
               <p class="hub-feed-excerpt">Seattle won 21-13 at Allegiant Stadium on Nov 15, behind Drew Lock&#x27;s 240 yards and two touchdowns, six sacks of rookie Fernando Mendoza, and a play nobody had seen before.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>4 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/seahawks-bears-34-17-week-8-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/bears-offense-williams.jpg" alt="Caleb Williams stands in the pocket for the Chicago Bears" loading="lazy" />
+              <img src="/assets/images/articles/nfl/bears-offense-williams.jpg" alt="Caleb Williams stands in the pocket for the Chicago Bears" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-11-03T09:00:00-08:00">November 3, 2026 at 9:00 am PT</time>
               <h3 class="hub-feed-title">Chicago Beat Both Super Bowl Teams in Eight Days: Bears Roll Seahawks 34-17</h3>
               <p class="hub-feed-excerpt">D&#x27;Andre Swift ran for three touchdowns, Caleb Williams threw for 247 yards, and Jeffery Simmons made his Bears debut in a 34-17 win at Lumen Field on Nov 2.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/seahawks-chiefs-20-3-week-7-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/lumen-field-dusk.jpg" alt="Lumen Field in Seattle at dusk" loading="lazy" />
+              <img src="/assets/images/articles/nfl/lumen-field-dusk.jpg" alt="Lumen Field in Seattle at dusk" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-10-26T09:00:00-07:00">October 26, 2026 at 9:00 am PT</time>
               <h3 class="hub-feed-title">The Defense Did It, and Smith-Njigba Did the Rest: Seahawks Beat Chiefs 20-3</h3>
               <p class="hub-feed-excerpt">Seattle handed the 5-0 Kansas City Chiefs their first loss on Oct 25 at Lumen Field, holding Patrick Mahomes out of the red zone and getting 150 yards from Jaxon Smith-Njigba.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/seahawks-49ers-32-29-week-5-2026/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="/assets/images/articles/nfl/brock-purdy-49ers-practice.jpg" alt="Brock Purdy throws a pass in a San Francisco 49ers practice uniform" loading="lazy" />
+              <img src="/assets/images/articles/nfl/brock-purdy-49ers-practice.jpg" alt="Brock Purdy throws a pass in a San Francisco 49ers practice uniform" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2026-10-12T09:00:00-07:00">October 12, 2026 at 9:00 am PT</time>
               <h3 class="hub-feed-title">The First 49ers Loss Was Just as Painful: San Francisco Beats Seattle 32-29</h3>
               <p class="hub-feed-excerpt">Eddy Pineiro hit a 44 yard field goal with 1:56 left on Oct 11 at Lumen Field, after Seattle had tied it at 29-29, and the 49ers stayed unbeaten at 5-0.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>4 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/2023-draft-winners-losers/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_1241fbf8c7d64640adbdc6b57b89d056~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_1241fbf8c7d64640adbdc6b57b89d056~mv2.jpg" alt="Opinion: 2023 NFL Draft Winners and Losers" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_1241fbf8c7d64640adbdc6b57b89d056~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_1241fbf8c7d64640adbdc6b57b89d056~mv2.jpg" alt="Opinion: 2023 NFL Draft Winners and Losers" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2023-05-03">May 3, 2023 at 9:01 am PT</time>
               <h3 class="hub-feed-title">Opinion: 2023 NFL Draft Winners and Losers</h3>
               <p class="hub-feed-excerpt">Texans: The Texans had one of the most aggressive first rounds I have ever seen.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>4 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/devondre-campbell-pbu/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_c5f5d533c13b4be9b6d1c53b37ff300e~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_c5f5d533c13b4be9b6d1c53b37ff300e~mv2.jpg" alt="De&#x27;vondre Campbell&#x27;s Heroic PBU Advances Green Bay to 2" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_c5f5d533c13b4be9b6d1c53b37ff300e~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_c5f5d533c13b4be9b6d1c53b37ff300e~mv2.jpg" alt="De&#x27;vondre Campbell&#x27;s Heroic PBU Advances Green Bay to 2" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2022-09-26">September 26, 2022 at 9:01 am PT</time>
               <h3 class="hub-feed-title">De&#x27;vondre Campbell&#x27;s Heroic PBU Advances Green Bay to 2</h3>
               <p class="hub-feed-excerpt">De&#x27;vondre Campbell leaps up and deflects Brady&#x27;s last-second 2-point conversion attempt to Russell Gage, sealing the game at 14-12.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/bills-titans-blowout/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_d5d0cfc808c34ab18c5f1224fd23b5ee~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_d5d0cfc808c34ab18c5f1224fd23b5ee~mv2.jpg" alt="Buffalo Bills Defeat the Titans in a 41-7 Blowout Victory" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_d5d0cfc808c34ab18c5f1224fd23b5ee~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_d5d0cfc808c34ab18c5f1224fd23b5ee~mv2.jpg" alt="Buffalo Bills Defeat the Titans in a 41-7 Blowout Victory" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2022-09-20">September 20, 2022 at 9:01 am PT</time>
               <h3 class="hub-feed-title">Buffalo Bills Defeat the Titans in a 41-7 Blowout Victory</h3>
               <p class="hub-feed-excerpt">Josh Allen and Stephon Diggs celebrating win over Tennessee Tennesse&#x27;s secondary failed to slow down the wildly explosive Ken Dorsey-led offense.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/improving-the-nfl/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_0d314c2cf26c4b95914a7eadfd8a12fd~mv2.png/v1/fill/w_440,h_280,al_c,q_90/5535a3_0d314c2cf26c4b95914a7eadfd8a12fd~mv2.png" alt="Improving the NFL" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_0d314c2cf26c4b95914a7eadfd8a12fd~mv2.png/v1/fill/w_440,h_280,al_c,q_90/5535a3_0d314c2cf26c4b95914a7eadfd8a12fd~mv2.png" alt="Improving the NFL" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2022-06-30">June 30, 2022 at 9:01 am PT</time>
               <h3 class="hub-feed-title">Improving the NFL</h3>
               <p class="hub-feed-excerpt">Enough with the yellow flags: Let the players play First off, NFL players and fans really do appreciate the NFL taking steps to protect the quarterback position and understand how important it is for quarterbacks to stay healthy.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>4 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/2022-draft-winners-losers/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_74984f04a200408c8adba37f678289d7~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_74984f04a200408c8adba37f678289d7~mv2.jpg" alt="2022 NFL Draft Winners and Losers" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_74984f04a200408c8adba37f678289d7~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_74984f04a200408c8adba37f678289d7~mv2.jpg" alt="2022 NFL Draft Winners and Losers" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2022-05-05">May 5, 2022 at 9:01 am PT</time>
               <h3 class="hub-feed-title">2022 NFL Draft Winners and Losers</h3>
               <p class="hub-feed-excerpt">On Thursday night NFL fans everywhere anxiously sat and watched their favorite holiday unfold, Draft Day.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>4 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/deebo-samuel-breakdown/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_0b9150a288af4050a1e864b057fd4248~mv2.png/v1/fill/w_440,h_280,al_c,q_90/5535a3_0b9150a288af4050a1e864b057fd4248~mv2.png" alt="Deebo Samuel &amp; San Francisco 49ers Breakdown" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_0b9150a288af4050a1e864b057fd4248~mv2.png/v1/fill/w_440,h_280,al_c,q_90/5535a3_0b9150a288af4050a1e864b057fd4248~mv2.png" alt="Deebo Samuel &amp; San Francisco 49ers Breakdown" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2022-04-28">April 28, 2022 at 9:01 am PT</time>
               <h3 class="hub-feed-title">Deebo Samuel &amp; San Francisco 49ers Breakdown</h3>
               <p class="hub-feed-excerpt">One of the most exciting times on the NFL calendar, this week is sure to bring lots of twists and turns to a league that has grown stagnant since the initial rush of free agency.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>7 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/free-agency-winners/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_c6d09c4553c246f9b2751f57d98db6e6~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_c6d09c4553c246f9b2751f57d98db6e6~mv2.jpg" alt="NFL: Free Agencies Biggest Winners" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_c6d09c4553c246f9b2751f57d98db6e6~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_c6d09c4553c246f9b2751f57d98db6e6~mv2.jpg" alt="NFL: Free Agencies Biggest Winners" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2022-04-09">April 9, 2022 at 9:01 am PT</time>
               <h3 class="hub-feed-title">NFL: Free Agencies Biggest Winners</h3>
               <p class="hub-feed-excerpt">NFL Free Agency can be a touchy subject.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>7 min read</span></p>
             </div>
           </a>
         </article>
         <article class="hub-feed-item">
           <a href="articles/nfl/demaryius-thomas/" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="https://static.wixstatic.com/media/5535a3_08fe6c4e9bee47ca8119dd704831ad5d~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_08fe6c4e9bee47ca8119dd704831ad5d~mv2.jpg" alt="Breaking News: Demaryius Thomas Dead at 33" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/5535a3_08fe6c4e9bee47ca8119dd704831ad5d~mv2.jpg/v1/fill/w_440,h_280,al_c,q_90/5535a3_08fe6c4e9bee47ca8119dd704831ad5d~mv2.jpg" alt="Breaking News: Demaryius Thomas Dead at 33" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">SPORTS | NFL</p>
               <time class="hub-feed-time" datetime="2021-12-10">December 10, 2021 at 9:01 am PT</time>
               <h3 class="hub-feed-title">Breaking News: Demaryius Thomas Dead at 33</h3>
               <p class="hub-feed-excerpt">Demaryius Thomas was found dead in his home on December 9th.</p>
+              <p class="hub-feed-byline"><span>Matthew Robi</span><span class="dot" aria-hidden="true"></span><span>3 min read</span></p>
             </div>
           </a>
         </article>
@@ -1270,33 +1352,41 @@
     
     </section>
 
-    <aside class="hub-right">
+
+    <!-- Right Sidebar -->
+    <aside class="hub-right hub-rail">
             <div class="widget widget-videos">
         <div class="widget-header">NFL FEATURED CONTENT</div>
         <div class="widget-body widget-videos-body">
           <div class="video-feature">
-            <div class="video-embed-wrap">
-              <iframe
-                src="https://www.youtube.com/embed/Ztguwlw6bNk"
-                title="Making The OBVIOUS Case That Baker Mayfield IS The MVP!, Robi Report"
-                data-description="Making the obvious case that Baker Mayfield is the MVP, NFL analysis from Robi Report."
-                data-upload-date="2025-01-12T00:00:00+00:00"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
+            <div class="video-youtube-card">
+              <a
+                href="https://www.youtube.com/watch?v=Ztguwlw6bNk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="video-youtube-card-thumb"
+                aria-label="Watch Making The OBVIOUS Case That Baker Mayfield IS The MVP on YouTube"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/Ztguwlw6bNk/hqdefault.jpg"
+                  alt="Making The OBVIOUS Case That Baker Mayfield IS The MVP, Robi Report"
+                  width="480"
+                  height="360"
+                  loading="lazy"
+                />
+                <span class="video-youtube-card-play" aria-hidden="true">&#9654;</span>
+              </a>
+              <p class="video-youtube-card-title">Making The OBVIOUS Case That Baker Mayfield IS The MVP</p>
+              <a
+                href="https://www.youtube.com/watch?v=Ztguwlw6bNk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-block btn-youtube-more"
+              >Watch on YouTube</a>
             </div>
-            <a
-              href="https://www.youtube.com/watch?v=Ztguwlw6bNk"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-block btn-youtube-more"
-            >Watch on YouTube</a>
           </div>
         </div>
       </div>
-
-      
 
       <div class="widget">
         <div class="widget-header">League Shortcuts</div>
@@ -1310,8 +1400,8 @@
           <a href="mlb.html" class="league-pill">MLB</a>
         </div>
       </div>
-    
     </aside>
+
 
   </main>
 

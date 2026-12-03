@@ -184,20 +184,6 @@
     return lightbox && !lightbox.hidden;
   }
 
-  function updateBuyLink() {
-    var label = colors[activeColor].label;
-    var mailto =
-      'mailto:matthew.robi@robireport.com?subject=' +
-      encodeURIComponent('Order: Seattle Loves Ball Hat (' + label + ')') +
-      '&body=' +
-      encodeURIComponent(
-        'Hi Robi Report,\n\nI would like to order the Seattle Loves Ball hat in ' +
-          label +
-          '.\n\nSize: \nQuantity: \n\nThanks!'
-      );
-    if (buyBtn) buyBtn.href = mailto;
-  }
-
   function setColor(colorKey) {
     if (!colors[colorKey]) return;
     activeColor = colorKey;
@@ -214,7 +200,6 @@
 
     updateSlideImages();
     syncLightboxImage(activeThumbKey);
-    updateBuyLink();
   }
 
   function syncActiveFromScroll() {
@@ -397,6 +382,18 @@
         window.RobiCart.swish(cartBtn);
       }
       showCartToast(colors[activeColor].label);
+    });
+  }
+
+  // Buy Now uses the same cart + checkout-by-email path as Add to Cart.
+  // The old mailto: href never reached the working cart checkout form.
+  if (buyBtn) {
+    buyBtn.setAttribute('role', 'button');
+    buyBtn.href = 'cart.html';
+    buyBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      addCurrentHat();
+      window.location.href = 'cart.html';
     });
   }
 

@@ -330,26 +330,4 @@
       <news:title>Zion Williamson Was Back and It Showed: Pelicans Hold Off Kings 113-105 to Finish Trip 2-1</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://robireport.com/articles/mlb/mariners-jose-caballero-yankees-trade-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-30T19:40:00-08:00</news:publication_date>
-      <news:title>He Is Back Where It Started: Mariners Bring Jose Caballero Home From the Yankees</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://robireport.com/articles/nfl/seahawks-49ers-20-17-week-12-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Robi Report</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-30T09:00:00-08:00</news:publication_date>
-      <news:title>Seventeen Points in the First Half, Then Nothing: 49ers Come Back to Beat Seahawks 20-17</news:title>
-    </news:news>
-  </url>
 </urlset>

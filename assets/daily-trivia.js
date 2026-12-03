@@ -139,10 +139,6 @@
       return pacificDateKey(new Date());
     }
 
-    function isMobile() {
-      return window.matchMedia('(max-width: 768px)').matches;
-    }
-
     function dayClosed() {
       return readStorage(localStorage, CLOSED_KEY) === dateKey;
     }
@@ -156,6 +152,7 @@
         tab.hidden = false;
         tab.setAttribute('aria-expanded', 'false');
       }
+      window.requestAnimationFrame(syncPageSpace);
     }
 
     function showPanel() {
@@ -167,12 +164,25 @@
         tab.hidden = true;
         tab.setAttribute('aria-expanded', 'true');
       }
+      window.requestAnimationFrame(syncPageSpace);
     }
 
     function initialOpen() {
+      // Default minimized on every viewport so the dock never covers footer or headings.
       if (dayClosed() || readStorage(sessionStorage, SESSION_CLOSED_KEY) === dateKey) return false;
-      if (isMobile() && readStorage(sessionStorage, SESSION_OPEN_KEY) !== dateKey) return false;
-      return true;
+      return readStorage(sessionStorage, SESSION_OPEN_KEY) === dateKey;
+    }
+
+    function syncPageSpace() {
+      var space = 0;
+      if (root.classList.contains('is-tab')) {
+        var tab = root.querySelector('.daily-trivia-tab');
+        space = tab ? Math.ceil(tab.getBoundingClientRect().height) + 28 : 72;
+      } else {
+        var panel = root.querySelector('.daily-trivia-panel');
+        space = panel ? Math.ceil(panel.getBoundingClientRect().height) + 28 : 240;
+      }
+      document.documentElement.style.setProperty('--robi-trivia-space', space + 'px');
     }
 
     function collapseForSession() {
@@ -280,15 +290,18 @@
         empty.className = 'daily-trivia-note';
         empty.textContent = root.getAttribute('data-trivia-error') === 'load' ? 'Trivia could not load.' : EMPTY_MESSAGE;
         panel.appendChild(empty);
+        window.requestAnimationFrame(syncPageSpace);
         return;
       }
 
       if (mode === 'result') {
         renderResult(panel);
+        window.requestAnimationFrame(syncPageSpace);
         return;
       }
 
       renderQuestion(panel);
+      window.requestAnimationFrame(syncPageSpace);
     }
 
     function renderResult(panel) {
@@ -357,6 +370,7 @@
       panel.appendChild(progress);
       panel.appendChild(heading);
       panel.appendChild(options);
+      window.requestAnimationFrame(syncPageSpace);
 
       if (!locked) return;
 
@@ -402,6 +416,8 @@
     });
 
     if (!initialOpen()) showTab();
+    else showPanel();
+    window.addEventListener('resize', syncPageSpace);
 
     fetch(base + 'data/trivia.json', { credentials: 'same-origin' })
       .then(function (response) {
@@ -414,11 +430,13 @@
         picks = questions.map(function () { return null; });
         loadProgress();
         render();
+        window.requestAnimationFrame(syncPageSpace);
       })
       .catch(function () {
         questions = [];
         root.setAttribute('data-trivia-error', 'load');
         render();
+        window.requestAnimationFrame(syncPageSpace);
       });
   }
 
