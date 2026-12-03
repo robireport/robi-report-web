@@ -16,20 +16,24 @@
 }
 
 /* Articles are the wide main column; Featured + shortcuts sit in a narrow right rail */
-.hub {
+.hub,
+.hub.hub--articles-main {
   grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
   gap: 28px;
   align-items: start;
 }
 
 .hub-center.hub-feed,
-.hub-feed {
+.hub-feed,
+.hub--articles-main .hub-center {
   min-width: 0;
   max-width: 100%;
 }
 
 .hub-right,
-.hub-left {
+.hub-left,
+.hub-rail,
+.hub--articles-main .hub-rail {
   min-width: 0;
 }
 
@@ -134,11 +138,6 @@
   margin: 0;
 }
 
-/* Compact featured video + shortcuts in the right rail */
-.hub-right .widget,
-.hub-left .widget {
-  margin-bottom: 16px;
-}
 .hub-feed-byline {
   margin: 8px 0 0;
   font-family: 'Inter', sans-serif;
@@ -158,29 +157,11 @@
   display: inline-block;
 }
 
-@media (max-width: 640px) {
-  .hub-feed-link {
-    flex-direction: column;
-    gap: 14px;
-    padding: 18px 0;
-  }
-
-  .hub-feed-thumb {
-    flex: none;
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 16 / 10;
-  }
-}
-
-/* ── Featured video sidebar (2× width + scaled chrome) ── */
-.hub:not(.hub--articles-main) {
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-  gap: 36px;
-}
-
-.hub-left {
-  min-width: 0;
+/* Compact featured video + shortcuts in the right rail */
+.hub-right .widget,
+.hub-left .widget,
+.hub-rail .widget {
+  margin-bottom: 16px;
 }
 
 .widget.widget-videos {
@@ -196,15 +177,6 @@
 .widget.widget-videos .widget-videos-body {
   padding: 12px 14px 14px;
 }
-.hub:not(.hub--articles-main) .widget.widget-videos .widget-header {
-  padding: 22px 28px;
-  font-size: 0.82rem;
-  letter-spacing: 0.1em;
-}
-
-.hub:not(.hub--articles-main) .widget.widget-videos .widget-videos-body {
-  padding: 24px 28px 28px;
-}
 
 .widget.widget-videos .video-embed-wrap {
   aspect-ratio: 16 / 9;
@@ -217,57 +189,7 @@
   border-radius: 8px;
 }
 
-.hub:not(.hub--articles-main) .widget.widget-videos .btn-youtube-more {
-  width: 100%;
-  padding: 10px 12px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  min-height: 0;
-  border-radius: var(--radius-md, 12px);
-}
-
-.hub-right .league-shortcuts,
-.hub-left .league-shortcuts {
-  padding: 12px 14px 14px;
-  gap: 8px;
-}
-
-.hub-right .league-pill,
-.hub-left .league-pill {
-  padding: 6px 12px;
-  font-size: 0.75rem;
-}
-
-@media (max-width: 960px) {
-  /* Sidebar does not fit beside the feed — stack Featured / Shortcuts under articles */
-  .hub {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .hub-right,
-  .hub-left {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .hub-right .widget,
-  .hub-left .widget {
-    margin-bottom: 0;
-  }
-}
-/* NFL / articles-first hubs: wide feed, narrow right rail */
-.hub.hub--articles-main {
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
-  gap: 28px;
-}
-
-.hub.hub--articles-main .hub-rail {
-  min-width: 0;
-}
-
-.hub.hub--articles-main .widget.widget-videos .btn-youtube-more {
+.widget.widget-videos .btn-youtube-more {
   width: 100%;
   padding: 10px 12px;
   font-size: 0.85rem;
@@ -276,30 +198,49 @@
   border-radius: var(--radius-md, 12px);
 }
 
-@media (max-width: 1100px) {
-  .hub:not(.hub--articles-main) {
-    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-  }
+.hub-right .league-shortcuts,
+.hub-left .league-shortcuts,
+.hub-rail .league-shortcuts {
+  padding: 12px 14px 14px;
+  gap: 8px;
+}
 
+.hub-right .league-pill,
+.hub-left .league-pill,
+.hub-rail .league-pill {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1100px) {
+  /* Sidebar does not fit cleanly — stack Featured / Shortcuts under articles */
+  .hub,
   .hub.hub--articles-main {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
+  .hub-right,
+  .hub-left,
+  .hub-rail,
   .hub.hub--articles-main .hub-rail {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 16px;
     align-items: start;
   }
 
-  .hub.hub--articles-main .hub-rail .widget {
+  .hub-right .widget,
+  .hub-left .widget,
+  .hub-rail .widget {
     margin-bottom: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .hub {
+  .hub,
+  .hub.hub--articles-main {
     grid-template-columns: 1fr;
     overflow-x: hidden;
   }
@@ -317,6 +258,7 @@
     aspect-ratio: 16 / 10;
   }
 
+  .hub-rail,
   .hub.hub--articles-main .hub-rail {
     grid-template-columns: 1fr;
   }
