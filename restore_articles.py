@@ -680,7 +680,7 @@ def editorial_home_spotlight_html(a: dict, kicker: str | None = None) -> str:
     return f'''        <article class="editorial-spotlight">
           <a href="{esc(a["href"])}" class="editorial-spotlight-link">
             <figure class="editorial-spotlight-media">
-              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1200" height="675" loading="lazy" decoding="async" />{credit_html}
+              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1600" height="900" loading="lazy" decoding="async" />{credit_html}
             </figure>
             <div class="editorial-spotlight-body">
               <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
