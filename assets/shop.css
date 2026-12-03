@@ -193,6 +193,11 @@
   padding-top: 10px;
 }
 
+.catalog-card-price--soon {
+  color: var(--text-muted, #6B7280);
+  font-weight: 600;
+}
+
 .catalog-card--placeholder {
   opacity: 0.55;
   pointer-events: none;
