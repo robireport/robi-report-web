@@ -352,7 +352,7 @@
       margin: 0 auto;
       padding: 32px 24px 80px;
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
       gap: 32px;
       align-items: start;
     }
@@ -867,14 +867,20 @@
     /* ── Responsive ── */
     @media (max-width: 1100px) {
       .hub {
-        grid-template-columns: 200px 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hub {
+        grid-template-columns: 1fr;
       }
 
       .hub-right {
         grid-column: 1 / -1;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
 
       .hub-right .widget { margin-bottom: 0; }
@@ -884,9 +890,8 @@
       .hub {
         grid-template-columns: 1fr;
         padding-top: 24px;
+        overflow-x: hidden;
       }
-
-      .hub-left { display: none; }
 
       .hub-right {
         grid-template-columns: 1fr;
@@ -924,7 +929,7 @@
   <link rel="stylesheet" href="assets/score-ticker.css" />
   <link rel="stylesheet" href="assets/nav-mobile.css?v=20261201-hoop" />
   <link rel="stylesheet" href="assets/articles-empty.css" />
-  <link rel="stylesheet" href="assets/hub-feed.css" />
+  <link rel="stylesheet" href="assets/hub-feed.css?v=20261203-articles-main" />
 </head>
 <body class="has-live-ticker">
 
@@ -987,47 +992,7 @@
   <!-- 3-Column Hub -->
   <main class="hub">
 
-    <!-- Left Sidebar -->
-    <aside class="hub-left">
-      <div class="widget widget-videos">
-        <div class="widget-header">WNBA FEATURED CONTENT</div>
-        <div class="widget-body widget-videos-body">
-          <div class="video-feature">
-            <div class="video-embed-wrap">
-              <iframe
-                src="https://www.youtube.com/embed/ZvxRpJmdR3A"
-                title="The Seattle Storm Have A Serious Rebounding Problem, Robi Report"
-                data-description="Featured WNBA analysis and commentary from Robi Report."
-                data-upload-date="2024-09-05T00:00:00+00:00"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <a
-              href="https://www.youtube.com/watch?v=ZvxRpJmdR3A"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-block btn-youtube-more"
-            >Watch on YouTube</a>
-          </div>
-
-        </div>
-      </div>
-<div class="widget">
-        <div class="widget-header">League Shortcuts</div>
-        <div class="league-shortcuts">
-          <a href="nba.html" class="league-pill">NBA</a>
-          <a href="wnba.html" class="league-pill active">WNBA</a>
-          <a href="nfl.html" class="league-pill">NFL</a>
-          <a href="ufc.html" class="league-pill">UFC</a>
-          <a href="boxing.html" class="league-pill">Boxing</a>
-          <a href="soccer.html" class="league-pill">Soccer</a>
-          <a href="mlb.html" class="league-pill">MLB</a>
-        </div>
-      </div>
-    </aside>
-
+    <!-- Articles main column + right sidebar -->
     <section class="hub-center hub-feed">
       <div class="articles-feed-header">
         <h2>LATEST ANALYSIS &amp; ARTICLES</h2>
@@ -1074,7 +1039,49 @@
           </a>
         </article>
       </div>
+    
     </section>
+
+    <aside class="hub-right">
+      <div class="widget widget-videos">
+        <div class="widget-header">WNBA FEATURED CONTENT</div>
+        <div class="widget-body widget-videos-body">
+          <div class="video-feature">
+            <div class="video-embed-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/ZvxRpJmdR3A"
+                title="The Seattle Storm Have A Serious Rebounding Problem, Robi Report"
+                data-description="Featured WNBA analysis and commentary from Robi Report."
+                data-upload-date="2024-09-05T00:00:00+00:00"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <a
+              href="https://www.youtube.com/watch?v=ZvxRpJmdR3A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-block btn-youtube-more"
+            >Watch on YouTube</a>
+          </div>
+
+        </div>
+      </div>
+<div class="widget">
+        <div class="widget-header">League Shortcuts</div>
+        <div class="league-shortcuts">
+          <a href="nba.html" class="league-pill">NBA</a>
+          <a href="wnba.html" class="league-pill active">WNBA</a>
+          <a href="nfl.html" class="league-pill">NFL</a>
+          <a href="ufc.html" class="league-pill">UFC</a>
+          <a href="boxing.html" class="league-pill">Boxing</a>
+          <a href="soccer.html" class="league-pill">Soccer</a>
+          <a href="mlb.html" class="league-pill">MLB</a>
+        </div>
+      </div>
+    
+    </aside>
 
   </main>
 
