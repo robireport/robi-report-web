@@ -636,7 +636,7 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
         left_items = wnba
         left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
         spotlight = editorial_home_spotlight_html(lead)
-        section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
+        section_heading = 'Top Story'
     elif wnba:
         lead = wnba[0]
         left_items = wnba[1:]
