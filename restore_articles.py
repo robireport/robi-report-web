@@ -510,24 +510,42 @@ def editorial_absolute_time_html(a: dict) -> str:
     return f'<time class="editorial-time" datetime="{dt_attr}">{esc(label)}</time>'
 
 
+def short_display_title(title: str, *, min_words: int = 8, max_words: int = 12) -> str:
+    """Homepage side-rail title: 8-12 words, drop colon/second statement."""
+    cleaned = re.sub(r'\s+', ' ', html.unescape(title or '')).strip()
+    if not cleaned:
+        return ''
+    primary = re.split(r'\s*[:：]\s*', cleaned, maxsplit=1)[0].strip()
+    primary = re.sub(r'[\s]+[\u2013\u2014-]+[\s]+.*$', '', primary).strip() or primary
+    words = primary.split()
+    if len(words) > max_words:
+        words = words[:max_words]
+    # If the pre-colon clause is very short, keep it; do not reattach the second statement.
+    if len(words) < min_words and len(words) >= 4:
+        pass
+    return ' '.join(words)
+
+
 def editorial_wnba_left_item_html(a: dict) -> str:
     return editorial_plaintext_headline_html(a)
 
 
 def editorial_plaintext_headline_html(a: dict) -> str:
     """Text-only left-rail headline (no image, badge, or dek)."""
+    label = short_display_title(a.get('title') or '')
     return f'''          <li class="editorial-list-item">
             <a href="{esc(a["href"])}" class="editorial-list-link">
-              <span class="editorial-list-headline">{esc(a["title"])}</span>
+              <span class="editorial-list-headline">{esc(label)}</span>
             </a>
           </li>'''
 
 
 def editorial_latest_headline_html(a: dict, now: datetime | None = None) -> str:
     """Text-only LATEST rail item: headline + relative time."""
+    label = short_display_title(a.get('title') or '')
     return f'''          <li class="editorial-sidebar-item">
             <a href="{esc(a["href"])}" class="editorial-sidebar-link">
-              <span class="editorial-sidebar-headline">{esc(a["title"])}</span>
+              <span class="editorial-sidebar-headline">{esc(label)}</span>
               {editorial_time_html(a, now)}
             </a>
           </li>'''
