@@ -31,7 +31,7 @@ HUBS_BY_SPORT = {sport: hub for hub, sport in HUBS.items()}
 
 # Prefer lead story per hub (relative path under articles/)
 LEAD_ORDER = {
-    'nba': 'articles/nba/luka-doncic-mvp-case-2026-27.html',
+    'nba': 'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
@@ -42,6 +42,7 @@ LEAD_ORDER = {
 
 # Homepage main column. The right-hand LATEST sidebar is HOME_LATEST_ORDER.
 HOME_WNBA_ORDER = [
+    'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'articles/wnba/awa-fam-breakout-mercury.html',
     'articles/wnba/mystics-storm-physicality.html',
     'articles/wnba/awa-fam-storm-debut.html',
@@ -50,6 +51,7 @@ HOME_WNBA_ORDER = [
 # Homepage LATEST sidebar seed list. Final render sorts these by publish date
 # descending across all sports. Do not shorten slugs (for example, giannis or zion).
 HOME_LATEST_ORDER = [
+    'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026.html',
     'articles/nfl/seahawks-49ers-20-17-week-12-2026.html',
@@ -530,7 +532,7 @@ def editorial_wnba_spotlight_html(a: dict) -> str:
               <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1200" height="675" loading="lazy" decoding="async" />
             </figure>
             <div class="editorial-spotlight-body">
-              <p class="editorial-kicker">SPORTS | WNBA</p>
+              <p class="editorial-kicker">SPORTS | {esc(a.get('league') or 'WNBA')}</p>
               <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
               <p class="editorial-spotlight-dek">{esc(dek)}</p>
               {meta}

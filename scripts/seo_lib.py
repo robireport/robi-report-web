@@ -906,6 +906,8 @@ def extract_article_metadata(page_html: str) -> dict[str, Any] | None:
         if time_match:
             date_published = time_match.group(1).strip()
             date_display = _clean_text(time_match.group(2))
+        if _parse_data_attr(meta_attrs, 'data-schema-type') == 'NewsArticle':
+            is_news = True
 
     if not cited_sources:
         cited_sources = extract_cited_sources(page_html)

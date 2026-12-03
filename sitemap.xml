@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://robireport.com/standard-of-greatness.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -278,6 +278,12 @@
   </url>
   <url>
     <loc>https://robireport.com/articles/nba/rockets-lakers-sengun-110-105/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robireport.com/articles/nba/seattle-sonics-return-closer-than-ever/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
