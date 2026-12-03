@@ -746,13 +746,23 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
     lead = all_articles[spotlight_rel] if spotlight_rel else ordered[0]
     exclude = {lead['rel']}
 
-    # Mixed-sport pools: newest across all sports, no center duplicate, no left/right overlap.
-    pool = [
+    # Left rail: NBA-only headlines (exclude center). Right rail: mixed sports,
+    # no overlap with center or left.
+    nba_pool = [
         a
         for a in sorted(all_articles.values(), key=lambda x: x.get('date_iso') or '', reverse=True)
-        if a['rel'] not in exclude
+        if a['rel'] not in exclude and (a.get('sport') or '') == 'nba'
     ]
-    left_items, right_items = pick_mixed_side_lists(pool, left_n=8, right_n=10)
+    left_items = nba_pool[:8]
+    left_rels = {a['rel'] for a in left_items}
+    right_pool = [
+        a
+        for a in sorted(all_articles.values(), key=lambda x: x.get('date_iso') or '', reverse=True)
+        if a['rel'] not in exclude and a['rel'] not in left_rels
+    ]
+    _, right_items = pick_mixed_side_lists(right_pool, left_n=0, right_n=10)
+    if not right_items:
+        right_items = right_pool[:10]
 
     left_rows = '\n'.join(editorial_plaintext_headline_html(a) for a in left_items)
     right_rows = '\n'.join(editorial_latest_headline_html(a, now) for a in right_items)
