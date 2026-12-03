@@ -112,8 +112,14 @@ body.has-live-ticker .page-header {
   padding-top: calc(var(--nav-height, 72px) + 16px);
 }
 
-/* Ticker already in flow; offset fixed nav only (avoid double-counting ticker height). */
-body.has-live-ticker section.hero {
+/* Ticker already in flow; offset fixed nav only (avoid double-counting ticker height).
+   Skip mid-page promos (e.g. homepage SOG block below LATEST). */
+body.has-live-ticker section.hero:not(.hero--below-latest) {
+  padding-top: calc(var(--nav-height, 72px) + 48px);
+}
+
+/* Homepage: LATEST board is first content after the SOG promo moved below it. */
+body.has-live-ticker #latest-articles.editorial-board {
   padding-top: calc(var(--nav-height, 72px) + 48px);
 }
 
@@ -124,7 +130,7 @@ body.has-live-ticker .sog-hero {
 }
 
 @media (max-width: 768px) {
-  body.has-live-ticker section.hero {
+  body.has-live-ticker section.hero:not(.hero--below-latest) {
     padding-top: calc(var(--nav-height, 72px) + 32px);
   }
 }
