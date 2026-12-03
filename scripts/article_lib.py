@@ -9,7 +9,14 @@ import re
 from pathlib import Path
 
 from copy_sanitize import sanitize_article_content_html
-from seo_lib import apply_seo, ensure_article_byline, extract_article_metadata, normalize_rel_path
+from seo_lib import (
+    apply_seo,
+    ensure_article_byline,
+    ensure_article_deck,
+    ensure_article_pacific_date,
+    extract_article_metadata,
+    normalize_rel_path,
+)
 
 RELATED_SECTION_RE = re.compile(
     r'\n?\s*<section class="article-related"[^>]*>.*?</section>\s*',
@@ -31,6 +38,27 @@ HUBS = {
     'boxing': ('boxing.html', 'Boxing'),
     'soccer': ('soccer.html', 'Soccer'),
     'mlb': ('mlb.html', 'MLB'),
+}
+
+# Short/legacy slugs that are not derived from the current file or title slug.
+# Values are canonical directory URLs under /articles/{category}/{slug}/.
+EXTRA_ARTICLE_ALIASES: dict[str, str] = {
+    '/articles/nba/bucks-spurs-giannis-132-125': '/articles/nba/bucks-spurs-rollins-132-125/',
+    '/articles/nba/bucks-spurs-giannis-132-125.html': '/articles/nba/bucks-spurs-rollins-132-125/',
+    '/articles/nba/pelicans-kings-zion-113-105': '/articles/nba/pelicans-kings-zion-williamson-113-105/',
+    '/articles/nba/pelicans-kings-zion-113-105.html': '/articles/nba/pelicans-kings-zion-williamson-113-105/',
+    '/articles/nba/lakers-blazers-luka-11-06': '/articles/nba/lakers-blazers-luka-doncic-124-118/',
+    '/articles/nba/lakers-blazers-luka-11-06.html': '/articles/nba/lakers-blazers-luka-doncic-124-118/',
+    '/articles/nba/blazers-nuggets-11-02': '/articles/nba/blazers-nuggets-denver-118-110/',
+    '/articles/nba/blazers-nuggets-11-02.html': '/articles/nba/blazers-nuggets-denver-118-110/',
+    '/post/bucks-spurs-giannis-132-125': '/articles/nba/bucks-spurs-rollins-132-125/',
+    '/post/bucks-spurs-giannis-132-125.html': '/articles/nba/bucks-spurs-rollins-132-125/',
+    '/post/pelicans-kings-zion-113-105': '/articles/nba/pelicans-kings-zion-williamson-113-105/',
+    '/post/pelicans-kings-zion-113-105.html': '/articles/nba/pelicans-kings-zion-williamson-113-105/',
+    '/post/lakers-blazers-luka-11-06': '/articles/nba/lakers-blazers-luka-doncic-124-118/',
+    '/post/lakers-blazers-luka-11-06.html': '/articles/nba/lakers-blazers-luka-doncic-124-118/',
+    '/post/blazers-nuggets-11-02': '/articles/nba/blazers-nuggets-denver-118-110/',
+    '/post/blazers-nuggets-11-02.html': '/articles/nba/blazers-nuggets-denver-118-110/',
 }
 
 
@@ -101,7 +129,65 @@ def build_redirect_map() -> dict[str, str]:
                 redirects[f'/post/{alias}'] = canonical
                 redirects[f'/post/{alias}.html'] = canonical
 
+    redirects.update(EXTRA_ARTICLE_ALIASES)
     return dict(sorted(redirects.items()))
+
+
+def write_redirect_stub(alias_path: str, canonical: str) -> Path | None:
+    """Write a static meta-refresh directory page for a short/legacy article path.
+
+    Only directory URLs under /articles/.../ get stub pages. Bare .html aliases and
+    /post/ aliases stay in article-redirects.json so they are not mistaken for
+    source articles by restore/build.
+    """
+    if '/post/' in alias_path or alias_path.endswith('.html'):
+        return None
+
+    raw = alias_path.strip('/')
+    stub = ROOT / raw / 'index.html'
+    stub.parent.mkdir(parents=True, exist_ok=True)
+
+    absolute = f'https://robireport.com{canonical}'
+    stub.write_text(
+        (
+            '<!DOCTYPE html>\n'
+            '<html lang="en">\n'
+            '<head>\n'
+            '  <meta charset="UTF-8" />\n'
+            f'  <meta http-equiv="refresh" content="0;url={html.escape(absolute, quote=True)}" />\n'
+            f'  <link rel="canonical" href="{html.escape(absolute, quote=True)}" />\n'
+            '  <meta name="robots" content="noindex" />\n'
+            '  <script>\n'
+            '    (function () {\n'
+            f"      var target = '{absolute}';\n"
+            '      location.replace(target + location.search + location.hash);\n'
+            '    })();\n'
+            '  </script>\n'
+            '  <title>Redirecting…</title>\n'
+            '</head>\n'
+            '<body>\n'
+            f'  <p><a href="{html.escape(absolute, quote=True)}">Continue to article</a></p>\n'
+            '</body>\n'
+            '</html>\n'
+        ),
+        encoding='utf-8',
+    )
+    return stub
+
+
+def write_extra_alias_stubs() -> list[Path]:
+    written: list[Path] = []
+    seen_dirs: set[str] = set()
+    for alias, canonical in EXTRA_ARTICLE_ALIASES.items():
+        if alias.endswith('.html') or '/post/' in alias:
+            continue
+        if alias in seen_dirs:
+            continue
+        seen_dirs.add(alias)
+        path = write_redirect_stub(alias, canonical)
+        if path is not None:
+            written.append(path)
+    return written
 
 
 def write_redirect_map() -> Path:
@@ -111,6 +197,7 @@ def write_redirect_map() -> Path:
         json.dumps(redirects, indent=2, sort_keys=True) + '\n',
         encoding='utf-8',
     )
+    write_extra_alias_stubs()
     return REDIRECTS_FILE
 
 
@@ -160,7 +247,8 @@ def build_related_card_html(peer: Path) -> str:
     if image_url:
         thumb_inner = (
             f'<img src="{html.escape(image_url, quote=True)}" '
-            f'alt="{html.escape(image_alt, quote=True)}" loading="lazy" />'
+            f'alt="{html.escape(image_alt, quote=True)}" '
+            f'width="1200" height="630" loading="lazy" decoding="async" />'
         )
     else:
         thumb_inner = '<div class="article-related-thumb-fallback" aria-hidden="true"></div>'
@@ -253,6 +341,8 @@ def sync_article(source: Path) -> Path:
     content = source.read_text(encoding='utf-8')
     content = sanitize_article_content_html(content)
     content = ensure_article_byline(content)
+    content = ensure_article_deck(content)
+    content = ensure_article_pacific_date(content)
     content = ensure_article_related_assets(content, '../../')
     content = ensure_daily_trivia(content, '../../')
     source_rel_path = normalize_rel_path(source)

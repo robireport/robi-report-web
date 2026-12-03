@@ -9,6 +9,9 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
+
+PT = ZoneInfo('America/Los_Angeles')
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_ORIGIN = 'https://robireport.com'
@@ -713,6 +716,82 @@ def _set_data_attr(attrs: str, name: str, value: str) -> str:
         return pattern.sub(f'{name}="{escaped}"', attrs, count=1)
     spacer = ' ' if attrs.strip() else ' '
     return f'{attrs.rstrip()}{spacer}{name}="{escaped}"'
+
+
+def format_pacific_date_label(date_iso: str) -> str:
+    """Human Pacific timestamp for article tops and listing cards. Does not change the ISO value."""
+    if not date_iso:
+        return ''
+    try:
+        normalized = date_iso.replace('Z', '+00:00')
+        dt = datetime.fromisoformat(normalized)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=PT)
+        else:
+            dt = dt.astimezone(PT)
+    except ValueError:
+        return ''
+    hour = dt.strftime('%I').lstrip('0') or '12'
+    minute = dt.strftime('%M')
+    ampm = dt.strftime('%p').lower()
+    return f'{dt.strftime("%B")} {dt.day}, {dt.year} at {hour}:{minute} {ampm} PT'
+
+
+def ensure_article_deck_css(page_html: str) -> str:
+    if '.article-deck' in page_html:
+        return page_html
+    needle = '    .article-title {\n'
+    if needle not in page_html:
+        return page_html
+    css = (
+        '    .article-deck {\n'
+        '      font-size: 1.12rem;\n'
+        '      line-height: 1.55;\n'
+        '      color: var(--text-secondary);\n'
+        '      margin: 0 0 18px;\n'
+        '    }\n\n'
+    )
+    return page_html.replace(needle, css + needle, 1)
+
+
+def ensure_article_deck(page_html: str) -> str:
+    """Add a one-sentence deck under the title without changing article body text."""
+    page_html = ensure_article_deck_css(page_html)
+    if re.search(r'<p class="article-deck">', page_html):
+        return page_html
+
+    body_match = re.search(r'<div class="article-body">\s*<p>(.*?)</p>', page_html, re.S)
+    if not body_match:
+        return page_html
+    deck = _clean_text(re.sub(r'<[^>]+>', '', html.unescape(body_match.group(1))))
+    if not deck:
+        return page_html
+
+    title_match = ARTICLE_TITLE_RE.search(page_html)
+    if not title_match:
+        return page_html
+    insert_at = title_match.end()
+    block = f'\n      <p class="article-deck">{html.escape(deck)}</p>'
+    return page_html[:insert_at] + block + page_html[insert_at:]
+
+
+def ensure_article_pacific_date(page_html: str) -> str:
+    """Keep datetime attributes unchanged; show a Pacific date label in the byline."""
+    match = ARTICLE_META_DIV_FULL_RE.search(page_html)
+    if not match:
+        return page_html
+    open_tag, inner, close_tag = match.group(1), match.group(2), match.group(3)
+    time_match = re.search(r'<time datetime="([^"]+)">([^<]*)</time>', inner)
+    if not time_match:
+        return page_html
+    date_iso = time_match.group(1)
+    label = format_pacific_date_label(date_iso)
+    if not label:
+        return page_html
+    new_time = f'<time datetime="{html.escape(date_iso, quote=True)}">{html.escape(label)}</time>'
+    inner = inner.replace(time_match.group(0), new_time, 1)
+    replacement = f'{open_tag}{inner}{close_tag}'
+    return page_html[: match.start()] + replacement + page_html[match.end() :]
 
 
 def ensure_article_byline(page_html: str) -> str:

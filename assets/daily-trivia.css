@@ -1,3 +1,11 @@
+html {
+  scroll-padding-bottom: var(--robi-trivia-space, 0px);
+}
+
+body {
+  padding-bottom: var(--robi-trivia-space, 0px);
+}
+
 .daily-trivia {
   position: fixed;
   left: max(16px, env(safe-area-inset-left));
