@@ -232,24 +232,6 @@
   border-bottom: 2px solid var(--text-primary);
 }
 
-.editorial-view-more {
-  display: inline-block;
-  margin: 14px 0 0;
-  padding-top: 0;
-  border-top: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  transition: color var(--transition);
-}
-
-.editorial-view-more:hover {
-  color: var(--accent);
-}
-
 .listing-deck {
   margin: 6px 0 0;
   font-family: 'Inter', sans-serif;
