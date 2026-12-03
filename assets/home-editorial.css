@@ -1,4 +1,4 @@
-/* Homepage editorial board: WNBA lead, then the LATEST list, then the footer. */
+/* Homepage editorial board — Seattle Times-style 3-column top story. */
 .editorial-board.featured.articles-feed {
   padding: 48px 24px 24px;
 }
@@ -7,25 +7,23 @@
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(200px, 0.95fr) minmax(0, 1.9fr) minmax(200px, 0.95fr);
+  gap: 28px 32px;
   align-items: start;
-}
-
-.editorial-board-col--center {
-  order: -1;
 }
 
 .editorial-board-col--left,
 .editorial-board-col--right {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.editorial-board-col--left {
-  padding: 8px 0;
+.editorial-board-col--center {
+  min-width: 0;
+  order: 0;
 }
 
 .editorial-headline-list,
@@ -37,57 +35,20 @@
 
 .editorial-list-item,
 .editorial-sidebar-item {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
 }
 
 .editorial-list-item:last-child,
 .editorial-sidebar-item:last-child {
-  border-bottom: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
 }
 
 .editorial-list-link,
 .editorial-sidebar-link {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 10px;
-  row-gap: 6px;
-  padding: 14px 16px;
+  display: block;
+  padding: 14px 0;
   color: inherit;
-  transition: background var(--transition);
-}
-
-.editorial-sidebar-link {
-  display: block;
-  padding: 12px 16px;
-}
-
-.editorial-list-link:hover,
-.editorial-sidebar-link:hover {
-  background: var(--bg-card-hover);
-}
-
-.editorial-list-link .editorial-badge {
-  grid-row: span 2;
-  align-self: start;
-}
-
-.editorial-list-headline {
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.editorial-sidebar-headline {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--text-primary);
-  margin-bottom: 4px;
+  transition: color var(--transition);
 }
 
 .editorial-list-link:hover .editorial-list-headline,
@@ -95,35 +56,35 @@
   color: var(--accent);
 }
 
-.editorial-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  background: #F3F4F6;
-  border: 1px solid var(--border);
+.editorial-list-headline {
+  display: block;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
-.editorial-badge--live {
-  color: #065F46;
-  background: rgba(16, 185, 129, 0.14);
-  border-color: rgba(16, 185, 129, 0.35);
+.editorial-sidebar-headline {
+  display: block;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.editorial-badge {
+  display: none;
 }
 
 .editorial-time {
-  grid-column: 2;
   font-family: 'Inter', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: #9a6b3f;
   white-space: nowrap;
 }
 
@@ -131,7 +92,7 @@
   display: block;
 }
 
-/* Center spotlight */
+/* Center spotlight: image on top, copy below */
 .editorial-spotlight-link {
   display: block;
   color: inherit;
@@ -139,10 +100,10 @@
 
 .editorial-spotlight-media {
   margin: 0;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--border-hover);
-  box-shadow: var(--shadow-md);
+  border: none;
+  box-shadow: none;
   background: #F3F4F6;
 }
 
@@ -153,25 +114,28 @@
   display: block;
 }
 
+.editorial-spotlight-credit {
+  margin: 6px 0 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: right;
+}
+
 .editorial-spotlight-body {
-  padding: 12px 2px 0;
+  padding: 14px 0 0;
 }
 
 .editorial-kicker {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
+  display: none;
 }
 
 .editorial-spotlight-title {
   font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.02em;
   margin-bottom: 12px;
   color: var(--text-primary);
@@ -183,65 +147,54 @@
 
 .editorial-spotlight-dek {
   font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.editorial-spotlight-body .listing-byline {
+  margin: 0;
+  font-size: 0.8rem;
 }
 
 .editorial-spotlight-body .editorial-time {
-  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: normal;
 }
 
-/* LATEST follows the WNBA lead. A side column here was taller than the lead and left an empty field above the footer. */
 .editorial-board-col--right {
-  padding: 16px 0 12px;
+  padding: 0;
 }
 
 .editorial-sidebar-label {
   font-family: 'Inter', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-primary);
-  padding: 0 16px 12px;
-  margin: 0;
+  padding: 0 0 10px;
+  margin: 0 0 4px;
   border-bottom: 2px solid var(--text-primary);
 }
 
 .editorial-view-more {
-  display: block;
-  margin: 12px 16px 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  display: inline-block;
+  margin: 14px 0 0;
+  padding-top: 0;
+  border-top: none;
   font-family: 'Inter', sans-serif;
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
   transition: color var(--transition);
 }
 
 .editorial-view-more:hover {
-  color: var(--text-primary);
-}
-
-@media (max-width: 1024px) {
-  .editorial-board-grid {
-    gap: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .editorial-board.featured.articles-feed {
-    padding-top: 56px;
-    padding-bottom: 24px;
-  }
-
-  .editorial-board-grid {
-    gap: 20px;
-  }
+  color: var(--accent);
 }
 
 .listing-deck {
@@ -281,11 +234,41 @@
 .editorial-list-link .listing-byline,
 .editorial-sidebar-link .listing-deck,
 .editorial-sidebar-link .listing-byline {
-  grid-column: 2;
+  display: none;
 }
 
-.editorial-list-link {
-  grid-template-rows: auto auto auto auto;
+@media (max-width: 1024px) {
+  .editorial-board-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .editorial-board-col--center {
+    order: -1;
+  }
+
+  .editorial-board-col--left {
+    order: 0;
+  }
+
+  .editorial-board-col--right {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .editorial-board.featured.articles-feed {
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+
+  .editorial-board-grid {
+    gap: 24px;
+  }
+
+  .editorial-spotlight-title {
+    font-size: 1.45rem;
+  }
 }
 
 .sport-rails {

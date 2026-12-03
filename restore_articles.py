@@ -511,43 +511,163 @@ def editorial_absolute_time_html(a: dict) -> str:
 
 
 def editorial_wnba_left_item_html(a: dict) -> str:
+    return editorial_plaintext_headline_html(a)
+
+
+def editorial_plaintext_headline_html(a: dict) -> str:
+    """Text-only left-rail headline (no image, badge, or dek)."""
     return f'''          <li class="editorial-list-item">
             <a href="{esc(a["href"])}" class="editorial-list-link">
-              <span class="editorial-badge">SPORTS | WNBA</span>
               <span class="editorial-list-headline">{esc(a["title"])}</span>
-              {listing_meta_html(a)}
             </a>
           </li>'''
 
 
+def editorial_latest_headline_html(a: dict, now: datetime | None = None) -> str:
+    """Text-only LATEST rail item: headline + relative time."""
+    return f'''          <li class="editorial-sidebar-item">
+            <a href="{esc(a["href"])}" class="editorial-sidebar-link">
+              <span class="editorial-sidebar-headline">{esc(a["title"])}</span>
+              {editorial_time_html(a, now)}
+            </a>
+          </li>'''
+
+
+def select_diversified(pool: list[dict], count: int) -> list[dict]:
+    """Newest-first picks that avoid same-sport runs when alternatives exist."""
+    selected: list[dict] = []
+    remaining = list(pool)
+    while remaining and len(selected) < count:
+        last_sport = selected[-1].get('sport') if selected else None
+        pick_i = 0
+        if last_sport:
+            for i, article in enumerate(remaining[:14]):
+                if article.get('sport') != last_sport:
+                    pick_i = i
+                    break
+        selected.append(remaining.pop(pick_i))
+    return selected
+
+
+def pick_mixed_side_lists(
+    pool: list[dict],
+    *,
+    left_n: int = 8,
+    right_n: int = 10,
+) -> tuple[list[dict], list[dict]]:
+    """Most recent articles with sport variety across both side rails."""
+    by_sport: dict[str, list[dict]] = {}
+    for article in pool:
+        by_sport.setdefault(article.get('sport') or 'news', []).append(article)
+
+    seeds: list[dict] = []
+    for sport in ('nba', 'wnba', 'nfl', 'ufc', 'boxing', 'soccer', 'mlb'):
+        items = by_sport.get(sport) or []
+        if items:
+            seeds.append(items[0])
+    seed_rels = {article['rel'] for article in seeds}
+    remaining = [article for article in pool if article['rel'] not in seed_rels]
+    need = max(0, left_n + right_n - len(seeds))
+    chosen = seeds + select_diversified(remaining, need)
+    chosen.sort(key=lambda article: article.get('date_iso') or '', reverse=True)
+
+    left: list[dict] = []
+    right: list[dict] = []
+    max_per_sport = 2
+    used: set[str] = set()
+
+    def sport_count(side: list[dict], sport: str | None) -> int:
+        return sum(1 for item in side if item.get('sport') == sport)
+
+    def place(article: dict, *, respect_cap: bool) -> bool:
+        sport = article.get('sport')
+        left_full = len(left) >= left_n
+        right_full = len(right) >= right_n
+        left_ok = (not left_full) and (
+            (not respect_cap) or sport_count(left, sport) < max_per_sport
+        )
+        right_ok = (not right_full) and (
+            (not respect_cap) or sport_count(right, sport) < max_per_sport
+        )
+        if left_ok and right_ok:
+            if sport_count(left, sport) < sport_count(right, sport) or (
+                sport_count(left, sport) == sport_count(right, sport) and len(left) <= len(right)
+            ):
+                left.append(article)
+            else:
+                right.append(article)
+            return True
+        if left_ok:
+            left.append(article)
+            return True
+        if right_ok:
+            right.append(article)
+            return True
+        return False
+
+    for article in chosen:
+        if place(article, respect_cap=True):
+            used.add(article['rel'])
+
+    if len(left) < left_n or len(right) < right_n:
+        # Soft fill: still prefer underrepresented sports (cap 3) before unrestricted.
+        max_per_sport = 3
+        for article in pool:
+            if article['rel'] in used:
+                continue
+            if place(article, respect_cap=True):
+                used.add(article['rel'])
+            if len(left) >= left_n and len(right) >= right_n:
+                break
+    if len(left) < left_n or len(right) < right_n:
+        for article in pool:
+            if article['rel'] in used:
+                continue
+            if place(article, respect_cap=False):
+                used.add(article['rel'])
+            if len(left) >= left_n and len(right) >= right_n:
+                break
+
+    left.sort(key=lambda article: article.get('date_iso') or '', reverse=True)
+    right.sort(key=lambda article: article.get('date_iso') or '', reverse=True)
+    return left[:left_n], right[:right_n]
+
+
 def editorial_wnba_spotlight_html(a: dict) -> str:
-    return editorial_home_spotlight_html(a, kicker='SPORTS | WNBA')
+    return editorial_home_spotlight_html(a)
 
 
 def editorial_home_spotlight_html(a: dict, kicker: str | None = None) -> str:
+    """Center top story: image on top, then headline, dek, author, date, read time."""
+    del kicker  # Seattle Times-style center story does not use a kicker chip.
     img = resize_wix(a['hero_src'], 1200, 675)
     dek = a.get('lead_paragraph') or a.get('excerpt') or ''
     author = esc(a.get('author') or 'Matthew Robi')
     read_time = esc(a.get('read_time') or '')
-    if not kicker:
-        league = (a.get('league') or a.get('sport') or 'NBA').upper()
-        kicker = f'SPORTS | {league}'
-    meta = (
-        f'<p class="listing-byline"><span class="listing-author">{author}</span>'
-        + (f'<span class="listing-sep" aria-hidden="true">·</span><span class="listing-read">{read_time}</span>' if read_time else '')
-        + '</p>'
+    credit = (a.get('photo_credit') or '').strip()
+    credit_html = (
+        f'\n            <figcaption class="editorial-spotlight-credit">{esc(credit)}</figcaption>'
+        if credit
+        else ''
     )
+    meta_bits = [f'<span class="listing-author">{author}</span>']
+    date_html = editorial_absolute_time_html(a)
+    if date_html:
+        meta_bits.append('<span class="listing-sep" aria-hidden="true">·</span>')
+        meta_bits.append(date_html)
+    if read_time:
+        meta_bits.append('<span class="listing-sep" aria-hidden="true">·</span>')
+        meta_bits.append(f'<span class="listing-read">{read_time}</span>')
+    meta = f'<p class="listing-byline">{"".join(meta_bits)}</p>'
     return f'''        <article class="editorial-spotlight">
           <a href="{esc(a["href"])}" class="editorial-spotlight-link">
             <figure class="editorial-spotlight-media">
-              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1200" height="675" loading="lazy" decoding="async" />
+              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1200" height="675" loading="lazy" decoding="async" />{credit_html}
             </figure>
             <div class="editorial-spotlight-body">
-              <p class="editorial-kicker">{esc(kicker)}</p>
               <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
               <p class="editorial-spotlight-dek">{esc(dek)}</p>
               {meta}
-              {editorial_absolute_time_html(a)}
             </div>
           </a>
         </article>'''
@@ -621,46 +741,28 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
   </section>'''
 
     now = datetime.now(PT)
-    wnba = [all_articles[rel] for rel in HOME_WNBA_ORDER if rel in all_articles]
+    section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
     spotlight_rel = HOME_SPOTLIGHT if HOME_SPOTLIGHT in all_articles else ''
-    # LATEST sidebar: pinned membership from HOME_LATEST_ORDER, always sorted by
-    # publish date descending across sports (never league-grouped).
-    right_items = [all_articles[rel] for rel in HOME_LATEST_ORDER if rel in all_articles]
-    if not right_items:
-        sidebar_lead = ordered[0]
-        right_items = [a for a in ordered if a['rel'] != sidebar_lead['rel']][:36]
-    right_items.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
+    lead = all_articles[spotlight_rel] if spotlight_rel else ordered[0]
+    exclude = {lead['rel']}
 
-    if spotlight_rel:
-        lead = all_articles[spotlight_rel]
-        left_items = wnba
-        left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
-        spotlight = editorial_home_spotlight_html(lead)
-        section_heading = 'Top Story'
-    elif wnba:
-        lead = wnba[0]
-        left_items = wnba[1:]
-        left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
-        spotlight = editorial_wnba_spotlight_html(lead)
-        section_heading = 'WNBA'
-    else:
-        lead = ordered[0]
-        left_items = ordered[1:7]
-        left_rows = '\n'.join(editorial_left_item_html(a, now) for a in left_items)
-        spotlight = editorial_spotlight_html(lead, now)
-        section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
-    right_rows = '\n'.join(editorial_sidebar_item_html(a, now) for a in right_items)
+    # Mixed-sport pools: newest across all sports, no center duplicate, no left/right overlap.
+    pool = [
+        a
+        for a in sorted(all_articles.values(), key=lambda x: x.get('date_iso') or '', reverse=True)
+        if a['rel'] not in exclude
+    ]
+    left_items, right_items = pick_mixed_side_lists(pool, left_n=8, right_n=10)
 
-    view_more = (
-        '\n        <a href="wnba.html" class="editorial-view-more">VIEW MORE &gt;</a>'
-        if wnba
-        else ''
-    )
+    left_rows = '\n'.join(editorial_plaintext_headline_html(a) for a in left_items)
+    right_rows = '\n'.join(editorial_latest_headline_html(a, now) for a in right_items)
+    spotlight = editorial_home_spotlight_html(lead)
+
     left_col = (
         f'''      <div class="editorial-board-col editorial-board-col--left">
         <ul class="editorial-headline-list">
 {left_rows}
-        </ul>{view_more}
+        </ul>
       </div>'''
         if left_items
         else ''
@@ -671,7 +773,7 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
         <ul class="editorial-sidebar-list">
 {right_rows}
         </ul>
-        <a href="nba.html" class="editorial-view-more">VIEW MORE &gt;</a>
+        <a href="index.html#latest-articles" class="editorial-view-more">VIEW MORE &gt;</a>
       </aside>'''
         if right_items
         else ''
