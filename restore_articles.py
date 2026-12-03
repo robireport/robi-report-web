@@ -27,6 +27,7 @@ HUBS = {
     'soccer.html': 'soccer',
     'mlb.html': 'mlb',
 }
+HUBS_BY_SPORT = {sport: hub for hub, sport in HUBS.items()}
 
 # Prefer lead story per hub (relative path under articles/)
 LEAD_ORDER = {
@@ -46,8 +47,8 @@ HOME_WNBA_ORDER = [
     'articles/wnba/awa-fam-storm-debut.html',
 ]
 
-# Homepage LATEST sidebar, newest first. These are the article file stems.
-# Do not shorten them (for example, giannis or zion).
+# Homepage LATEST sidebar seed list. Final render sorts these by publish date
+# descending across all sports. Do not shorten slugs (for example, giannis or zion).
 HOME_LATEST_ORDER = [
     'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026.html',
@@ -86,6 +87,26 @@ HOME_LATEST_ORDER = [
     'articles/nba/blazers-nuggets-denver-118-110.html',
     'articles/mlb/brewers-rays-world-series-game-5-2026.html',
 ]
+
+HOME_SPORT_RAIL_ORDER = (
+    'nba',
+    'wnba',
+    'nfl',
+    'ufc',
+    'boxing',
+    'mlb',
+    'soccer',
+)
+HOME_SPORT_RAIL_LABELS = {
+    'nba': 'NBA',
+    'wnba': 'WNBA',
+    'nfl': 'NFL',
+    'ufc': 'UFC',
+    'boxing': 'Boxing',
+    'mlb': 'MLB',
+    'soccer': 'Soccer',
+}
+HOME_SPORT_RAIL_LIMIT = 3
 
 INDEX_FEATURED_ORDER = [
     'articles/nba/hornets-wizards-coby-white-115-103.html',
@@ -264,11 +285,29 @@ def editorial_left_item_html(a: dict, now: datetime | None = None) -> str:
           </li>'''
 
 
+def listing_meta_html(a: dict, now: datetime | None = None) -> str:
+    """Deck + byline + Pacific date + read time for listing cards."""
+    bits = [
+        f'<p class="listing-deck">{esc(a.get("excerpt") or "")}</p>' if a.get('excerpt') else '',
+        '<p class="listing-byline">',
+        f'<span class="listing-author">{esc(a.get("author") or "Matthew Robi")}</span>',
+    ]
+    time_html = editorial_absolute_time_html(a) or editorial_time_html(a, now)
+    if time_html:
+        bits.append('<span class="listing-sep" aria-hidden="true">·</span>')
+        bits.append(time_html)
+    if a.get('read_time'):
+        bits.append('<span class="listing-sep" aria-hidden="true">·</span>')
+        bits.append(f'<span class="listing-read">{esc(a["read_time"])}</span>')
+    bits.append('</p>')
+    return '\n              '.join(part for part in bits if part)
+
+
 def editorial_sidebar_item_html(a: dict, now: datetime | None = None) -> str:
     return f'''          <li class="editorial-sidebar-item">
             <a href="{esc(a["href"])}" class="editorial-sidebar-link">
               <span class="editorial-sidebar-headline">{esc(a["title"])}</span>
-              {editorial_time_html(a, now)}
+              {listing_meta_html(a, now)}
             </a>
           </li>'''
 
@@ -328,16 +367,23 @@ def hub_feed_row_html(a: dict) -> str:
     excerpt = a.get('excerpt') or ''
     if len(excerpt) > 500:
         excerpt = excerpt[:497].rsplit(' ', 1)[0] + '...'
+    author = esc(a.get('author') or 'Matthew Robi')
+    read_time = esc(a.get('read_time') or '')
+    read_html = (
+        f'\n              <p class="hub-feed-byline"><span>{author}</span>'
+        + (f'<span class="dot" aria-hidden="true"></span><span>{read_time}</span>' if read_time else '')
+        + '</p>'
+    )
     return f'''        <article class="hub-feed-item">
           <a href="{esc(a["href"])}" class="hub-feed-link">
             <div class="hub-feed-thumb">
-              <img src="{esc(img)}" alt="{esc(a["alt"])}" loading="lazy" />
+              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="440" height="280" loading="lazy" decoding="async" />
             </div>
             <div class="hub-feed-body">
               <p class="hub-feed-category">{esc(hub_feed_category(a))}</p>
               {hub_feed_time_html(a)}
               <h3 class="hub-feed-title">{esc(a["title"])}</h3>
-              <p class="hub-feed-excerpt">{esc(excerpt)}</p>
+              <p class="hub-feed-excerpt">{esc(excerpt)}</p>{read_html}
             </div>
           </a>
         </article>'''
@@ -463,7 +509,7 @@ def editorial_wnba_left_item_html(a: dict) -> str:
             <a href="{esc(a["href"])}" class="editorial-list-link">
               <span class="editorial-badge">SPORTS | WNBA</span>
               <span class="editorial-list-headline">{esc(a["title"])}</span>
-              {editorial_absolute_time_html(a)}
+              {listing_meta_html(a)}
             </a>
           </li>'''
 
@@ -471,22 +517,72 @@ def editorial_wnba_left_item_html(a: dict) -> str:
 def editorial_wnba_spotlight_html(a: dict) -> str:
     img = resize_wix(a['hero_src'], 1200, 675)
     dek = a.get('lead_paragraph') or a.get('excerpt') or ''
+    author = esc(a.get('author') or 'Matthew Robi')
+    read_time = esc(a.get('read_time') or '')
+    meta = (
+        f'<p class="listing-byline"><span class="listing-author">{author}</span>'
+        + (f'<span class="listing-sep" aria-hidden="true">·</span><span class="listing-read">{read_time}</span>' if read_time else '')
+        + '</p>'
+    )
     return f'''        <article class="editorial-spotlight">
           <a href="{esc(a["href"])}" class="editorial-spotlight-link">
             <figure class="editorial-spotlight-media">
-              <img src="{esc(img)}" alt="{esc(a["alt"])}" loading="lazy" />
+              <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1200" height="675" loading="lazy" decoding="async" />
             </figure>
             <div class="editorial-spotlight-body">
               <p class="editorial-kicker">SPORTS | WNBA</p>
               <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
               <p class="editorial-spotlight-dek">{esc(dek)}</p>
+              {meta}
               {editorial_absolute_time_html(a)}
             </div>
           </a>
         </article>'''
 
 
-def index_featured_html(all_articles: dict[str, dict]) -> str:
+def sport_rail_card_html(a: dict) -> str:
+    img = resize_wix(a['hero_src'], 640, 360)
+    return f'''          <article class="sport-rail-card">
+            <a href="{esc(a["href"])}" class="sport-rail-link">
+              <div class="sport-rail-thumb">
+                <img src="{esc(img)}" alt="{esc(a["alt"])}" width="640" height="360" loading="lazy" decoding="async" />
+              </div>
+              <div class="sport-rail-body">
+                <h3 class="sport-rail-title">{esc(a["title"])}</h3>
+                {listing_meta_html(a)}
+              </div>
+            </a>
+          </article>'''
+
+
+def sport_rails_html(by_sport: dict[str, list[dict]]) -> str:
+    sections = []
+    for sport in HOME_SPORT_RAIL_ORDER:
+        items = list(by_sport.get(sport) or [])
+        items.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
+        items = items[:HOME_SPORT_RAIL_LIMIT]
+        if not items:
+            continue
+        label = HOME_SPORT_RAIL_LABELS.get(sport, sport.upper())
+        hub = HUBS_BY_SPORT.get(sport, f'{sport}.html')
+        cards = '\n'.join(sport_rail_card_html(a) for a in items)
+        sections.append(
+            f'''    <section class="sport-rail" aria-labelledby="sport-rail-{sport}">
+      <div class="sport-rail-header">
+        <h2 id="sport-rail-{sport}">{esc(label)}</h2>
+        <a href="{esc(hub)}" class="sport-rail-more">View all {esc(label)} &gt;</a>
+      </div>
+      <div class="sport-rail-grid">
+{cards}
+      </div>
+    </section>'''
+        )
+    if not sections:
+        return ''
+    return '\n\n  <section class="sport-rails" aria-label="Latest by sport">\n' + '\n\n'.join(sections) + '\n  </section>'
+
+
+def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[dict]] | None = None) -> str:
     ordered = []
     seen = set()
     for rel in INDEX_FEATURED_ORDER:
@@ -515,16 +611,13 @@ def index_featured_html(all_articles: dict[str, dict]) -> str:
     wnba = [all_articles[rel] for rel in HOME_WNBA_ORDER if rel in all_articles]
     lead = wnba[0] if wnba else ordered[0]
     left_items = wnba[1:] if wnba else ordered[1:7]
-    # Sidebar is the pinned NBA list. It is not the WNBA column, and a newer
-    # NBA story does not replace one of these links.
+    # LATEST sidebar: pinned membership from HOME_LATEST_ORDER, always sorted by
+    # publish date descending across sports (never league-grouped).
     right_items = [all_articles[rel] for rel in HOME_LATEST_ORDER if rel in all_articles]
     if not right_items:
         sidebar_lead = ordered[0]
-        right_items = sorted(
-            [a for a in ordered if a['rel'] != sidebar_lead['rel']],
-            key=lambda x: x.get('date_iso') or '',
-            reverse=True,
-        )[:8]
+        right_items = [a for a in ordered if a['rel'] != sidebar_lead['rel']][:36]
+    right_items.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
 
     if wnba:
         left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
@@ -562,7 +655,7 @@ def index_featured_html(all_articles: dict[str, dict]) -> str:
         else ''
     )
 
-    return f'''  <section class="featured articles-feed editorial-board" id="latest-articles">
+    board = f'''  <section class="featured articles-feed editorial-board" id="latest-articles">
     <div class="articles-feed-header">
       <h2>{section_heading}</h2>
     </div>
@@ -574,6 +667,8 @@ def index_featured_html(all_articles: dict[str, dict]) -> str:
 {right_col}
     </div>
   </section>'''
+    rails = sport_rails_html(by_sport or {})
+    return board + (('\n\n' + rails) if rails else '')
 
 
 def sog_articles_html(all_articles: dict[str, dict]) -> str:
@@ -611,12 +706,13 @@ def patch_hub(path: Path, sport: str, articles: list[dict]) -> None:
     path.write_text(text, encoding='utf-8')
 
 
-def patch_index(all_articles: dict[str, dict]) -> None:
+def patch_index(all_articles: dict[str, dict], by_sport: dict[str, list[dict]] | None = None) -> None:
     path = ROOT / 'index.html'
     text = path.read_text(encoding='utf-8')
-    replacement = index_featured_html(all_articles)
+    replacement = index_featured_html(all_articles, by_sport=by_sport)
+    # Replace the WNBA/editorial board and any previously injected sport rails.
     text = re.sub(
-        r'  <!-- Featured Content -->\s*<section class="featured articles-feed(?: editorial-board)?" id="(?:featured|latest-articles)">.*?</section>',
+        r'  <!-- Featured Content -->\s*<section class="featured articles-feed(?: editorial-board)?" id="(?:featured|latest-articles)">.*?</section>(?:\s*<section class="sport-rails"[\s\S]*?</section>)?',
         '  <!-- Featured Content -->\n' + replacement,
         text,
         count=1,
@@ -665,7 +761,7 @@ def main() -> None:
             patch_hub(hub_path, sport, by_sport.get(sport, []))
             print(f'Restored {hub_file} ({len(by_sport.get(sport, []))} articles)')
 
-    patch_index(all_articles)
+    patch_index(all_articles, by_sport=by_sport)
     print(f'Restored index.html ({len(all_articles)} articles available)')
 
     patch_sog(all_articles)
