@@ -31,7 +31,7 @@ HUBS_BY_SPORT = {sport: hub for hub, sport in HUBS.items()}
 
 # Prefer lead story per hub (relative path under articles/)
 LEAD_ORDER = {
-    'nba': 'articles/nba/luka-doncic-mvp-case-2026-27.html',
+    'nba': 'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'wnba': 'articles/wnba/awa-fam-breakout-mercury.html',
     'nfl': 'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'ufc': 'articles/ufc/adesanya-magomedov-riyadh-dec-5.html',
@@ -39,6 +39,9 @@ LEAD_ORDER = {
     'soccer': 'articles/soccer/barcelona-la-liga-lead-mourinho-real-madrid.html',
     'mlb': 'articles/mlb/mlb-lockout-salary-cap-dec-1-2026.html',
 }
+
+# Homepage center spotlight (first featured article).
+HOME_SPOTLIGHT = 'articles/nba/seattle-sonics-return-closer-than-ever.html'
 
 # Homepage main column. The right-hand LATEST sidebar is HOME_LATEST_ORDER.
 HOME_WNBA_ORDER = [
@@ -50,6 +53,7 @@ HOME_WNBA_ORDER = [
 # Homepage LATEST sidebar seed list. Final render sorts these by publish date
 # descending across all sports. Do not shorten slugs (for example, giannis or zion).
 HOME_LATEST_ORDER = [
+    'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'articles/nfl/chiefs-rams-week-13-preview-dec-3-2026.html',
     'articles/nfl/nfl-week-12-roundup-playoff-picture-dec-1-2026.html',
     'articles/nfl/seahawks-49ers-20-17-week-12-2026.html',
@@ -109,6 +113,7 @@ HOME_SPORT_RAIL_LABELS = {
 HOME_SPORT_RAIL_LIMIT = 3
 
 INDEX_FEATURED_ORDER = [
+    'articles/nba/seattle-sonics-return-closer-than-ever.html',
     'articles/nba/hornets-wizards-coby-white-115-103.html',
     'articles/nba/pistons-nuggets-john-collins-112-99.html',
     'articles/nba/thunder-nets-sga-109-101.html',
@@ -142,6 +147,7 @@ def parse_article(path: Path) -> dict:
         re.S,
     )
     body_m = re.search(r'<div class="article-body">\s*<p>(.*?)</p>', text, re.S)
+    deck_m = re.search(r'<p class="article-deck">(.*?)</p>', text, re.S)
     cap_m = re.search(
         r'<figcaption class="article-hero-caption">(.*?)</figcaption>',
         text,
@@ -170,7 +176,7 @@ def parse_article(path: Path) -> dict:
     photo_credit = (
         html.unescape(re.sub(r'\s+', ' ', cap_m.group(1))).strip() if cap_m else ''
     )
-    excerpt_raw = body_m.group(1) if body_m else ''
+    excerpt_raw = deck_m.group(1) if deck_m else (body_m.group(1) if body_m else '')
     lead_paragraph = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(excerpt_raw))).strip()
     excerpt = lead_paragraph
     if len(excerpt) > 500:
@@ -515,10 +521,17 @@ def editorial_wnba_left_item_html(a: dict) -> str:
 
 
 def editorial_wnba_spotlight_html(a: dict) -> str:
+    return editorial_home_spotlight_html(a, kicker='SPORTS | WNBA')
+
+
+def editorial_home_spotlight_html(a: dict, kicker: str | None = None) -> str:
     img = resize_wix(a['hero_src'], 1200, 675)
     dek = a.get('lead_paragraph') or a.get('excerpt') or ''
     author = esc(a.get('author') or 'Matthew Robi')
     read_time = esc(a.get('read_time') or '')
+    if not kicker:
+        league = (a.get('league') or a.get('sport') or 'NBA').upper()
+        kicker = f'SPORTS | {league}'
     meta = (
         f'<p class="listing-byline"><span class="listing-author">{author}</span>'
         + (f'<span class="listing-sep" aria-hidden="true">·</span><span class="listing-read">{read_time}</span>' if read_time else '')
@@ -530,7 +543,7 @@ def editorial_wnba_spotlight_html(a: dict) -> str:
               <img src="{esc(img)}" alt="{esc(a["alt"])}" width="1200" height="675" loading="lazy" decoding="async" />
             </figure>
             <div class="editorial-spotlight-body">
-              <p class="editorial-kicker">SPORTS | WNBA</p>
+              <p class="editorial-kicker">{esc(kicker)}</p>
               <h3 class="editorial-spotlight-title">{esc(a["title"])}</h3>
               <p class="editorial-spotlight-dek">{esc(dek)}</p>
               {meta}
@@ -609,8 +622,7 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
 
     now = datetime.now(PT)
     wnba = [all_articles[rel] for rel in HOME_WNBA_ORDER if rel in all_articles]
-    lead = wnba[0] if wnba else ordered[0]
-    left_items = wnba[1:] if wnba else ordered[1:7]
+    spotlight_rel = HOME_SPOTLIGHT if HOME_SPOTLIGHT in all_articles else ''
     # LATEST sidebar: pinned membership from HOME_LATEST_ORDER, always sorted by
     # publish date descending across sports (never league-grouped).
     right_items = [all_articles[rel] for rel in HOME_LATEST_ORDER if rel in all_articles]
@@ -619,11 +631,21 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
         right_items = [a for a in ordered if a['rel'] != sidebar_lead['rel']][:36]
     right_items.sort(key=lambda x: x.get('date_iso') or '', reverse=True)
 
-    if wnba:
+    if spotlight_rel:
+        lead = all_articles[spotlight_rel]
+        left_items = wnba
+        left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
+        spotlight = editorial_home_spotlight_html(lead)
+        section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
+    elif wnba:
+        lead = wnba[0]
+        left_items = wnba[1:]
         left_rows = '\n'.join(editorial_wnba_left_item_html(a) for a in left_items)
         spotlight = editorial_wnba_spotlight_html(lead)
         section_heading = 'WNBA'
     else:
+        lead = ordered[0]
+        left_items = ordered[1:7]
         left_rows = '\n'.join(editorial_left_item_html(a, now) for a in left_items)
         spotlight = editorial_spotlight_html(lead, now)
         section_heading = 'LATEST ANALYSIS &amp; ARTICLES'
