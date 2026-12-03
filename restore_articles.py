@@ -801,7 +801,6 @@ def index_featured_html(all_articles: dict[str, dict], by_sport: dict[str, list[
         <ul class="editorial-sidebar-list">
 {right_rows}
         </ul>
-        <a href="index.html#latest-articles" class="editorial-view-more">VIEW MORE &gt;</a>
       </aside>'''
         if right_items
         else ''
