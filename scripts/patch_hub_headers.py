@@ -14,7 +14,7 @@ HUBS = [
     'mlb.html',
 ]
 
-CSS_LINK = '  <link rel="stylesheet" href="assets/hub-feed.css?v=20261203-articles-main" />\n'
+CSS_LINK = '  <link rel="stylesheet" href="assets/hub-feed.css?v=20261203-articles-main-all" />\n'
 BREADCRUMB_RE = re.compile(
     r'\s*<nav class="hub-breadcrumb" aria-label="Breadcrumb">.*?</nav>\s*',
     re.S,
