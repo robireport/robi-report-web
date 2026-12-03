@@ -7,8 +7,9 @@
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(200px, 0.95fr) minmax(0, 1.9fr) minmax(200px, 0.95fr);
-  gap: 28px 32px;
+  grid-template-columns: minmax(0, 22fr) minmax(0, 52fr) minmax(0, 22fr);
+  column-gap: 24px;
+  row-gap: 28px;
   align-items: start;
 }
 
@@ -59,7 +60,7 @@
 .editorial-list-headline {
   display: block;
   font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 1rem;
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -69,7 +70,7 @@
 .editorial-sidebar-headline {
   display: block;
   font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 0.95rem;
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.35;
   color: var(--text-primary);
@@ -109,8 +110,9 @@
 
 .editorial-spotlight-media img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center center;
   display: block;
 }
 
@@ -133,7 +135,7 @@
 
 .editorial-spotlight-title {
   font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-size: 36px;
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
@@ -147,8 +149,8 @@
 
 .editorial-spotlight-dek {
   font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.5;
   color: var(--text-secondary);
   margin-bottom: 14px;
 }
@@ -267,7 +269,11 @@
   }
 
   .editorial-spotlight-title {
-    font-size: 1.45rem;
+    font-size: 28px;
+  }
+
+  .editorial-spotlight-dek {
+    font-size: 18px;
   }
 }
 
