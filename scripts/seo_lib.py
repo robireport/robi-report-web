@@ -915,9 +915,13 @@ def extract_article_metadata(page_html: str) -> dict[str, Any] | None:
     image_alt = _clean_text(hero_match.group(2)) if hero_match else headline
 
     description = ''
-    body_match = ARTICLE_BODY_FIRST_P_RE.search(page_html)
-    if body_match:
-        description = _truncate(_clean_text(re.sub(r'<[^>]+>', '', body_match.group(1))))
+    deck_match = re.search(r'<p class="article-deck">(.*?)</p>', page_html, re.S)
+    if deck_match:
+        description = _truncate(_clean_text(re.sub(r'<[^>]+>', '', deck_match.group(1))))
+    if not description:
+        body_match = ARTICLE_BODY_FIRST_P_RE.search(page_html)
+        if body_match:
+            description = _truncate(_clean_text(re.sub(r'<[^>]+>', '', body_match.group(1))))
 
     return {
         'headline': headline,
