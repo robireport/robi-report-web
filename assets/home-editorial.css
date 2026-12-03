@@ -77,6 +77,19 @@
   margin-bottom: 12px;
 }
 
+.editorial-board-grid > .hero--in-board .hero-actions {
+  justify-content: center;
+  width: 100%;
+}
+
+.editorial-board-grid > .hero--in-board .hero-actions .btn-xl {
+  padding: 18px 40px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  min-width: min(100%, 280px);
+  text-align: center;
+}
+
 .editorial-headline-list,
 .editorial-sidebar-list {
   list-style: none;
