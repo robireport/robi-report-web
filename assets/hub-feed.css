@@ -91,6 +91,11 @@
   display: block;
 }
 
+/* The licensed Booker frame has the ball at the right edge. A center 4:3 crop clips it. */
+.hub-feed-thumb img[src*="devin-booker-suns.jpg"] {
+  object-position: right center;
+}
+
 .hub-feed-body {
   flex: 1;
   min-width: 0;
