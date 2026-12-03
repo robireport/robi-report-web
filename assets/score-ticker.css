@@ -118,9 +118,9 @@ body.has-live-ticker section.hero:not(.hero--below-latest) {
   padding-top: calc(var(--nav-height, 72px) + 48px);
 }
 
-/* Homepage: LATEST board is first content after the SOG promo moved below it. */
+/* Homepage: LATEST board is first content; clear fixed nav with a tighter gap. */
 body.has-live-ticker #latest-articles.editorial-board {
-  padding-top: calc(var(--nav-height, 72px) + 48px);
+  padding-top: calc(var(--nav-height, 72px) + 16px);
 }
 
 body.has-live-ticker .about-hero,
