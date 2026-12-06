@@ -43,48 +43,50 @@
 .editorial-board-grid > .hero--in-board {
   grid-column: 1 / span 2;
   grid-row: 2;
-  align-self: start;
+  align-self: stretch;
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 24px;
+  padding: 36px 28px;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
 }
 
 .editorial-board-grid > .hero--in-board .hero-inner {
   max-width: none;
   width: 100%;
   margin: 0;
-}
-
-.editorial-board-grid > .hero--in-board .hero-grid {
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-  gap: 24px;
+  display: flex;
   align-items: center;
+  min-height: 0;
 }
 
-.editorial-board-grid > .hero--in-board .hero-video {
-  min-width: 0;
+.editorial-board-grid > .hero--in-board.hero--cta-only .hero-content {
+  max-width: none;
   width: 100%;
 }
 
 .editorial-board-grid > .hero--in-board h1 {
-  font-size: 38px;
-  margin-bottom: 12px;
+  font-size: clamp(2.25rem, 3.4vw, 2.9rem);
+  margin-bottom: 14px;
+  line-height: 1.08;
+  max-width: 18ch;
 }
 
 .editorial-board-grid > .hero--in-board .hero-desc {
-  font-size: 16px;
-  line-height: 1.55;
-  margin-bottom: 18px;
+  font-size: 1.12rem;
+  line-height: 1.62;
+  margin-bottom: 22px;
+  max-width: 46rem;
 }
 
 .editorial-board-grid > .hero--in-board .hero-badge {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .editorial-board-grid > .hero--in-board .hero-actions {
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
 }
 
@@ -320,10 +322,27 @@
     grid-row: auto;
     order: 2;
     padding: 28px 20px;
+    align-self: start;
+  }
+
+  .editorial-board-grid > .hero--in-board.hero--cta-only .hero-content {
+    max-width: none;
   }
 
   .editorial-board-grid > .hero--in-board h1 {
-    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    font-size: clamp(1.85rem, 6.5vw, 2.35rem);
+  }
+
+  .editorial-board-grid > .hero--in-board .hero-desc {
+    font-size: 1.02rem;
+  }
+
+  .editorial-board-grid > .hero--in-board .hero-actions {
+    justify-content: stretch;
+  }
+
+  .editorial-board-grid > .hero--in-board .hero-actions .btn-xl {
+    width: 100%;
   }
 }
 
