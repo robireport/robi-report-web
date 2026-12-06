@@ -771,7 +771,7 @@
   </style>
   <link rel="stylesheet" href="assets/score-ticker.css" />
   <link rel="stylesheet" href="assets/nav-mobile.css?v=20261201-hoop" />
-  <link rel="stylesheet" href="assets/sog.css?v=20261205-no-playlist-btn" />
+  <link rel="stylesheet" href="assets/sog.css?v=20261206-player-arrows" />
   <link rel="stylesheet" href="assets/cosigned.css?v=20261205-content" />
 </head>
 <body class="has-live-ticker sog-page">
@@ -849,6 +849,14 @@
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
             ></iframe>
+          </div>
+          <div class="sog-player-nav">
+            <button type="button" class="sog-player-nav-btn sog-player-nav-btn--prev" id="sog-player-prev" aria-label="Previous episode" aria-controls="series-player">&#8249;</button>
+            <div class="sog-player-nav-label" id="sog-player-nav-label" aria-live="polite">
+              <span class="sog-player-nav-position" id="sog-player-nav-position">Episode 1 of 6</span>
+              <span class="sog-player-nav-title" id="sog-player-nav-title">Giannis Antetokounmpo: The Power of Staying Human</span>
+            </div>
+            <button type="button" class="sog-player-nav-btn sog-player-nav-btn--next" id="sog-player-next" aria-label="Next episode" aria-controls="series-player">&#8250;</button>
           </div>
         </div>
       </div>
@@ -1145,7 +1153,13 @@
       const PLAYLIST_ID = 'PLRoPrqQec5-jCNn1PsxtLHpEeDLYbnwNB';
       const player = document.getElementById('series-player');
       const episodes = Array.from(document.querySelectorAll('.series-ep'));
+      const prevBtn = document.getElementById('sog-player-prev');
+      const nextBtn = document.getElementById('sog-player-next');
+      const navPosition = document.getElementById('sog-player-nav-position');
+      const navTitle = document.getElementById('sog-player-nav-title');
       if (!player || !episodes.length) return;
+
+      let currentIndex = 0;
 
       function findEpisodeButton(videoId) {
         return episodes.find((ep) => ep.dataset.video === videoId) || null;
@@ -1157,10 +1171,26 @@
         return src;
       }
 
+      function updateNavLabel() {
+        const btn = episodes[currentIndex];
+        if (!btn) return;
+        const title = btn.dataset.title || '';
+        if (navPosition) {
+          navPosition.textContent = 'Episode ' + (currentIndex + 1) + ' of ' + episodes.length;
+        }
+        if (navTitle) {
+          navTitle.textContent = title;
+        }
+      }
+
       function loadEpisode(videoId, options) {
         const opts = options || {};
         const btn = findEpisodeButton(videoId);
         if (!btn || !videoId) return;
+
+        const index = episodes.indexOf(btn);
+        if (index === -1) return;
+        currentIndex = index;
 
         const title = btn.dataset.title || '';
         player.src = buildEmbedSrc(videoId, !!opts.autoplay);
@@ -1168,6 +1198,7 @@
 
         episodes.forEach((ep) => ep.classList.remove('active'));
         btn.classList.add('active');
+        updateNavLabel();
 
         if (opts.scroll) {
           const target = document.getElementById(opts.scroll === true ? 'philosophy-series' : opts.scroll);
@@ -1177,11 +1208,27 @@
         }
       }
 
+      function stepEpisode(delta) {
+        const nextIndex = (currentIndex + delta + episodes.length) % episodes.length;
+        loadEpisode(episodes[nextIndex].dataset.video, { autoplay: true });
+      }
+
       episodes.forEach((btn) => {
         btn.addEventListener('click', () => {
           loadEpisode(btn.dataset.video, { autoplay: true });
         });
       });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          stepEpisode(-1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          stepEpisode(1);
+        });
+      }
 
       document.querySelectorAll('[data-sog-load]').forEach((el) => {
         el.addEventListener('click', () => {
@@ -1191,6 +1238,8 @@
           loadEpisode(id, { scroll: scrollTo || false, autoplay: autoplay });
         });
       });
+
+      updateNavLabel();
 
       const params = new URLSearchParams(window.location.search);
       const hash = window.location.hash || '';
