@@ -10,6 +10,7 @@ from pathlib import Path
 
 from copy_sanitize import sanitize_article_content_html
 from seo_lib import (
+    DEFAULT_OG_IMAGE,
     apply_seo,
     ensure_article_byline,
     ensure_article_deck,
@@ -234,6 +235,16 @@ def ensure_article_related_assets(content: str, asset_prefix: str) -> str:
     return content.replace(marker, marker + '\n' + insert, 1)
 
 
+def _is_brand_placeholder_image(image_url: str) -> bool:
+    """True for the sitewide OG/brand mark — not an article hero photo."""
+    if not image_url:
+        return True
+    normalized = image_url.strip()
+    if normalized == DEFAULT_OG_IMAGE:
+        return True
+    return 'assets/images/og-cover' in normalized or normalized.endswith('/emerald-r-logo.png')
+
+
 def build_related_card_html(peer: Path) -> str:
     peer_html = peer.read_text(encoding='utf-8')
     metadata = extract_article_metadata(peer_html) or {}
@@ -244,14 +255,19 @@ def build_related_card_html(peer: Path) -> str:
     image_url = metadata.get('image_url') or ''
     image_alt = metadata.get('image_alt') or title
 
-    if image_url:
+    # Related cards must use the article hero. Never ship the brand OG cover as a
+    # stand-in photo — that is what made "More from" look like a wall of R logos.
+    if image_url and not _is_brand_placeholder_image(image_url):
         thumb_inner = (
             f'<img src="{html.escape(image_url, quote=True)}" '
             f'alt="{html.escape(image_alt, quote=True)}" '
             f'width="1200" height="630" loading="lazy" decoding="async" />'
         )
     else:
-        thumb_inner = '<div class="article-related-thumb-fallback" aria-hidden="true"></div>'
+        thumb_inner = (
+            '<div class="article-related-thumb-fallback" role="img" '
+            f'aria-label="{html.escape(title, quote=True)}"></div>'
+        )
 
     return (
         '          <li class="article-related-card">\n'
