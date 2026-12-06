@@ -377,9 +377,18 @@ body.sog-page {
 .sog-athlete-thumb {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center 18%;
   background: #0f172a;
+}
+
+.sog-athlete-credits {
+  margin: 12px 2px 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 
 .sog-athlete-body {
