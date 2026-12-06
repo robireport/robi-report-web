@@ -6,8 +6,6 @@
 .hero-video-carousel-shell {
   position: relative;
   width: 100%;
-  /* Keep arrow hit targets outside the iframe so YouTube controls stay clickable. */
-  padding: 0 52px;
   box-sizing: border-box;
 }
 
@@ -64,17 +62,30 @@
   border: none;
 }
 
+/* Arrows + dots sit under the video: [prev] ···dots··· [next] */
+.hero-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+  width: 100%;
+}
+
 .hero-video-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: absolute;
-  top: 50%;
-  z-index: 2;
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 1;
+  flex: 0 0 auto;
   width: 44px;
   height: 44px;
   padding: 0;
-  transform: translateY(-50%);
+  transform: none;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border-hover);
   border-radius: 50%;
@@ -85,7 +96,6 @@
   font-family: inherit;
   box-shadow: var(--shadow-md);
   transition: border-color var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
-  /* Do not cover the iframe; sit in the shell side gutters. */
   pointer-events: auto;
 }
 
@@ -100,12 +110,10 @@
   outline-offset: 2px;
 }
 
-.hero-video-nav--prev {
-  left: 0;
-}
-
+.hero-video-nav--prev,
 .hero-video-nav--next {
-  right: 0;
+  left: auto;
+  right: auto;
 }
 
 .hero-video-dots {
@@ -113,7 +121,8 @@
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 0;
+  flex: 0 1 auto;
 }
 
 .hero-video-dot {
@@ -145,22 +154,15 @@
 }
 
 @media (max-width: 640px) {
-  .hero-video-carousel-shell {
-    padding: 0 42px;
+  .hero-video-controls {
+    gap: 14px;
+    margin-top: 12px;
   }
 
   .hero-video-nav {
     width: 38px;
     height: 38px;
     font-size: 1.35rem;
-  }
-
-  .hero-video-nav--prev {
-    left: 0;
-  }
-
-  .hero-video-nav--next {
-    right: 0;
   }
 }
 

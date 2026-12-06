@@ -58,8 +58,14 @@
 }
 
 .editorial-board-grid > .hero--in-board .hero-grid {
-  gap: 28px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: 24px;
   align-items: center;
+}
+
+.editorial-board-grid > .hero--in-board .hero-video {
+  min-width: 0;
+  width: 100%;
 }
 
 .editorial-board-grid > .hero--in-board h1 {

@@ -437,8 +437,8 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+      gap: 36px;
       align-items: center;
     }
 
@@ -711,8 +711,8 @@
   <link rel="stylesheet" href="assets/score-ticker.css?v=20261203-board-raise" />
   <link rel="stylesheet" href="assets/nav-mobile.css?v=20261201-hoop" />
   <link rel="stylesheet" href="assets/articles-empty.css" />
-  <link rel="stylesheet" href="assets/hero-video-carousel.css?v=20261205-arrows-out" />
-  <link rel="stylesheet" href="assets/home-editorial.css?v=20261203-watch-cta" />
+  <link rel="stylesheet" href="assets/hero-video-carousel.css?v=20261205-arrows-below" />
+  <link rel="stylesheet" href="assets/home-editorial.css?v=20261205-video-big" />
 </head>
 <body class="has-live-ticker">        
 
@@ -898,7 +898,6 @@
             <div class="hero-video">
               <div class="hero-video-carousel" id="hero-video-carousel">
                 <div class="hero-video-carousel-shell">
-                  <button type="button" class="hero-video-nav hero-video-nav--prev" id="hero-video-prev" aria-label="Previous featured video">&#8249;</button>
                   <div
                     class="hero-video-carousel-viewport"
                     id="hero-video-viewport"
@@ -949,12 +948,15 @@
                       </div>
                     </div>
                   </div>
-                  <button type="button" class="hero-video-nav hero-video-nav--next" id="hero-video-next" aria-label="Next featured video">&#8250;</button>
                 </div>
-                <div class="hero-video-dots" id="hero-video-dots" role="tablist" aria-label="Choose featured video">
-                  <button type="button" class="hero-video-dot is-active" role="tab" aria-selected="true" aria-controls="hero-video-slide-0" aria-label="Jaylen Brown: The Price of Thinking For Yourself"></button>
-                  <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-1" aria-label="Joel Cohen and Matthew Robi on football history"></button>
-                  <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-2" aria-label="Deni Avdija Is REALLY Good"></button>
+                <div class="hero-video-controls">
+                  <button type="button" class="hero-video-nav hero-video-nav--prev" id="hero-video-prev" aria-label="Previous featured video">&#8249;</button>
+                  <div class="hero-video-dots" id="hero-video-dots" role="tablist" aria-label="Choose featured video">
+                    <button type="button" class="hero-video-dot is-active" role="tab" aria-selected="true" aria-controls="hero-video-slide-0" aria-label="Jaylen Brown: The Price of Thinking For Yourself"></button>
+                    <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-1" aria-label="Joel Cohen and Matthew Robi on football history"></button>
+                    <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-2" aria-label="Deni Avdija Is REALLY Good"></button>
+                  </div>
+                  <button type="button" class="hero-video-nav hero-video-nav--next" id="hero-video-next" aria-label="Next featured video">&#8250;</button>
                 </div>
               </div>
             </div>
