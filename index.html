@@ -442,12 +442,18 @@
     .hero--cta-only .hero-inner {
       display: flex;
       align-items: center;
+      justify-content: center;
       min-height: 220px;
     }
 
     .hero--cta-only .hero-content {
-      max-width: 42rem;
+      max-width: min(48rem, 100%);
       width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .hero-content h1 {
@@ -523,7 +529,7 @@
     }
 
     .hero--in-board .hero-actions {
-      justify-content: flex-start;
+      justify-content: center;
       width: 100%;
     }
 
@@ -714,7 +720,7 @@
   <link rel="stylesheet" href="assets/score-ticker.css?v=20261203-board-raise" />
   <link rel="stylesheet" href="assets/nav-mobile.css?v=20261201-hoop" />
   <link rel="stylesheet" href="assets/articles-empty.css" />
-  <link rel="stylesheet" href="assets/home-editorial.css?v=20261205-sog-cta" />
+  <link rel="stylesheet" href="assets/home-editorial.css?v=20261205-sog-cta-center" />
 </head>
 <body class="has-live-ticker">        
 
