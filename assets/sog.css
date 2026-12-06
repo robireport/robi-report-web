@@ -3,15 +3,16 @@ body.sog-page {
   overflow-x: hidden;
 }
 
-.sog-hero {
-  padding: calc(var(--nav-height) + var(--ticker-height) + 40px) 24px 40px;
+.sog-stage {
+  padding: calc(var(--nav-height) + var(--ticker-height) + 36px) 24px 36px;
   background: var(--gradient-hero);
   border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
+  scroll-margin-top: calc(var(--nav-height) + var(--ticker-height, 0px) + 12px);
 }
 
-.sog-hero::before {
+.sog-stage::before {
   content: '';
   position: absolute;
   top: -30%;
@@ -22,14 +23,20 @@ body.sog-page {
   pointer-events: none;
 }
 
-.sog-hero-inner {
+.sog-stage-inner {
   max-width: var(--max-width);
   margin: 0 auto;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sog-stage-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 32px 40px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 28px 36px;
   align-items: center;
 }
 
@@ -44,18 +51,18 @@ body.sog-page {
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 100px;
-  margin-bottom: 18px;
-}
-
-.sog-hero h1 {
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
   margin-bottom: 16px;
 }
 
-.sog-hero h1 em {
+.sog-stage h1 {
+  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+
+.sog-stage h1 em {
   font-style: normal;
   color: var(--accent);
 }
@@ -64,8 +71,8 @@ body.sog-page {
   font-size: 1.05rem;
   color: var(--text-secondary);
   line-height: 1.65;
-  margin-bottom: 24px;
-  max-width: 36rem;
+  margin-bottom: 22px;
+  max-width: 34rem;
 }
 
 .sog-hero-actions {
@@ -74,118 +81,12 @@ body.sog-page {
   gap: 12px;
 }
 
-.sog-hero-visual {
-  width: 100%;
-}
-
-.sog-hero-thumb {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-hover);
-  box-shadow: var(--shadow-lg);
-  background: #0f172a;
-  position: relative;
-  cursor: pointer;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-}
-
-.sog-hero-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.sog-hero-thumb-play {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.45));
-  transition: background var(--transition);
-}
-
-.sog-hero-thumb:hover .sog-hero-thumb-play {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.55));
-}
-
-.sog-hero-thumb-play span {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 800;
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
-}
-
-.sog-hero-thumb-caption {
-  margin-top: 10px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-/* ── Main content stack ── */
-.sog-content {
-  padding: 40px 24px 48px;
-  background: var(--bg-secondary);
-}
-
-.sog-content-inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
+.sog-stage-player {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-}
-
-.sog-section-header {
-  margin-bottom: 20px;
-}
-
-.sog-section-header h2 {
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-
-.sog-section-header p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  max-width: 640px;
-  line-height: 1.6;
-}
-
-/* ── Philosophy Series Player ── */
-.sog-series {
-  margin-top: 0;
-  scroll-margin-top: calc(var(--nav-height) + var(--ticker-height, 0px) + 16px);
-}
-
-.sog-series-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.sog-series-player {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
+  width: 100%;
 }
 
 .sog-video-embed-wrap {
@@ -194,7 +95,7 @@ body.sog-page {
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #FFFFFF;
+  background: #0f172a;
   border: 1px solid var(--border-hover);
   box-shadow: var(--shadow-lg);
 }
@@ -211,28 +112,42 @@ body.sog-page {
   align-self: flex-start;
 }
 
+.sog-stage-episodes .sog-section-header {
+  margin-bottom: 14px;
+}
+
+.sog-section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.sog-section-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 40rem;
+  line-height: 1.55;
+}
+
 .series-episodes {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: rgba(15, 23, 42, 0.04);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   margin: 0;
-  max-height: none;
+  padding: 0;
 }
 
 .series-episodes > .series-episodes-label {
+  grid-column: 1 / -1;
   display: block;
-  list-style: none;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   padding: 0 2px;
 }
 
@@ -241,10 +156,11 @@ body.sog-page {
   align-items: flex-start;
   gap: 10px;
   width: 100%;
-  padding: 10px 12px;
+  height: 100%;
+  padding: 12px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: rgba(15, 23, 42, 0.03);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 500;
@@ -257,7 +173,7 @@ body.sog-page {
 .series-ep:hover,
 .series-ep.active {
   color: var(--text-primary);
-  border-color: rgba(16, 185, 129, 0.35);
+  border-color: rgba(16, 185, 129, 0.4);
   background: rgba(16, 185, 129, 0.08);
 }
 
@@ -284,9 +200,18 @@ body.sog-page {
   gap: 4px;
 }
 
+.series-ep-player {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
 .series-ep-title {
   line-height: 1.35;
-  font-weight: 600;
+  font-weight: 650;
   color: inherit;
 }
 
@@ -300,21 +225,46 @@ body.sog-page {
 .series-ep-meta {
   font-size: 0.72rem;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
+  margin-top: 2px;
 }
 
 /* ── Depth sections ── */
+.sog-content {
+  padding: 36px 24px 40px;
+  background: var(--bg-secondary);
+}
+
+.sog-content-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
 .sog-depth {
   display: flex;
   flex-direction: column;
   gap: 36px;
 }
 
+.sog-proof-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: start;
+}
+
+.sog-proof-about .sog-cosigned,
+.sog-proof-about .sog-about {
+  min-width: 0;
+}
+
 .sog-about-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  max-width: 720px;
+  gap: 12px;
 }
 
 .sog-about-copy p {
@@ -335,9 +285,10 @@ body.sog-page {
 .sog-athlete-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  padding: 18px 16px;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-card);
@@ -345,27 +296,41 @@ body.sog-page {
   cursor: pointer;
   font: inherit;
   color: inherit;
-  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .sog-athlete-card:hover,
 .sog-athlete-card:focus-visible {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.4);
   box-shadow: var(--shadow-sm);
   outline: none;
 }
 
+.sog-athlete-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0f172a;
+}
+
+.sog-athlete-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px 14px;
+}
+
 .sog-athlete-name {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .sog-athlete-title {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -373,9 +338,15 @@ body.sog-page {
 }
 
 .sog-athlete-desc {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-secondary);
   line-height: 1.5;
+}
+
+.sog-athlete-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .sog-close {
@@ -396,7 +367,7 @@ body.sog-page {
   color: var(--text-secondary);
   font-size: 0.95rem;
   margin-bottom: 18px;
-  max-width: 36rem;
+  max-width: 40rem;
   line-height: 1.6;
 }
 
@@ -406,19 +377,26 @@ body.sog-page {
   gap: 12px;
 }
 
-/* Co-signed still (page-specific layout helpers live with cosigned.css) */
-.sog-page .sog-cosigned {
-  padding: 0;
-  background: transparent;
+.sog-page .footer {
+  padding-top: 40px;
 }
 
 @media (max-width: 900px) {
-  .sog-hero-inner {
+  .sog-stage-top {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
 
-  .sog-series-layout {
+  .series-episodes {
+    grid-template-columns: 1fr;
+  }
+
+  .sog-proof-about {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sog-athlete-grid {
     grid-template-columns: 1fr;
   }
 
@@ -427,49 +405,28 @@ body.sog-page {
     justify-content: center;
   }
 
-  .sog-athlete-grid {
-    grid-template-columns: 1fr;
-  }
-
-  /* Mobile order: About → cards → proof → closing */
-  .sog-depth {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sog-depth-about { order: 1; }
-  .sog-depth-athletes { order: 2; }
-  .sog-depth-cosigned { order: 3; }
-  .sog-depth-close { order: 4; }
-}
-
-@media (min-width: 901px) {
-  .sog-depth-cosigned { order: 1; }
-  .sog-depth-about { order: 2; }
-  .sog-depth-athletes { order: 3; }
-  .sog-depth-close { order: 4; }
+  /* Mobile order inside depth: athletes, then proof/about already stacked, then close */
+  .sog-depth-athletes { order: 1; }
+  .sog-depth-proof-about { order: 2; }
+  .sog-depth-close { order: 3; }
 }
 
 @media (max-width: 640px) {
-  .sog-hero {
-    padding-top: calc(var(--nav-height) + var(--ticker-height) + 28px);
-    padding-bottom: 28px;
+  .sog-stage {
+    padding-top: calc(var(--nav-height) + var(--ticker-height) + 24px);
+    padding-bottom: 24px;
   }
 
   .sog-content {
-    padding: 28px 16px 36px;
+    padding: 24px 16px 32px;
   }
 
-  .sog-content-inner {
-    gap: 28px;
-  }
-
+  .sog-content-inner,
   .sog-depth {
     gap: 28px;
   }
 
-  /* Keep Daily Trivia (bottom-left) clear of the last episode row on small screens */
-  .sog-series-layout {
-    padding-bottom: max(72px, var(--robi-trivia-space, 0px));
+  .sog-stage-episodes {
+    padding-bottom: max(64px, var(--robi-trivia-space, 0px));
   }
 }
