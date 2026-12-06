@@ -489,9 +489,21 @@ body.sog-page {
     gap: 28px;
   }
 
+  /* Keep prev/next clear of the fixed Daily Trivia pill on the lower-left. */
   .sog-player-nav {
-    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
     margin-top: 12px;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 41;
+  }
+
+  .sog-player-nav-label {
+    order: -1;
+    flex: 1 0 100%;
+    max-width: none;
   }
 
   .sog-player-nav-title {
