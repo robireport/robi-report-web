@@ -711,7 +711,7 @@
   <link rel="stylesheet" href="assets/score-ticker.css?v=20261203-board-raise" />
   <link rel="stylesheet" href="assets/nav-mobile.css?v=20261201-hoop" />
   <link rel="stylesheet" href="assets/articles-empty.css" />
-  <link rel="stylesheet" href="assets/hero-video-carousel.css?v=20261205-arrows-below" />
+  <link rel="stylesheet" href="assets/home-sog-player.css?v=20261205-six-eps" />
   <link rel="stylesheet" href="assets/home-editorial.css?v=20261205-video-big" />
 </head>
 <body class="has-live-ticker">        
@@ -891,73 +891,61 @@
               <p class="hero-desc">
                 An original six-episode series profiling NBA stars through a philosophical lens, Giannis, LaMelo, Kevin Love, Cade Cunningham, Stephen Curry, and Jaylen Brown.
               </p>
+              <p class="home-sog-social-proof">Jaylen Brown responded to Robi Report on X</p>
               <div class="hero-actions">
                 <a href="standard-of-greatness.html" class="btn btn-primary btn-xl">Watch the Series</a>
               </div>
             </div>
             <div class="hero-video">
-              <div class="hero-video-carousel" id="hero-video-carousel">
-                <div class="hero-video-carousel-shell">
-                  <div
-                    class="hero-video-carousel-viewport"
-                    id="hero-video-viewport"
-                    tabindex="0"
-                    role="region"
-                    aria-roledescription="carousel"
-                    aria-label="Featured Robi Report videos"
-                  >
-                    <div class="hero-video-carousel-track" id="hero-video-track">
-                      <div class="hero-video-slide" id="hero-video-slide-0">
-                        <div class="hero-video-wrapper">
-                          <iframe
-                            src="https://www.youtube.com/embed/TdXr8Ka2weo"
-                            title="Jaylen Brown: The Price of Thinking For Yourself (EP 6, Series Finale)"
-                            data-description="Jaylen Brown: The Price of Thinking For Yourself, the series finale of Robi Report's Standard of Greatness philosophy series."
-                            data-upload-date="2025-06-10T00:00:00+00:00"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen
-                          ></iframe>
-                        </div>
-                      </div>
-                      <div class="hero-video-slide" id="hero-video-slide-1">
-                        <div class="hero-video-wrapper">
-                          <iframe
-                            data-src="https://www.youtube.com/embed/FmJ0Pm0SXXw"
-                            title="Joel Cohen &amp; Matthew Robi - The Occasionally Accurate Annals of Football"
-                            data-description="Joel Cohen and Matthew Robi discuss football history and culture in The Occasionally Accurate Annals of Football, an original Robi Report video."
-                            data-upload-date="2024-08-15T00:00:00+00:00"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen
-                          ></iframe>
-                        </div>
-                      </div>
-                      <div class="hero-video-slide" id="hero-video-slide-2">
-                        <div class="hero-video-wrapper">
-                          <iframe
-                            data-src="https://www.youtube.com/embed/h53wQkd35Uc"
-                            title="Deni Avdija Is REALLY Good., Robi Report"
-                            data-description="Featured NBA analysis: Deni Avdija Is REALLY Good. From Robi Report on YouTube."
-                            data-upload-date="2026-11-01T00:00:00+00:00"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen
-                          ></iframe>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+              <div class="home-sog-player" id="home-sog-player">
+                <div class="home-sog-embed-wrap">
+                  <iframe
+                    id="home-series-player"
+                    src="https://www.youtube.com/embed/T3u1E9eQaRE?list=PLRoPrqQec5-jCNn1PsxtLHpEeDLYbnwNB"
+                    title="Giannis Antetokounmpo, The Philosophy Series (EP 1)"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
                 </div>
-                <div class="hero-video-controls">
-                  <button type="button" class="hero-video-nav hero-video-nav--prev" id="hero-video-prev" aria-label="Previous featured video">&#8249;</button>
-                  <div class="hero-video-dots" id="hero-video-dots" role="tablist" aria-label="Choose featured video">
-                    <button type="button" class="hero-video-dot is-active" role="tab" aria-selected="true" aria-controls="hero-video-slide-0" aria-label="Jaylen Brown: The Price of Thinking For Yourself"></button>
-                    <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-1" aria-label="Joel Cohen and Matthew Robi on football history"></button>
-                    <button type="button" class="hero-video-dot" role="tab" aria-selected="false" aria-controls="hero-video-slide-2" aria-label="Deni Avdija Is REALLY Good"></button>
-                  </div>
-                  <button type="button" class="hero-video-nav hero-video-nav--next" id="hero-video-next" aria-label="Next featured video">&#8250;</button>
-                </div>
+                <ul class="home-series-episodes" aria-label="Philosophy Series episodes">
+                  <li>
+                    <button type="button" class="home-series-ep active" data-video="T3u1E9eQaRE" data-title="Giannis Antetokounmpo, The Philosophy Series (EP 1)" data-description="Giannis Antetokounmpo profile, Episode 1 of The Philosophy Series by Robi Report." data-upload-date="2024-03-18T00:00:00+00:00">
+                      <span class="home-series-ep-num">1</span>
+                      <span class="home-series-ep-title">Giannis Antetokounmpo</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="home-series-ep" data-video="97S3sy-cuL4" data-title="LaMelo Ball, The Philosophy Series (EP 2)" data-description="LaMelo Ball profile, Episode 2 of The Philosophy Series by Robi Report." data-upload-date="2024-04-22T00:00:00+00:00">
+                      <span class="home-series-ep-num">2</span>
+                      <span class="home-series-ep-title">LaMelo Ball</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="home-series-ep" data-video="FoIytsKYas0" data-title="Kevin Love, The Philosophy Series (EP 3)" data-description="Kevin Love profile, Episode 3 of The Philosophy Series by Robi Report." data-upload-date="2024-05-30T00:00:00+00:00">
+                      <span class="home-series-ep-num">3</span>
+                      <span class="home-series-ep-title">Kevin Love</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="home-series-ep" data-video="2-8csUPkx9E" data-title="Cade Cunningham, The Philosophy Series (EP 4)" data-description="Cade Cunningham profile, Episode 4 of The Philosophy Series by Robi Report." data-upload-date="2024-07-08T00:00:00+00:00">
+                      <span class="home-series-ep-num">4</span>
+                      <span class="home-series-ep-title">Cade Cunningham</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="home-series-ep" data-video="FJn9m4yyRH8" data-title="Stephen Curry, The Philosophy Series (EP 5)" data-description="Stephen Curry profile, Episode 5 of The Philosophy Series by Robi Report." data-upload-date="2024-09-16T00:00:00+00:00">
+                      <span class="home-series-ep-num">5</span>
+                      <span class="home-series-ep-title">Stephen Curry</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="home-series-ep" data-video="TdXr8Ka2weo" data-title="Jaylen Brown, The Philosophy Series (EP 6)" data-description="Jaylen Brown: The Price of Thinking For Yourself, the series finale of Robi Report's Standard of Greatness philosophy series." data-upload-date="2025-06-10T00:00:00+00:00">
+                      <span class="home-series-ep-num">6</span>
+                      <span class="home-series-ep-title">Jaylen Brown</span>
+                    </button>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -2199,7 +2187,7 @@
   <script src="assets/nav-mobile.js"></script>
   <script src="assets/daily-trivia.js" defer></script>
   <script src="assets/score-ticker.js"></script>
-  <script src="assets/hero-video-carousel.js"></script>
+  <script src="assets/home-sog-player.js?v=20261205-six-eps"></script>
   <script src="assets/home-editorial.js?v=20261203-rail-arrows"></script>
 </body>
 </html>
